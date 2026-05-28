@@ -40,3 +40,6 @@ venv/
 tmp/
 scratch/
 *.bak
+
+# Test outputs (not for external sharing)
+scripts/_results/

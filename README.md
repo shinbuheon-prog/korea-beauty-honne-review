@@ -39,6 +39,16 @@
 | [prompts/p1-1_truth_classifier_v1.md](prompts/p1-1_truth_classifier_v1.md) | 本音 5 段階 真偽判別 AI v1 プロンプト |
 | [prompts/p1-2_ten_items_extractor_v1.md](prompts/p1-2_ten_items_extractor_v1.md) | 10 項目構造化抽出 AI v1 プロンプト |
 | [prompts/p1-3_labeling_guide.md](prompts/p1-3_labeling_guide.md) | キュレーター向けラベリングガイド + 一致率測定シート |
+| [prompts/p1-4_sns_tone_manual.md](prompts/p1-4_sns_tone_manual.md) | X / Threads / Instagram 3 アカウントの運用基準 |
+| [prompts/p1-5_reviewer_recruitment_copy.md](prompts/p1-5_reviewer_recruitment_copy.md) | 在住者 + 旅行者 並行リーチ 6 種募集コピー |
+| [prompts/calibration_set_n10.json](prompts/calibration_set_n10.json) | キュレーター事前学習用 N=10 正解ラベリングセット |
+| [interview_guide.md](interview_guide.md) v1.2 | Phase 1 W11-W12 の 5 名コンセプトインタビュー (10 項目 + 旅行者 反映) |
+
+### Phase 1 実行スクリプト — scripts/
+
+| ファイル | Phase | 役割 |
+|---|---|---|
+| [scripts/w2_ai_test.py](scripts/w2_ai_test.py) | W2 (6/4-) | P1-1 + P1-2 を calibration N=10 に走らせて一致率測定 (Phase 1 通過ゲート ≥ 70%) |
 
 ### Phase 2 (Codex 委任) — codex_tasks/
 
@@ -47,6 +57,7 @@
 | [codex_tasks/c-1_nextjs_app_router_boilerplate.md](codex_tasks/c-1_nextjs_app_router_boilerplate.md) | P2-1 | Next.js 14 App Router + TS strict + Tailwind + Supabase + Bedrock |
 | [codex_tasks/c-2_supabase_schema.md](codex_tasks/c-2_supabase_schema.md) | P2-2 | Supabase 8 テーブル + RLS + Mermaid ERD |
 | [codex_tasks/c-3_receipt_ocr_validator.md](codex_tasks/c-3_receipt_ocr_validator.md) | P2-6 | 領収書/予約メール/SNS スクショ OCR + 一致検証 + 領収書加点 |
+| [codex_tasks/c-4_auth_flow.md](codex_tasks/c-4_auth_flow.md) | P2-3 | OAuth 3 (Google/Apple/LINE) + SMS OTP + 本人認証で S5-1 自動通過 |
 
 ### 担当者送付 (_handoff/) — v2 9 スライド拡張
 
@@ -56,6 +67,7 @@
 | [_handoff/phase_strategy_to_july_demo_jp.md](_handoff/phase_strategy_to_july_demo_jp.md) | **Phase 戦略 + 7 月デモ逆算 ソース文書** (NotebookLM/Gemini に追加) |
 | [_handoff/2026-05-28_v1.2_confirmation_request_jp.md](_handoff/2026-05-28_v1.2_confirmation_request_jp.md) | 担当者送付メール/Chat 雛形 |
 | [_handoff/2026-05-28_v1.2_presentation_prompts.md](_handoff/2026-05-28_v1.2_presentation_prompts.md) | 他ツール (Gemini / NotebookLM / ChatGPT / Gamma / Canva) 用プロンプト集 |
+| [_handoff/2026-05-28_v1.2_slack_message_jp.md](_handoff/2026-05-28_v1.2_slack_message_jp.md) | Slack JP メッセージ (メイン/短縮版 + 返信パターン 4 種) |
 | [_handoff/presentation/v1.2_jp.html](_handoff/presentation/v1.2_jp.html) | **インタラクティブ HTML プレゼン** (9 スライド · ミント×チャコール · 印刷で PDF 変換可) |
 
 **HTML プレゼンの使い方**:
