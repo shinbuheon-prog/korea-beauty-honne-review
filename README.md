@@ -50,18 +50,18 @@
 |---|---|---|
 | [scripts/w2_ai_test.py](scripts/w2_ai_test.py) | W2 (deferred) | P1-1 + P1-2 一致率測定 — **Anthropic 有料 API 必要、現在 deferred** (cost-free 方針) |
 
-### 🚀 動くデモ — demo/
+### 🚀 動くデモ — demo/ (cost-free, API 0 呼び出し)
 
 | ファイル | 役割 |
 |---|---|
-| [demo/v1_jp.html](demo/v1_jp.html) | **インタラクティブ デモ** (10 件サンプルレビューに 5 段階 AI 判定済) — API 呼び出しゼロ |
+| [demo/index.html](demo/index.html) | **エントリーページ** (3 デモ + ロードマップ) |
+| [demo/v1_jp.html](demo/v1_jp.html) | メインデモ (10 件サンプル + 5 段階フィルタ + 待ち時間比較) |
+| [demo/recruit_jp.html](demo/recruit_jp.html) | レビュアー募集ページ (在住者 + 旅行者 並行 / mailto 送信) |
+| [demo/curator_jp.html](demo/curator_jp.html) | キュレーターキャリブレーション (N=10 ラベリング + Cohen's κ + 自動結果判定) |
+| [demo/HOSTING.md](demo/HOSTING.md) | Cloudflare Pages / Netlify / Vercel / GitHub Pages 比較 + セットアップ手順 |
 
-**デモの使い方**:
-- ブラウザで開く → サンプル 10 件が 5 段階で表示
-- フィルター切り替え (全て / ⭐⭐⭐⭐⭐ / ⭐⭐⭐⭐ / ⭐⭐⭐ / ⭐⭐ / ⭐)
-- 「待ち時間 比較」 タブで横棒チャート
-- 各レビュー カードクリック → 詳細モーダル (全文 / 10 項目 / AI シグナル / 判定根拠)
-- 7 月デモ会 (W7) で実演する元データ
+**ローカル動作**: ブラウザで `demo/index.html` を開けば即動作 (Google Fonts 以外の外部依存ゼロ)
+**公開公開**: [demo/HOSTING.md](demo/HOSTING.md) で Cloudflare Pages (private repo + 無料) 推奨セットアップ
 
 ### Phase 2 (Codex 委任) — codex_tasks/
 
