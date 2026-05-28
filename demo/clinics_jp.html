@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="クリニック マスタービュー — 7 クリニック 比較 (待ち時間 / 日本語対応 / 平均等級)">
+<title>クリニック マスタービュー · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-700);
+  line-height: 1.65;
+  font-size: 14px;
+}
+button { font-family: inherit; cursor: pointer; }
+
+.app-header {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.app-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.h-title { font-size: 17px; font-weight: 900; color: var(--charcoal-900); }
+.h-sub { font-size: 11px; color: var(--mint-800); font-weight: 600; }
+.demo-badge {
+  font-size: 10px;
+  background: var(--gold-light);
+  color: #B8881A;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid #E8C547;
+  font-weight: 700;
+}
+
+main {
+  max-width: 1280px;
+  margin: 24px auto;
+  padding: 0 24px 60px;
+}
+
+.intro {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.intro h2 { font-size: 18px; font-weight: 900; color: var(--charcoal-900); margin-bottom: 6px; }
+.intro p { font-size: 13px; color: var(--charcoal-500); }
+
+.controls {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+.controls-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.controls-row:last-child { margin-bottom: 0; }
+.control-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint-800);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.pill {
+  border: 1.5px solid var(--mint-100);
+  background: white;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  color: var(--charcoal-700);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.pill.active {
+  background: var(--mint-400);
+  border-color: var(--mint-400);
+  color: white;
+  font-weight: 700;
+}
+.pill:hover:not(.active) {
+  border-color: var(--mint-400);
+  color: var(--mint-800);
+}
+.result-info {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+}
+
+.clinic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+.clinic-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.clinic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--mint-400);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.card-name {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.card-area {
+  font-size: 11px;
+  color: var(--mint-800);
+  font-weight: 600;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+.card-avg-grade {
+  text-align: right;
+  flex-shrink: 0;
+}
+.avg-stars {
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  line-height: 1;
+}
+.avg-num {
+  font-size: 10px;
+  color: var(--charcoal-500);
+  margin-top: 2px;
+  font-weight: 600;
+}
+.review-count {
+  display: inline-block;
+  font-size: 10px;
+  background: var(--mint-50);
+  color: var(--mint-800);
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  background: var(--warm-gray);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+}
+.metric-label {
+  font-size: 10px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.metric-value {
+  font-size: 14px;
+  color: var(--charcoal-900);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.metric-value.wait-good { color: var(--mint-600); }
+.metric-value.wait-warn { color: var(--gold); }
+.metric-value.wait-bad { color: var(--red); }
+
+.specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.spec-tag {
+  font-size: 10px;
+  padding: 3px 9px;
+  background: var(--mint-50);
+  color: var(--mint-800);
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--mint-50);
+  border-radius: 8px;
+  font-size: 11px;
+}
+.lang-icon { font-size: 16px; }
+.lang-text { color: var(--charcoal-700); font-weight: 600; }
+.lang-level {
+  margin-left: auto;
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: white;
+}
+.lang-level.none { background: var(--charcoal-300); }
+.lang-level.interpreter { background: var(--mint-400); }
+.lang-level.staff { background: var(--mint-600); }
+.lang-level.doctor { background: var(--mint-800); }
+
+/* === Modal === */
+.modal-bd {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 42, 48, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  overflow-y: auto;
+}
+.modal-bd.open { opacity: 1; pointer-events: auto; }
+.modal {
+  background: white;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 720px;
+  box-shadow: 0 20px 60px rgba(31, 42, 48, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+.close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: var(--warm-gray);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: var(--charcoal-500);
+  z-index: 1;
+}
+.close-btn:hover { background: var(--mint-100); color: var(--mint-800); }
+.modal-header {
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.modal-clinic-name {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  letter-spacing: -0.01em;
+}
+.modal-area-spec {
+  font-size: 12px;
+  color: var(--mint-800);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.modal-body { padding: 20px 28px 28px; }
+.modal-section { margin-bottom: 20px; }
+.modal-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint-800);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.wait-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wait-bin {
+  display: grid;
+  grid-template-columns: 80px 1fr 50px;
+  gap: 10px;
+  align-items: center;
+  font-size: 11px;
+}
+.wait-bin-label { color: var(--charcoal-500); font-weight: 600; }
+.wait-bin-bar {
+  height: 14px;
+  background: var(--mint-50);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.wait-bin-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint-400), var(--mint-600));
+  border-radius: 7px;
+}
+.wait-bin-count { font-weight: 700; color: var(--charcoal-900); text-align: right; }
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.review-mini {
+  display: grid;
+  grid-template-columns: 100px 1fr 80px;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--warm-gray);
+  border-radius: 10px;
+  font-size: 11px;
+  align-items: center;
+}
+.review-mini .id {
+  font-weight: 700;
+  color: var(--mint-800);
+  font-size: 10px;
+}
+.review-mini .text {
+  color: var(--charcoal-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.review-mini .badge {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: -0.05em;
+  text-align: right;
+}
+
+.cta-link {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--mint-800);
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 8px;
+}
+.cta-link:hover { text-decoration: underline; }
+
+footer {
+  background: var(--warm-gray);
+  padding: 20px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--charcoal-500);
+  border-top: 1px solid var(--mint-100);
+}
+footer strong { color: var(--charcoal-900); }
+footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 700px) {
+  .clinic-grid { grid-template-columns: 1fr; }
+  .controls-row { flex-direction: column; align-items: stretch; }
+  .result-info { margin: 0; }
+  .review-mini { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <div>
+      <div class="h-title">🏥 クリニック マスタービュー</div>
+      <div class="h-sub">7 クリニック · 待ち時間 / 日本語対応 / 平均等級 で 並び替え 可能</div>
+    </div>
+    <span class="demo-badge">⭐ Demo (架空クリニック)</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <h2>「待ち時間 で選ぶ」 が成立する 新しい判断軸</h2>
+    <p>
+      担当者フィードバック「同じ施術でも 病院によって 2 時間の差」 を受けて、
+      クリニックの 平均 待ち時間 を 一覧 + 並び替え 可能にしました。
+      実 サービスでは Phase 2 で 50+ クリニック まで 拡張予定。
+    </p>
+  </div>
+
+  <div class="controls">
+    <div class="controls-row">
+      <span class="control-label">エリア:</span>
+      <button class="pill active" data-filter="area" data-value="all">全て</button>
+      <button class="pill" data-filter="area" data-value="江南">江南</button>
+      <button class="pill" data-filter="area" data-value="清潭洞">清潭洞</button>
+      <button class="pill" data-filter="area" data-value="狎鴎亭">狎鴎亭</button>
+      <button class="pill" data-filter="area" data-value="弘大">弘大</button>
+      <button class="pill" data-filter="area" data-value="明洞">明洞</button>
+    </div>
+    <div class="controls-row">
+      <span class="control-label">日本語対応:</span>
+      <button class="pill active" data-filter="lang" data-value="all">全て</button>
+      <button class="pill" data-filter="lang" data-value="interpreter">通訳常駐 以上</button>
+      <button class="pill" data-filter="lang" data-value="staff">日本人スタッフ 以上</button>
+      <button class="pill" data-filter="lang" data-value="doctor">日本人医師</button>
+    </div>
+    <div class="controls-row">
+      <span class="control-label">並び替え:</span>
+      <button class="pill active" data-sort="grade">⭐ 平均等級 高い順</button>
+      <button class="pill" data-sort="wait">🕐 待ち時間 短い順</button>
+      <button class="pill" data-sort="reviews">📝 レビュー数 多い順</button>
+      <span class="result-info" id="result-info">— 件</span>
+    </div>
+  </div>
+
+  <div class="clinic-grid" id="clinic-grid"></div>
+</main>
+
+<div class="modal-bd" id="modal-bd">
+  <div class="modal" id="modal"></div>
+</div>
+
+<footer>
+  🌿 <strong>韓国美容 本音レビュー</strong> · クラスメソッドコリア株式会社 ·
+  <a href="mailto:shin.buheon@classmethod.kr">shin.buheon@classmethod.kr</a>
+  · <a href="index.html">← デモエントリーへ</a>
+</footer>
+
+<script>
+// =========================================================================
+// Mock clinic data (7 clinics, enriched from calibration_set + 가상)
+// =========================================================================
+const CLINICS = [
+  {
+    id: "c-001",
+    name: "江南区・スキンクリニック",
+    area: "江南",
+    specialties: ["ウルセラ", "ハイフ", "スキンブースター"],
+    lang_level: "interpreter",
+    lang_text: "通訳常駐 (通訳スタッフ 1 名)",
+    review_count: 14,
+    avg_grade: 4.6,
+    avg_wait: 92,
+    wait_severity: "good",
+    wait_distribution: [
+      { label: "60 分以下", count: 3 },
+      { label: "60-120 分", count: 7 },
+      { label: "120-180 分", count: 3 },
+      { label: "180 分超", count: 1 }
+    ],
+    recent_reviews: [
+      { id: "cal-001", grade: 5, text: "ウルセラ 300。総額 150 万、金先生 30 分カウンセリング、押し売りなし..." },
+      { id: "cal-003", grade: 4, text: "ハイフ 120 万くらい。頬骨痛かった。翻訳アプリ対応で不安残る..." }
+    ]
+  },
+  {
+    id: "c-002",
+    name: "清潭洞・美容皮膚科",
+    area: "清潭洞",
+    specialties: ["ボトックス", "スキンブースター", "リジュラン"],
+    lang_level: "staff",
+    lang_text: "日本人スタッフ常駐",
+    review_count: 22,
+    avg_grade: 4.8,
+    avg_wait: 47,
+    wait_severity: "good",
+    wait_distribution: [
+      { label: "60 分以下", count: 16 },
+      { label: "60-120 分", count: 5 },
+      { label: "120-180 分", count: 1 },
+      { label: "180 分超", count: 0 }
+    ],
+    recent_reviews: [
+      { id: "cal-002", grade: 5, text: "ボトックス 40 万。朴先生 20 分、日本人スタッフ常駐、待ち時間 60 分..." },
+      { id: "cal-004", grade: 4, text: "スキンブースター 35 万。朴先生 15 分、待ち時間 30 分、効率的..." }
+    ]
+  },
+  {
+    id: "c-003",
+    name: "狎鴎亭・整形外科クリニック",
+    area: "狎鴎亭",
+    specialties: ["糸リフト", "ヒアルロン酸", "ボトックス"],
+    lang_level: "doctor",
+    lang_text: "日本人医師 + 日本人スタッフ",
+    review_count: 28,
+    avg_grade: 4.4,
+    avg_wait: 110,
+    wait_severity: "warn",
+    wait_distribution: [
+      { label: "60 分以下", count: 4 },
+      { label: "60-120 分", count: 12 },
+      { label: "120-180 分", count: 9 },
+      { label: "180 分超", count: 3 }
+    ],
+    recent_reviews: [
+      { id: "mock-031", grade: 5, text: "糸リフト 200 万。山田医師 (日本人) のカウンセリング 40 分..." },
+      { id: "mock-022", grade: 4, text: "ヒアルロン酸 35 万。日本語対応完璧、回復早い..." }
+    ]
+  },
+  {
+    id: "c-004",
+    name: "弘大エリア・美容皮膚科",
+    area: "弘大",
+    specialties: ["スキンブースター", "ピーリング", "ハイフ"],
+    lang_level: "none",
+    lang_text: "翻訳アプリ対応のみ",
+    review_count: 9,
+    avg_grade: 3.2,
+    avg_wait: 175,
+    wait_severity: "bad",
+    wait_distribution: [
+      { label: "60 分以下", count: 1 },
+      { label: "60-120 分", count: 2 },
+      { label: "120-180 分", count: 3 },
+      { label: "180 分超", count: 3 }
+    ],
+    recent_reviews: [
+      { id: "cal-003", grade: 4, text: "ハイフ。待ち時間 2 時間半、カウンセリング後の 待ちが長い..." },
+      { id: "mock-019", grade: 3, text: "スキンブースター。スタッフは親切だが、麻酔後 1 時間放置..." }
+    ]
+  },
+  {
+    id: "c-005",
+    name: "明洞・観光客 向けクリニック",
+    area: "明洞",
+    specialties: ["1 日完結 シミ取り", "ボトックス", "スキンブースター"],
+    lang_level: "staff",
+    lang_text: "日本人スタッフ 2 名 (24h)",
+    review_count: 16,
+    avg_grade: 3.9,
+    avg_wait: 65,
+    wait_severity: "good",
+    wait_distribution: [
+      { label: "60 分以下", count: 8 },
+      { label: "60-120 分", count: 6 },
+      { label: "120-180 分", count: 2 },
+      { label: "180 分超", count: 0 }
+    ],
+    recent_reviews: [
+      { id: "mock-014", grade: 4, text: "シミ取り 1 日完結。観光予定と組み合わせやすい、当日帰り OK..." },
+      { id: "mock-008", grade: 4, text: "ボトックス。明洞ホテルから 5 分、待ち時間 50 分..." }
+    ]
+  },
+  {
+    id: "c-006",
+    name: "江南区・大型工場系クリニック",
+    area: "江南",
+    specialties: ["ボトックス", "スキンブースター", "ハイフ", "糸リフト"],
+    lang_level: "interpreter",
+    lang_text: "通訳常駐 (シフト制)",
+    review_count: 31,
+    avg_grade: 3.6,
+    avg_wait: 145,
+    wait_severity: "warn",
+    wait_distribution: [
+      { label: "60 分以下", count: 2 },
+      { label: "60-120 分", count: 9 },
+      { label: "120-180 分", count: 14 },
+      { label: "180 分超", count: 6 }
+    ],
+    recent_reviews: [
+      { id: "mock-040", grade: 3, text: "ボトックス。価格は安いが 麻酔後 1 時間半待ち、流れ作業..." },
+      { id: "mock-038", grade: 4, text: "効果は良かったが、待ち時間に疲れた..." }
+    ]
+  },
+  {
+    id: "c-007",
+    name: "清潭洞・プライベート系クリニック",
+    area: "清潭洞",
+    specialties: ["糸リフト", "ヒアルロン酸", "PRP"],
+    lang_level: "doctor",
+    lang_text: "院長日本語可能",
+    review_count: 7,
+    avg_grade: 4.9,
+    avg_wait: 45,
+    wait_severity: "good",
+    wait_distribution: [
+      { label: "60 分以下", count: 6 },
+      { label: "60-120 分", count: 1 },
+      { label: "120-180 分", count: 0 },
+      { label: "180 分超", count: 0 }
+    ],
+    recent_reviews: [
+      { id: "mock-051", grade: 5, text: "糸リフト 220 万。院長と直接相談、待ち時間ほぼゼロ..." },
+      { id: "mock-049", grade: 5, text: "プライベート空間で安心、日本語で全て対応..." }
+    ]
+  }
+];
+
+const LANG_LEVEL_RANK = { none: 0, interpreter: 1, staff: 2, doctor: 3 };
+
+// === State ===
+let filterArea = "all";
+let filterLang = "all";
+let sortBy = "grade";
+
+// === Filtering ===
+function filtered() {
+  let list = [...CLINICS];
+  if (filterArea !== "all") list = list.filter(c => c.area === filterArea);
+  if (filterLang !== "all") {
+    const minRank = LANG_LEVEL_RANK[filterLang];
+    list = list.filter(c => LANG_LEVEL_RANK[c.lang_level] >= minRank);
+  }
+  if (sortBy === "grade") list.sort((a, b) => b.avg_grade - a.avg_grade);
+  else if (sortBy === "wait") list.sort((a, b) => a.avg_wait - b.avg_wait);
+  else if (sortBy === "reviews") list.sort((a, b) => b.review_count - a.review_count);
+  return list;
+}
+
+function avgStars(n) {
+  const full = Math.floor(n);
+  return "⭐".repeat(full) + (n - full >= 0.5 ? "✨" : "");
+}
+
+function langBadgeText(level) {
+  return { none: "対応なし", interpreter: "通訳常駐", staff: "日本人スタッフ", doctor: "日本人医師" }[level];
+}
+function langIcon(level) {
+  return { none: "🌐", interpreter: "🗣️", staff: "👩‍💼", doctor: "👨‍⚕️" }[level];
+}
+
+function render() {
+  const list = filtered();
+  document.getElementById("result-info").textContent = `${list.length} クリニック`;
+  const grid = document.getElementById("clinic-grid");
+  grid.innerHTML = list.map(c => `
+    <div class="clinic-card" data-id="${c.id}">
+      <div class="card-top">
+        <div>
+          <div class="card-name">${c.name}</div>
+          <div class="card-area">📍 ${c.area}</div>
+        </div>
+        <div class="card-avg-grade">
+          <div class="avg-stars">${avgStars(c.avg_grade)}</div>
+          <div class="avg-num">${c.avg_grade.toFixed(1)} / 5.0</div>
+        </div>
+      </div>
+      <div class="review-count">📝 ${c.review_count} 件 のレビュー</div>
+      <div class="specialties">
+        ${c.specialties.map(s => `<span class="spec-tag">${s}</span>`).join("")}
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">平均 待ち時間</div>
+          <div class="metric-value wait-${c.wait_severity}">${c.avg_wait} 分</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">レビュー数</div>
+          <div class="metric-value">${c.review_count}</div>
+        </div>
+      </div>
+      <div class="lang-row">
+        <span class="lang-icon">${langIcon(c.lang_level)}</span>
+        <span class="lang-text">${c.lang_text}</span>
+        <span class="lang-level ${c.lang_level}">${langBadgeText(c.lang_level)}</span>
+      </div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll(".clinic-card").forEach(card => {
+    card.onclick = () => openModal(card.dataset.id);
+  });
+}
+
+function openModal(id) {
+  const c = CLINICS.find(x => x.id === id);
+  if (!c) return;
+  const maxBin = Math.max(...c.wait_distribution.map(b => b.count), 1);
+  const modal = document.getElementById("modal");
+  modal.innerHTML = `
+    <button class="close-btn" id="close-btn">×</button>
+    <div class="modal-header">
+      <div class="modal-clinic-name">${c.name}</div>
+      <div class="modal-area-spec">📍 ${c.area} · ${c.specialties.join(" / ")}</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">📊 サマリ</div>
+        <div class="metrics" style="margin-bottom: 0;">
+          <div class="metric">
+            <div class="metric-label">平均 等級</div>
+            <div class="metric-value">${avgStars(c.avg_grade)} ${c.avg_grade.toFixed(1)}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">平均 待ち時間</div>
+            <div class="metric-value wait-${c.wait_severity}">${c.avg_wait} 分</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">レビュー数</div>
+            <div class="metric-value">${c.review_count} 件</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">日本語対応</div>
+            <div class="metric-value" style="font-size: 13px;">${langBadgeText(c.lang_level)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">🕐 待ち時間 分布</div>
+        <div class="wait-distribution">
+          ${c.wait_distribution.map(b => `
+            <div class="wait-bin">
+              <span class="wait-bin-label">${b.label}</span>
+              <div class="wait-bin-bar">
+                <div class="wait-bin-fill" style="width: ${(b.count / maxBin * 100).toFixed(0)}%"></div>
+              </div>
+              <span class="wait-bin-count">${b.count} 件</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">📝 直近 レビュー</div>
+        <div class="review-list">
+          ${c.recent_reviews.map(r => `
+            <div class="review-mini">
+              <span class="id">${r.id}</span>
+              <span class="text">${r.text}</span>
+              <span class="badge">${"⭐".repeat(r.grade)}</span>
+            </div>
+          `).join("")}
+        </div>
+        <a href="v1_jp.html" class="cta-link">→ レビュー一覧 へ戻る</a>
+      </div>
+    </div>
+  `;
+  document.getElementById("modal-bd").classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("close-btn").onclick = closeModal;
+}
+function closeModal() {
+  document.getElementById("modal-bd").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll('.pill[data-filter="area"]').forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll('.pill[data-filter="area"]').forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    filterArea = p.dataset.value;
+    render();
+  };
+});
+document.querySelectorAll('.pill[data-filter="lang"]').forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll('.pill[data-filter="lang"]').forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    filterLang = p.dataset.value;
+    render();
+  };
+});
+document.querySelectorAll('.pill[data-sort]').forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll('.pill[data-sort]').forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    sortBy = p.dataset.sort;
+    render();
+  };
+});
+
+document.addEventListener("click", e => {
+  if (e.target.id === "modal-bd") closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+render();
+</script>
+</body>
+</html>

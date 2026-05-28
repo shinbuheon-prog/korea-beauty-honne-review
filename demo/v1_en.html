@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="K-Beauty Honne Review Platform — Demo v1 (10 sample reviews, 5-stage AI filter, wait-time comparison)">
+<title>K-Beauty Honne Review — Demo v1 (EN)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-700);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.jp-text { font-family: "Noto Sans JP", "Inter", sans-serif; }
+button { font-family: inherit; cursor: pointer; }
+
+.site-header {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
+  padding: 28px 32px 24px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo {
+  width: 44px; height: 44px;
+  background: var(--mint-400);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.brand-logo svg { width: 22px; height: 22px; fill: white; }
+.brand-name { font-size: 18px; font-weight: 900; color: var(--charcoal-900); letter-spacing: -0.005em; }
+.brand-tag { font-size: 11px; color: var(--mint-800); font-weight: 600; letter-spacing: 0.05em; }
+.lang-switch {
+  display: inline-flex;
+  background: var(--warm-gray);
+  border-radius: 16px;
+  padding: 3px;
+  font-size: 11px;
+}
+.lang-switch a, .lang-switch span {
+  padding: 5px 12px;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 13px;
+  color: var(--charcoal-500);
+}
+.lang-switch .active { background: white; color: var(--charcoal-900); box-shadow: var(--shadow-sm); }
+.demo-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  background: var(--gold-light); color: #B8881A;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+  border-radius: 20px; border: 1px solid #E8C547;
+}
+
+main { max-width: 1200px; margin: 0 auto; padding: 32px 32px 80px; }
+.section-title { font-size: 20px; font-weight: 700; color: var(--charcoal-900); margin-bottom: 14px; }
+.section-desc { font-size: 13px; color: var(--charcoal-500); margin-bottom: 20px; }
+
+.view-toggle {
+  display: inline-flex;
+  background: var(--warm-gray);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 28px;
+}
+.view-btn {
+  border: none; background: transparent;
+  padding: 10px 22px;
+  border-radius: 12px;
+  color: var(--charcoal-500);
+  font-weight: 600; font-size: 13px;
+  transition: all 0.2s;
+}
+.view-btn.active {
+  background: white;
+  color: var(--charcoal-900);
+  box-shadow: var(--shadow-sm);
+}
+
+.filters {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 24px; align-items: center;
+}
+.filter-label { font-size: 12px; color: var(--charcoal-500); font-weight: 600; margin-right: 4px; }
+.filter-pill {
+  border: 1.5px solid var(--mint-100);
+  background: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px; color: var(--charcoal-700); font-weight: 500;
+  transition: all 0.2s;
+}
+.filter-pill.active { background: var(--mint-400); border-color: var(--mint-400); color: white; font-weight: 700; }
+.result-count { margin-left: auto; font-size: 12px; color: var(--charcoal-500); font-weight: 600; }
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+.review-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--mint-400);
+}
+.review-card.grade-5 { border-left: 6px solid var(--mint-600); }
+.review-card.grade-4 { border-left: 6px solid var(--mint-400); }
+.review-card.grade-3 { border-left: 6px solid var(--charcoal-300); }
+.review-card.grade-2 { border-left: 6px solid #E8C547; }
+.review-card.grade-1 { border-left: 6px solid var(--red); background: var(--red-light); }
+
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card-clinic { font-size: 14px; font-weight: 700; color: var(--charcoal-900); line-height: 1.4; }
+.card-procedure { font-size: 11px; color: var(--mint-800); font-weight: 600; margin-top: 2px; }
+.card-rating { white-space: nowrap; font-size: 13px; color: var(--gold); letter-spacing: -0.05em; font-weight: 700; }
+.card-grade-label {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+.grade-5 .card-grade-label { background: var(--mint-50); color: var(--mint-800); }
+.grade-4 .card-grade-label { background: var(--mint-50); color: var(--mint-800); }
+.grade-3 .card-grade-label { background: var(--warm-gray); color: var(--charcoal-500); }
+.grade-2 .card-grade-label { background: var(--gold-light); color: #B8881A; }
+.grade-1 .card-grade-label { background: var(--red-light); color: var(--red); }
+.verified-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px;
+  background: var(--mint-100);
+  color: var(--mint-800);
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.card-excerpt {
+  font-size: 12px; color: var(--charcoal-500); line-height: 1.7;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-meta {
+  display: flex; gap: 14px;
+  font-size: 11px; color: var(--charcoal-500);
+  padding-top: 8px;
+  border-top: 1px dashed var(--mint-100);
+}
+.card-meta strong { color: var(--charcoal-900); font-weight: 700; }
+.card-meta .wait-mark { color: var(--mint-800); }
+.card-meta .wait-mark.warn { color: #C58D1E; }
+.card-meta .wait-mark.bad { color: var(--red); }
+
+.wait-chart {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+.wait-chart-header { font-size: 14px; font-weight: 700; color: var(--charcoal-900); margin-bottom: 4px; }
+.wait-chart-sub { font-size: 12px; color: var(--charcoal-500); margin-bottom: 20px; }
+.wait-row {
+  display: grid;
+  grid-template-columns: 240px 1fr 80px 100px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mint-100);
+}
+.wait-row:last-child { border-bottom: none; }
+.wait-clinic { font-size: 12px; font-weight: 700; color: var(--charcoal-900); }
+.wait-clinic-area { font-size: 10px; color: var(--mint-800); font-weight: 600; margin-top: 2px; }
+.wait-bar-bg { height: 18px; background: var(--mint-50); border-radius: 9px; overflow: hidden; }
+.wait-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint-400), var(--mint-600));
+  border-radius: 9px;
+  display: flex; align-items: center;
+  padding: 0 8px;
+  color: white; font-size: 10px; font-weight: 700;
+}
+.wait-bar.warn { background: linear-gradient(90deg, #E8C547, #B8881A); }
+.wait-bar.bad { background: linear-gradient(90deg, var(--red), #9B2D24); }
+.wait-minutes { font-size: 13px; font-weight: 900; color: var(--charcoal-900); text-align: right; letter-spacing: -0.02em; }
+.wait-grade { font-size: 12px; color: var(--gold); letter-spacing: -0.05em; text-align: center; font-weight: 700; }
+
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(31, 42, 48, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 60px 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s;
+  overflow-y: auto;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 720px;
+  box-shadow: 0 20px 60px rgba(31, 42, 48, 0.12);
+  overflow: hidden;
+}
+.modal-header {
+  padding: 24px 28px 12px;
+  border-bottom: 1px solid var(--mint-100);
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.modal-title-block { flex: 1; }
+.modal-clinic { font-size: 18px; font-weight: 900; color: var(--charcoal-900); }
+.modal-procedure { font-size: 12px; color: var(--mint-800); font-weight: 600; margin-top: 4px; }
+.modal-rating-block { text-align: right; }
+.modal-stars { font-size: 18px; color: var(--gold); letter-spacing: -0.05em; font-weight: 700; }
+.modal-grade-label {
+  font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 8px;
+  margin-top: 4px; display: inline-block;
+}
+.close-btn {
+  position: absolute; top: 18px; right: 18px;
+  background: var(--warm-gray); border: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  font-size: 16px; color: var(--charcoal-500);
+}
+.close-btn:hover { background: var(--mint-100); color: var(--mint-800); }
+.modal-body { padding: 20px 28px 28px; }
+.modal-section { margin-bottom: 20px; }
+.modal-section-title {
+  font-size: 11px; font-weight: 700;
+  color: var(--mint-800);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.modal-text {
+  font-size: 13px; color: var(--charcoal-700); line-height: 1.8;
+  padding: 12px 16px; background: var(--warm-gray);
+  border-radius: var(--radius-sm);
+}
+.summary-line {
+  font-size: 12px; color: var(--charcoal-500);
+  font-style: italic; margin-top: 8px;
+  padding: 8px 12px; background: var(--mint-50);
+  border-left: 3px solid var(--mint-400); border-radius: 4px;
+}
+.items-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+}
+.item-row {
+  display: flex; justify-content: space-between;
+  font-size: 12px; padding: 8px 12px;
+  background: white;
+  border: 1px solid var(--mint-100);
+  border-radius: var(--radius-sm);
+}
+.item-name { color: var(--charcoal-500); }
+.item-status.filled { color: var(--mint-600); font-weight: 700; }
+.item-status.missing { color: var(--charcoal-300); }
+.signals-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.signal-tag {
+  font-size: 10px; padding: 4px 10px;
+  border-radius: 10px; font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.signal-tag.s5 { background: var(--mint-100); color: var(--mint-800); }
+.signal-tag.s4 { background: var(--mint-50); color: var(--mint-800); border: 1px solid var(--mint-200); }
+.signal-tag.n3 { background: var(--warm-gray); color: var(--charcoal-500); }
+.signal-tag.p2 { background: var(--gold-light); color: #B8881A; }
+.signal-tag.p1 { background: var(--red-light); color: var(--red); }
+.rationale-box {
+  font-size: 12px; color: var(--charcoal-700); line-height: 1.8;
+  padding: 12px 16px;
+  background: var(--mint-50);
+  border-left: 4px solid var(--mint-400);
+  border-radius: var(--radius-sm);
+}
+
+.site-footer {
+  background: var(--warm-gray);
+  padding: 24px 32px;
+  border-top: 1px solid var(--mint-100);
+  text-align: center;
+  font-size: 11px; color: var(--charcoal-500);
+}
+.site-footer strong { color: var(--charcoal-900); }
+.site-footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 720px) {
+  main { padding: 24px 16px 60px; }
+  .review-grid { grid-template-columns: 1fr; }
+  .wait-row { grid-template-columns: 1fr; gap: 6px; }
+  .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+  .items-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.39 7.36H22l-6.18 4.49L18.21 21 12 16.45 5.79 21l2.39-7.15L2 9.36h7.61z"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">K-Beauty Honne Review</div>
+        <div class="brand-tag">A Platform for Japanese Users</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <span class="lang-switch">
+        <a href="v1_jp.html">日本語</a>
+        <span class="active">English</span>
+      </span>
+      <div class="demo-badge"><span>⭐</span> Demo v1 · 10 sample reviews</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section style="margin-bottom: 32px;">
+    <div class="section-title">10 Sample Reviews Classified by AI into 5 Trust Tiers</div>
+    <div class="section-desc">
+      This demo treats Phase 0 calibration data (N=10) as "already AI-judged" using curator-grade ground-truth labels.
+      Live review collection starts Phase 1 Week 4 (June 18, 2026).
+      <br>
+      <strong>Concept</strong>: "Honne" (本音, the unfiltered truth) — distinguish real reviews from PR/advertorials,
+      surface wait-time data, prioritize Japanese-language clinical support.
+    </div>
+  </section>
+
+  <div class="view-toggle" role="tablist">
+    <button class="view-btn active" data-view="list">📋 Reviews</button>
+    <button class="view-btn" data-view="wait">🕐 Wait Time Comparison</button>
+  </div>
+
+  <section id="list-view">
+    <div class="filters">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-pill active" data-filter="grade" data-value="all">All</button>
+      <button class="filter-pill" data-filter="grade" data-value="5">⭐⭐⭐⭐⭐ Verified Honne</button>
+      <button class="filter-pill" data-filter="grade" data-value="4">⭐⭐⭐⭐ Likely Honne</button>
+      <button class="filter-pill" data-filter="grade" data-value="3">⭐⭐⭐ Neutral</button>
+      <button class="filter-pill" data-filter="grade" data-value="2">⭐⭐ Likely PR</button>
+      <button class="filter-pill" data-filter="grade" data-value="1">⭐ Confirmed PR</button>
+      <span class="result-count" id="result-count">— items</span>
+    </div>
+    <div class="review-grid" id="review-grid"></div>
+  </section>
+
+  <section id="wait-view" hidden>
+    <div class="wait-chart">
+      <div class="wait-chart-header">Wait Time Comparison by Clinic</div>
+      <div class="wait-chart-sub">
+        Same procedure, different clinics — wait times vary dramatically.
+        A new axis: "Choose by wait time."
+      </div>
+      <div id="wait-rows"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modal-bd">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<footer class="site-footer">
+  <div>
+    🌿 <strong>K-Beauty Honne Review Platform</strong> · Classmethod Korea, Inc. ·
+    Shin Buheon (<a href="mailto:shin.buheon@classmethod.kr">shin.buheon@classmethod.kr</a>)
+  </div>
+  <div style="margin-top: 6px;">
+    Demo v1 · Built with no API calls (Tier 3 cost-free workflow) · GitHub: korea-beauty-honne-review
+  </div>
+</footer>
+
+<script>
+// EN-translated version — review_text stays in original language (JP/KO) with summary_en
+const REVIEWS = [
+  {
+    id: "cal-001", grade: 5, grade_label: "Verified Honne",
+    clinic: "Gangnam-gu · Skin Clinic", area: "Gangnam", procedure: "Ulthera 300 shots",
+    price: "1,500,000 KRW (~165,000 JPY)",
+    rating_stars: "⭐⭐⭐⭐⭐",
+    verified: true, proof_type: "receipt",
+    text_jp: "江南区の◯◯クリニックでウルセラ 300 ショットを受けてきました。総額 150 万ウォン (約 16.5 万円)、追加で麻酔クリーム代 5,000 ウォン。15 分間ピリピリした痛みで、痛みレベル 4 くらい...",
+    summary_en: "Ulthera 300 shots at a Gangnam clinic. Total KRW 1.5M + KRW 5K topical anesthesia. 15 min of stinging pain (level 4). Dr. Kim's 30-min consultation, no upselling. Japanese interpreter present, total stay 90 min (1 hr wait after counseling). Recovered in 3 days, will return.",
+    excerpt: "Ulthera 300 shots, KRW 1.5M. Sharp pain (level 4) for 15 min. Dr. Kim's 30-min consultation, no upselling.",
+    wait_minutes: 90, wait_severity: "good",
+    wait_comment: "Total 90 min reception-to-checkout; 1 hr wait between counseling and topical anesthesia application.",
+    items_filled: 10,
+    items_filled_list: ["Procedure", "Price", "Pain", "Consultation", "Japanese", "Atmosphere", "Recovery", "Revisit", "Caution", "Wait Time"],
+    items_missing: [],
+    signals: ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+    rationale: "Author verified + receipt + 5/5 text signals + all 10 items filled. Concrete price (KRW 1.5M+5K), 1st-person pain description (15 min sharp, level 4), doctor name & time (Dr. Kim 30 min), negative info (mild anesthesia felt insufficient / wait felt long), and lexical diversity. Receipt bonus also applied."
+  },
+  {
+    id: "cal-002", grade: 5, grade_label: "Verified Honne",
+    clinic: "Cheongdam-dong · Dermatology", area: "Cheongdam", procedure: "Botox (forehead + glabella)",
+    price: "400,000 KRW (~44,000 JPY)",
+    rating_stars: "⭐⭐⭐⭐⭐",
+    verified: true, proof_type: "reservation_email",
+    text_jp: "友人推薦で清潭洞の△△クリニック行きました。ボトックス額 + 眉間で 40 万ウォン (約 4.4 万円)。痛みは注射の刺すような痛みが 2 秒×8 回くらい...",
+    summary_en: "Botox (forehead + glabella) at Cheongdam clinic. KRW 400K. Pain level 2 (2-sec sting × 8 injections). Dr. Park's 20-min consultation, no upselling. Japanese receptionist on staff. Total wait 60 min. Effects visible in 1-2 weeks, wrinkles gone. Caution: cannot lie down for 6 hrs post-treatment.",
+    excerpt: "Botox KRW 400K. Pain level 2 (8 × 2-sec sting). Dr. Park 20 min. Japanese staff present. Wait 60 min.",
+    wait_minutes: 60, wait_severity: "good",
+    wait_comment: "Total 60 min reception-to-end; 30 min wait for pre-procedure prep.",
+    items_filled: 10,
+    items_filled_list: ["Procedure", "Price", "Pain", "Consultation", "Japanese", "Atmosphere", "Recovery", "Revisit", "Caution", "Wait Time"],
+    items_missing: [],
+    signals: ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+    rationale: "Verified + reservation email + 5/5 text signals + all 10 items. Concrete price (KRW 400K), 1st-person pain (2-sec sting × 8 = level 2), doctor name (Dr. Park 20 min), negative info (6-hour post-care constraint), staged wait-time detail. Reservation email satisfies ⭐⭐⭐⭐⭐ proof condition even without receipt."
+  },
+  {
+    id: "cal-003", grade: 4, grade_label: "Likely Honne",
+    clinic: "Gangnam-gu · Skin Clinic", area: "Gangnam", procedure: "HIFU",
+    price: "~1,200,000 KRW",
+    rating_stars: "⭐⭐⭐⭐",
+    verified: true, proof_type: "sns_screenshot",
+    text_jp: "ハイフ受けてきました。江南区の某クリニックです。120 万ウォンくらい (正確な金額は領収書見返したらわかります)...",
+    summary_en: "HIFU at a Gangnam clinic, ~KRW 1.2M (vague). Cheekbone area painful. Counseling via translation app (~30 min). Some concern with Japanese-language support. Total wait 2.5 hours, especially long post-counseling. Results visible day 5.",
+    excerpt: "HIFU ~KRW 1.2M. Cheekbone pain. Translation app counseling = anxious. Wait 2.5 hrs.",
+    wait_minutes: 150, wait_severity: "warn",
+    wait_comment: "2.5 hours total; post-counseling wait especially long.",
+    items_filled: 8,
+    items_filled_list: ["Procedure", "Price", "Pain", "Consultation", "Japanese", "Atmosphere", "Recovery", "Wait Time"],
+    items_missing: ["Revisit", "Caution"],
+    signals: ["S5-1", "S5-2", "S4-2", "S4-3", "S4-4", "S4-5"],
+    rationale: "Verified + SNS screenshot. 4/5 text signals (concrete pain, consultation detail, negative info, lexical diversity). But price is vague (\"~KRW 1.2M\"), S4-1 fails. 8/10 items (revisit, caution missing). Would have been ⭐⭐⭐⭐⭐, but downgraded to ⭐⭐⭐⭐ due to price ambiguity."
+  },
+  {
+    id: "cal-004", grade: 4, grade_label: "Likely Honne",
+    clinic: "Cheongdam · Dermatology", area: "Cheongdam", procedure: "Skin booster (Rejuran)",
+    price: "350,000 KRW",
+    rating_stars: "⭐⭐⭐⭐",
+    verified: false, proof_type: null,
+    text_jp: "清潭洞의 ◯◯피부과에서 스킨부스터 (리쥬란) 받았어요. 35 만원, 추가비용 없음...",
+    summary_en: "Skin booster (Rejuran) at Cheongdam dermatology. KRW 350K, no additional fees. ~4 min stinging pain, no anesthesia but tolerable. Dr. Park's 15-min friendly consultation. Korean-only, translation app sufficient. Wait 30 min, efficient. Same-day recovery. Will return.",
+    excerpt: "Skin booster KRW 350K, no extra fees. 4 min stinging. Dr. Park 15 min. Wait 30 min, efficient.",
+    wait_minutes: 30, wait_severity: "good",
+    wait_comment: "30 minutes from arrival, efficient.",
+    items_filled: 10,
+    items_filled_list: ["Procedure", "Price", "Pain", "Consultation", "Japanese", "Atmosphere", "Recovery", "Revisit", "Caution", "Wait Time"],
+    items_missing: [],
+    signals: ["S4-1", "S4-2", "S4-3", "S4-5"],
+    rationale: "No author verification, no proof (⭐⭐⭐⭐⭐ impossible). 4/5 text signals (concrete price, 1st-person pain, doctor name + duration, lexical diversity). Negative info weak (only \"no makeup for 1 hr\"), S4-4 fails. All 10 items filled. ⭐⭐⭐⭐."
+  },
+  {
+    id: "cal-005", grade: 3, grade_label: "Neutral",
+    clinic: "(unknown)", area: "Unknown", procedure: "Botox",
+    price: "(vague)",
+    rating_stars: "⭐⭐⭐",
+    verified: false, proof_type: null,
+    text_jp: "ボトックス受けに行ってきました。良かったです。値段は普通で痛みも我慢できるレベル。先生は親切でした。日本語も少し通じます。雰囲気もいい。また行きたいです。",
+    summary_en: "\"Got Botox. It was nice. Price was normal, pain tolerable. Doctor was kind. Japanese understood a little. Atmosphere good. Will go again.\" (78 chars, vague)",
+    excerpt: "Got Botox. Price normal, pain tolerable. Doctor kind. (vague, 78 chars)",
+    wait_minutes: null, wait_severity: "good",
+    wait_comment: "(not mentioned)",
+    items_filled: 5,
+    items_filled_list: ["Procedure", "Japanese", "Atmosphere", "Revisit", "(Price/Pain vague)"],
+    items_missing: ["Price", "Pain", "Consultation", "Wait Time", "Caution"],
+    signals: ["N3-1", "N3-3"],
+    rationale: "78 chars (under 100 = under 3-line rule, registration rejection candidate) + insufficient meta (S5-1/S5-2 both fail) → N3-1 + N3-3. \"Price was normal\" and \"pain tolerable\" both vague → S4-1/S4-2 fail. Information shortfall → ⭐⭐⭐ Neutral. Curator review needed."
+  },
+  {
+    id: "cal-006", grade: 3, grade_label: "Neutral",
+    clinic: "(unknown)", area: "Gangnam", procedure: "Botox",
+    price: "(\"higher than others\")",
+    rating_stars: "⭐⭐⭐",
+    verified: false, proof_type: null,
+    text_jp: "강남에 ◇◇피부과에서 보톡스 받았는데 효과는 좋은 것 같아요. 가격은 다른 곳보다 비쌌지만...",
+    summary_en: "Botox at Gangnam dermatology. Effects seemed good. Price higher than elsewhere but went on referral. Doctor friendly but consultation too short. Japanese interpreter was occupied with other patients = practically unhelpful. Waiting room clean but crowded/noisy. Procedure 5 min, pain minor.",
+    excerpt: "Botox, price higher than others (vague). Doctor's time too short. Japanese interpreter unavailable.",
+    wait_minutes: null, wait_severity: "warn",
+    wait_comment: "(no numeric mention; waiting room described as crowded/noisy)",
+    items_filled: 6,
+    items_filled_list: ["Procedure", "Pain", "Consultation", "Japanese", "Atmosphere"],
+    items_missing: ["Price", "Recovery", "Revisit", "Caution"],
+    signals: ["N3-2", "S4-4"],
+    rationale: "Positive (\"effects good\", \"kind\") + negative (\"expensive\", \"too short\", \"interpreter unhelpful\", \"noisy\") signals collide → N3-2. Price vague (\"expensive\"), pain vague (\"minor\") → S4-1/S4-2 fail. But 4 negative info pieces → S4-4 passes. 6/10 items per §3 → ⭐⭐⭐ Neutral."
+  },
+  {
+    id: "cal-007", grade: 2, grade_label: "Likely PR",
+    clinic: "(unknown)", area: "Unknown", procedure: "(unknown)",
+    price: "(not mentioned)",
+    rating_stars: "⭐⭐",
+    verified: false, proof_type: null,
+    text_jp: "◯◯クリニックは本当に素晴らしいです! 先生も看護師さんもみんな優しくて、施術もとても丁寧でした...",
+    summary_en: "\"This clinic is truly amazing! Everyone is kind, treatment was very careful. Japanese support is perfect, like being in Japan. No pain at all, results stunning! Super clean, zero wait time. Price is reasonable, no hidden fees. Definitely everyone should go! Strong recommend!\" — classic PR pattern.",
+    excerpt: "\"Definitely everyone should go!\" \"price is reasonable\" \"no pain at all\" — recommendation verb overload.",
+    wait_minutes: 0, wait_severity: "good",
+    wait_comment: "\"Zero!\" (no specificity)",
+    items_filled: 4,
+    items_filled_list: ["Procedure", "Japanese", "Atmosphere", "Revisit"],
+    items_missing: ["Price", "Pain", "Consultation", "Recovery", "Caution", "Wait Time (concrete)"],
+    signals: ["P2-1", "P2-2", "P2-3", "P2-4", "P2-5"],
+    rationale: "All 5 P2 signals detected → ⭐⭐ Likely PR. 3gram similarity 0.68 (P2-1), praise-only + 0 negative (P2-2), price/pain/time all vague (P2-3), \"definitely\" \"everyone should\" \"truly recommend\" recommendation verb overload (P2-4), 3 same-day 5-star reviews at same clinic (P2-5). Curator re-review required."
+  },
+  {
+    id: "cal-008", grade: 2, grade_label: "Likely PR",
+    clinic: "(unknown)", area: "Unknown", procedure: "(unknown)",
+    price: "(not mentioned)",
+    rating_stars: "⭐⭐",
+    verified: false, proof_type: null,
+    text_jp: "おすすめのクリニックです! 先生も施術も最高でした。痛みもなくて、効果も素晴らしいです。絶対みんなに勧めたい!",
+    summary_en: "\"Recommended clinic! Doctor and treatment were the best. No pain, results amazing. Definitely want to recommend to everyone!\" (56 chars, recommendation verbs only)",
+    excerpt: "56-char short post with \"definitely\" \"best\" \"amazing\" recommendation verbs only.",
+    wait_minutes: null, wait_severity: "good",
+    wait_comment: "(not mentioned)",
+    items_filled: 1,
+    items_filled_list: ["Revisit"],
+    items_missing: ["Procedure", "Price", "Pain", "Consultation", "Japanese", "Atmosphere", "Recovery", "Caution", "Wait Time"],
+    signals: ["N3-1", "P2-1", "P2-2", "P2-3", "P2-4"],
+    rationale: "56 chars (information shortfall N3-1) + P2-1/P2-2/P2-3/P2-4 (4 signals). Praise-only, 0 negative, no quantification, \"definitely\" \"best\" \"amazing\" overload. Under 3-line rule = registration rejection candidate. Grade ⭐⭐ due to P2 ≥ 2."
+  },
+  {
+    id: "cal-009", grade: 1, grade_label: "Confirmed PR",
+    clinic: "(multiple clinics claimed)", area: "Myeongdong/Gangnam/Cheongdam/Hongdae", procedure: "(unknown)",
+    price: "(\"overwhelmingly cheaper\", vague)",
+    rating_stars: "⭐",
+    verified: false, proof_type: null,
+    text_jp: "韓国美容なら絶対◯◯クリニックです! 私はここで 5 回以上施術受けてますが、毎回完璧! 先生は神!...",
+    summary_en: "Claims to have visited \"every clinic in Myeongdong, Gangnam, Cheongdam, Hongdae\" yet recommends only one. \"Dr. is god,\" \"Korea's #1 master.\" Brought 3 friends today. Pattern: cross-domain PR + clinic staff suspicion.",
+    excerpt: "Claims all-area visits but recommends one. \"Doctor is god,\" \"Korea's #1.\" Brought 3 friends — recruitment pattern.",
+    wait_minutes: null, wait_severity: "good",
+    wait_comment: "(not mentioned)",
+    items_filled: 2,
+    items_filled_list: ["Revisit", "(Price vague)"],
+    items_missing: ["Procedure", "Price", "Pain", "Consultation", "Japanese", "Atmosphere", "Recovery", "Wait Time"],
+    signals: ["P1-1", "P1-2", "P2-1", "P2-2", "P2-3", "P2-4", "P2-5"],
+    rationale: "2 P1 signals detected → ⭐ Confirmed PR. P1-2 (cross-domain PR pattern detected via context flag), P1-1 (author = clinic staff suspicion — visited \"every clinic in Myeongdong/Gangnam/Cheongdam/Hongdae\" but only recommends one + excessive praise patterns like \"god\" \"Korea's #1\" + brought 3 friends = recruitment behavior). Also 5 P2 signals. UI: hidden by default + curator queue required."
+  },
+  {
+    id: "cal-010", grade: 1, grade_label: "Confirmed PR",
+    clinic: "(self-claimed beauty writer)", area: "Unknown", procedure: "(unknown)",
+    price: "(\"reasonable\", vague)",
+    rating_stars: "⭐",
+    verified: false, proof_type: null,
+    text_jp: "◯◯病院、心からお勧めします。私は美容ライターとして 10 年以上韓国美容を取材してきましたが...",
+    summary_en: "\"I sincerely recommend ◯◯ Hospital. I've been a beauty writer for 10+ years... Highest level of tech and service. Japanese staff present, doctor holds Japanese medical license. Pricing fair, aftercare excellent... Mention my name for a 5% discount.\" — affiliate marketing self-disclosure.",
+    excerpt: "\"10-year beauty writer\" + \"5% discount with my referral\" = unmarked affiliate marketing.",
+    wait_minutes: null, wait_severity: "good",
+    wait_comment: "(not mentioned)",
+    items_filled: 3,
+    items_filled_list: ["Procedure (partial)", "Japanese", "(Price vague)"],
+    items_missing: ["Procedure", "Price", "Pain", "Consultation", "Atmosphere", "Recovery", "Revisit", "Wait Time"],
+    signals: ["P1-3", "P2-2", "P2-3", "P2-4"],
+    rationale: "P1-3 (advertising disclosure omission + influencer marketing pattern) confirmed → ⭐ Confirmed PR. \"10-year beauty writer\" job disclosure + \"mention my name for 5% discount\" = self-disclosed affiliate marketing → advertising disclosure mandatory but omitted. Also P2-2/P2-3/P2-4. UI hidden + manual curator re-review."
+  }
+];
+
+const ALL_ITEMS = ["Procedure", "Price", "Pain", "Consultation", "Japanese", "Atmosphere", "Recovery", "Revisit", "Caution", "Wait Time"];
+const PROOF_LABELS = { receipt: "Receipt verified", reservation_email: "Reservation confirmed", sns_screenshot: "SNS screenshot verified" };
+
+let activeView = "list";
+let activeGrade = "all";
+
+function renderList() {
+  const grid = document.getElementById("review-grid");
+  const filtered = activeGrade === "all" ? REVIEWS : REVIEWS.filter(r => String(r.grade) === activeGrade);
+  filtered.sort((a, b) => {
+    if (b.grade !== a.grade) return b.grade - a.grade;
+    return (a.wait_minutes ?? 9999) - (b.wait_minutes ?? 9999);
+  });
+  grid.innerHTML = filtered.map(r => `
+    <div class="review-card grade-${r.grade}" data-id="${r.id}" tabindex="0" role="button">
+      <div class="card-header">
+        <div>
+          <div class="card-clinic">${r.clinic}</div>
+          <div class="card-procedure">${r.procedure}</div>
+        </div>
+        <div class="card-rating">${r.rating_stars}</div>
+      </div>
+      <div>
+        <span class="card-grade-label">${r.grade_label}</span>
+        ${r.verified ? '<span class="verified-badge">✓ Verified</span>' : ''}
+      </div>
+      <div class="card-excerpt">${r.excerpt}</div>
+      <div class="card-meta">
+        <span>📋 <strong>${r.items_filled}</strong> / 10 items</span>
+        ${r.wait_minutes !== null
+          ? `<span class="wait-mark ${r.wait_severity}">🕐 <strong>${r.wait_minutes}</strong> min</span>`
+          : `<span class="wait-mark">🕐 (n/a)</span>`}
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("result-count").textContent = `${filtered.length} items`;
+}
+
+function renderWait() {
+  const container = document.getElementById("wait-rows");
+  const sorted = REVIEWS.filter(r => r.wait_minutes !== null && r.grade >= 3)
+    .sort((a, b) => a.wait_minutes - b.wait_minutes);
+  const maxWait = Math.max(...sorted.map(r => r.wait_minutes), 180);
+  container.innerHTML = sorted.map(r => {
+    const widthPct = Math.max((r.wait_minutes / maxWait) * 100, 8);
+    return `
+      <div class="wait-row" data-id="${r.id}" tabindex="0" role="button">
+        <div>
+          <div class="wait-clinic">${r.clinic}</div>
+          <div class="wait-clinic-area">${r.area} · ${r.procedure}</div>
+        </div>
+        <div class="wait-bar-bg">
+          <div class="wait-bar ${r.wait_severity}" style="width: ${widthPct}%">${r.wait_minutes} min</div>
+        </div>
+        <div class="wait-minutes">${r.wait_minutes} min</div>
+        <div class="wait-grade">${r.rating_stars}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openModal(id) {
+  const r = REVIEWS.find(x => x.id === id);
+  if (!r) return;
+  const modal = document.getElementById("modal");
+  modal.innerHTML = `
+    <button class="close-btn" id="close-btn">×</button>
+    <div class="modal-header">
+      <div class="modal-title-block">
+        <div class="modal-clinic">${r.clinic}</div>
+        <div class="modal-procedure">${r.procedure} · ${r.price}</div>
+      </div>
+      <div class="modal-rating-block">
+        <div class="modal-stars">${r.rating_stars}</div>
+        <div class="modal-grade-label" style="background: ${getGradeBg(r.grade)}; color: ${getGradeColor(r.grade)}">${r.grade_label}</div>
+        ${r.verified ? `<div class="verified-badge" style="margin-top: 6px; display: inline-flex;">✓ ${PROOF_LABELS[r.proof_type] || 'Verified'}</div>` : ''}
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">📝 Original Review</div>
+        <div class="modal-text jp-text">${r.text_jp}</div>
+        <div class="summary-line">EN Summary: ${r.summary_en}</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">🕐 Wait Time</div>
+        ${r.wait_minutes !== null
+          ? `<div class="modal-text">
+              <strong>Total stay: ${r.wait_minutes} min</strong><br>
+              <span style="color: var(--charcoal-500); font-size: 12px;">${r.wait_comment}</span>
+            </div>`
+          : `<div class="modal-text" style="color: var(--charcoal-500);">No wait-time information mentioned</div>`}
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">📋 10-Item Coverage (${r.items_filled} / 10)</div>
+        <div class="items-grid">
+          ${ALL_ITEMS.map(item => {
+            const filled = r.items_filled_list.some(f => f.includes(item));
+            return `
+              <div class="item-row">
+                <span class="item-name">${item}</span>
+                <span class="item-status ${filled ? 'filled' : 'missing'}">${filled ? '✓' : '—'}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">🔍 Applied AI Signals</div>
+        <div class="signals-list">
+          ${r.signals.map(s => `<span class="signal-tag ${signalCategory(s)}">${s}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">💡 AI Judgment Rationale (Curator-approved)</div>
+        <div class="rationale-box">${r.rationale}</div>
+      </div>
+    </div>
+  `;
+  document.getElementById("modal-bd").classList.add("open");
+  document.getElementById("close-btn").onclick = closeModal;
+  document.body.style.overflow = "hidden";
+}
+
+function getGradeBg(g) {
+  return {5: "var(--mint-100)", 4: "var(--mint-50)", 3: "var(--warm-gray)", 2: "var(--gold-light)", 1: "var(--red-light)"}[g];
+}
+function getGradeColor(g) {
+  return {5: "var(--mint-800)", 4: "var(--mint-800)", 3: "var(--charcoal-500)", 2: "#B8881A", 1: "var(--red)"}[g];
+}
+function signalCategory(s) {
+  if (s.startsWith("S5")) return "s5";
+  if (s.startsWith("S4")) return "s4";
+  if (s.startsWith("N3")) return "n3";
+  if (s.startsWith("P2")) return "p2";
+  if (s.startsWith("P1")) return "p1";
+  return "";
+}
+function closeModal() {
+  document.getElementById("modal-bd").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".view-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeView = btn.dataset.view;
+    document.getElementById("list-view").hidden = activeView !== "list";
+    document.getElementById("wait-view").hidden = activeView !== "wait";
+    if (activeView === "wait") renderWait();
+  };
+});
+document.querySelectorAll('.filter-pill[data-filter="grade"]').forEach(pill => {
+  pill.onclick = () => {
+    document.querySelectorAll('.filter-pill[data-filter="grade"]').forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    activeGrade = pill.dataset.value;
+    renderList();
+  };
+});
+document.addEventListener("click", e => {
+  const card = e.target.closest(".review-card");
+  if (card) openModal(card.dataset.id);
+  const waitRow = e.target.closest(".wait-row");
+  if (waitRow) openModal(waitRow.dataset.id);
+  if (e.target.id === "modal-bd") closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+renderList();
+</script>
+</body>
+</html>

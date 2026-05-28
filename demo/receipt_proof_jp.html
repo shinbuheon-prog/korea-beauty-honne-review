@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="領収書認証 モックアップ — 3 パターン (領収書/予約メール/SNS スクショ) + 一致検証 + 加点シミュレーション">
+<title>領収書 認証モックアップ · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-700);
+  line-height: 1.65;
+  font-size: 14px;
+}
+button { font-family: inherit; cursor: pointer; }
+
+.app-header {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.app-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.h-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+}
+.h-sub {
+  font-size: 11px;
+  color: var(--mint-800);
+  font-weight: 600;
+}
+.demo-badge {
+  font-size: 10px;
+  background: var(--gold-light);
+  color: #B8881A;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid #E8C547;
+  font-weight: 700;
+}
+
+main {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 24px 60px;
+}
+
+.intro {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.intro h2 {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  margin-bottom: 8px;
+}
+.intro p {
+  font-size: 13px;
+  color: var(--charcoal-500);
+}
+.intro .reference {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--mint-800);
+  background: var(--mint-50);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* === Proof type tabs === */
+.proof-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.proof-tab {
+  background: white;
+  border: 2px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+.proof-tab:hover { border-color: var(--mint-400); transform: translateY(-2px); }
+.proof-tab.active {
+  border-color: var(--mint-600);
+  background: linear-gradient(180deg, var(--mint-50) 0%, var(--warm-white) 100%);
+  box-shadow: var(--shadow-md);
+}
+.proof-tab.active.with-bonus {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--warm-white) 100%);
+}
+.proof-icon { font-size: 28px; margin-bottom: 8px; }
+.proof-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+  margin-bottom: 4px;
+}
+.proof-bonus {
+  display: inline-block;
+  font-size: 10px;
+  background: var(--gold);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.proof-desc {
+  font-size: 11px;
+  color: var(--charcoal-500);
+  line-height: 1.6;
+}
+
+/* === Upload zone === */
+.upload-zone {
+  background: white;
+  border: 2px dashed var(--mint-200);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 24px;
+  transition: all 0.2s;
+}
+.upload-zone.drag { border-color: var(--mint-600); background: var(--mint-50); }
+.upload-icon { font-size: 36px; margin-bottom: 8px; }
+.upload-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+  margin-bottom: 6px;
+}
+.upload-sub {
+  font-size: 12px;
+  color: var(--charcoal-500);
+  margin-bottom: 16px;
+}
+.sample-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.sample-btn {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--mint-200);
+  background: white;
+  color: var(--mint-800);
+  border-radius: 16px;
+  transition: all 0.2s;
+}
+.sample-btn:hover { background: var(--mint-400); color: white; border-color: var(--mint-400); }
+
+/* === Processing === */
+.processing {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  display: none;
+}
+.processing.show { display: block; }
+.process-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--mint-100);
+}
+.process-step:last-child { border-bottom: none; }
+.step-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.step-icon.pending { background: var(--warm-gray); color: var(--charcoal-300); }
+.step-icon.running { background: var(--mint-400); color: white; animation: pulse 1s infinite; }
+.step-icon.done { background: var(--mint-600); color: white; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.step-content { flex: 1; }
+.step-name { font-size: 13px; font-weight: 600; color: var(--charcoal-900); }
+.step-detail { font-size: 11px; color: var(--charcoal-500); margin-top: 2px; }
+
+/* === Results === */
+.results {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 24px;
+  display: none;
+}
+.results.show { display: block; }
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.results-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+}
+.verification-badge {
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.verification-badge.verified { background: var(--mint-100); color: var(--mint-800); }
+.verification-badge.pending { background: var(--gold-light); color: #B8881A; }
+.verification-badge.rejected { background: var(--red-light); color: var(--red); }
+
+.match-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+}
+.match-table th, .match-table td {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.match-table th {
+  background: var(--warm-gray);
+  font-weight: 700;
+  color: var(--charcoal-700);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.match-table td.label { color: var(--charcoal-500); font-weight: 600; }
+.match-table td.value { color: var(--charcoal-900); font-weight: 600; }
+.match-table td.status { width: 60px; text-align: center; font-size: 18px; }
+.match-table td.status.ok { color: var(--mint-600); }
+.match-table td.status.ng { color: var(--red); }
+.match-table td.status.warn { color: var(--gold); }
+
+.grade-impact {
+  background: var(--mint-50);
+  border-left: 4px solid var(--mint-600);
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.grade-impact.bonus {
+  background: var(--gold-light);
+  border-color: var(--gold);
+}
+.grade-impact-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint-800);
+  margin-bottom: 4px;
+}
+.grade-impact.bonus .grade-impact-title { color: #B8881A; }
+.grade-impact-desc {
+  font-size: 12px;
+  color: var(--charcoal-700);
+  line-height: 1.7;
+}
+.score-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 8px;
+  background: white;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.score-change.up { color: var(--mint-800); }
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  padding: 12px 16px;
+  background: var(--warm-gray);
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.flow-step {
+  font-weight: 700;
+  color: var(--charcoal-900);
+}
+.flow-arrow { color: var(--mint-600); }
+.flow-result { font-weight: 900; color: var(--mint-800); }
+
+.try-again {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+.try-btn {
+  background: white;
+  border: 1.5px solid var(--mint-400);
+  color: var(--mint-800);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.try-btn:hover { background: var(--mint-50); }
+
+footer {
+  background: var(--warm-gray);
+  padding: 20px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--charcoal-500);
+  border-top: 1px solid var(--mint-100);
+}
+footer strong { color: var(--charcoal-900); }
+footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 700px) {
+  .proof-tabs { grid-template-columns: 1fr; }
+  .match-table th, .match-table td { padding: 8px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <div>
+      <div class="h-title">📃 領収書 認証 モックアップ</div>
+      <div class="h-sub">framework v1.1 §2 ⭐⭐⭐⭐⭐ S5-2 シグナル の 動作 シミュレーション</div>
+    </div>
+    <span class="demo-badge">⭐ Demo</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <h2>3 パターンの認証 + 領収書 提出者には 加点</h2>
+    <p>
+      担当者フィードバック (2026-05-28) を反映し、領収書 だけでなく <strong>予約メール</strong> や
+      <strong>SNS スクショ</strong> でも信頼証明 OK としました。
+      ただし、領収書を提出してくれた方には <strong>信頼スコア +ボーナス</strong> が付くため、
+      自然と「信頼レビュー」 が増える設計です。
+    </p>
+    <span class="reference">参考: framework v1.1 §2 / 設計案 v1.2 §3</span>
+  </div>
+
+  <div class="proof-tabs">
+    <button class="proof-tab active with-bonus" data-proof="receipt">
+      <div class="proof-icon">📃</div>
+      <span class="proof-bonus">+ 加点ボーナス</span>
+      <div class="proof-title">領収書</div>
+      <div class="proof-desc">OCR 抽出 → 病院名・施術名・金額を レビューと突合。最も信頼度高 + 加点。</div>
+    </button>
+    <button class="proof-tab" data-proof="email">
+      <div class="proof-icon">📧</div>
+      <div class="proof-title">予約確認メール</div>
+      <div class="proof-desc">予約メールの 病院名・日付・施術名 で 認証。領収書 不要、加点 なし。</div>
+    </button>
+    <button class="proof-tab" data-proof="sns">
+      <div class="proof-icon">📱</div>
+      <div class="proof-title">SNS スクショ</div>
+      <div class="proof-desc">クリニック公式 SNS の DM・メッセージ画面 でも 認証 OK。手動キュレーター確認。</div>
+    </button>
+  </div>
+
+  <div class="upload-zone" id="upload-zone">
+    <div class="upload-icon" id="upload-icon">📷</div>
+    <div class="upload-title" id="upload-title">サンプル を選んで認証フローを確認</div>
+    <div class="upload-sub" id="upload-sub">本デモは モックアップ です。実画像 アップロード は Phase 2 で 実装予定。</div>
+    <div class="sample-buttons" id="sample-buttons"></div>
+  </div>
+
+  <div class="processing" id="processing">
+    <div class="process-step" data-step="1">
+      <div class="step-icon pending">1</div>
+      <div class="step-content">
+        <div class="step-name">アップロード受付</div>
+        <div class="step-detail">画像 を Supabase Storage に保存 (PII マスキング 自動 実施)</div>
+      </div>
+    </div>
+    <div class="process-step" data-step="2">
+      <div class="step-icon pending">2</div>
+      <div class="step-content">
+        <div class="step-name">OCR / 内容抽出</div>
+        <div class="step-detail">病院名・施術名・金額・日付 を 自動抽出</div>
+      </div>
+    </div>
+    <div class="process-step" data-step="3">
+      <div class="step-icon pending">3</div>
+      <div class="step-content">
+        <div class="step-name">レビュー本文 と 照合</div>
+        <div class="step-detail">fuzzy match で 病院名・施術名・金額 が 一致するか 検証</div>
+      </div>
+    </div>
+    <div class="process-step" data-step="4">
+      <div class="step-icon pending">4</div>
+      <div class="step-content">
+        <div class="step-name">最終判定 + スコア更新</div>
+        <div class="step-detail">verified / pending / rejected を 決定、加点 適用</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="results" id="results">
+    <div class="results-header">
+      <div class="results-title" id="results-title">📋 認証結果</div>
+      <div class="verification-badge" id="verification-badge">—</div>
+    </div>
+
+    <div class="flow" id="flow"></div>
+
+    <table class="match-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>抽出結果</th>
+          <th>レビュー</th>
+          <th>判定</th>
+        </tr>
+      </thead>
+      <tbody id="match-tbody"></tbody>
+    </table>
+
+    <div class="grade-impact" id="grade-impact"></div>
+
+    <div class="try-again">
+      <button class="try-btn" id="try-btn">↻ 別のサンプル を試す</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  🌿 <strong>韓国美容 本音レビュー</strong> · クラスメソッドコリア株式会社 ·
+  <a href="mailto:shin.buheon@classmethod.kr">shin.buheon@classmethod.kr</a>
+  · <a href="index.html">← デモエントリーへ</a>
+</footer>
+
+<script>
+const SAMPLES = {
+  receipt: [
+    {
+      id: "rcp-001",
+      clinic: "江南区・スキンクリニック",
+      procedure: "ウルセラ 300 ショット",
+      amount: "1,500,000 KRW",
+      review_clinic: "江南区・スキンクリニック",
+      review_procedure: "ウルセラ 300 ショット",
+      review_amount: "1,500,000 KRW",
+      match_clinic: "ok",
+      match_procedure: "ok",
+      match_amount: "ok",
+      verdict: "verified",
+      grade_delta: "+0.05 (本人信頼度) + 「領収書検証」 バッジ"
+    },
+    {
+      id: "rcp-002",
+      clinic: "清潭洞・美容皮膚科",
+      procedure: "ボトックス額・眉間",
+      amount: "400,000 KRW",
+      review_clinic: "清潭洞・美容皮膚科",
+      review_procedure: "ボトックス (額 + 眉間)",
+      review_amount: "40 万ウォン",
+      match_clinic: "ok",
+      match_procedure: "ok",
+      match_amount: "ok",
+      verdict: "verified",
+      grade_delta: "+0.05 (本人信頼度) + 「領収書検証」 バッジ"
+    },
+    {
+      id: "rcp-003 (NG)",
+      clinic: "弘大・PR 疑い病院",
+      procedure: "(判読不可)",
+      amount: "—",
+      review_clinic: "弘大・美容皮膚科",
+      review_procedure: "ハイフ",
+      review_amount: "120 万ウォン",
+      match_clinic: "warn",
+      match_procedure: "ng",
+      match_amount: "ng",
+      verdict: "rejected",
+      grade_delta: "認証 NG · ⭐⭐⭐⭐⭐ 不可"
+    }
+  ],
+  email: [
+    {
+      id: "eml-001",
+      clinic: "江南区・スキンクリニック",
+      procedure: "ウルセラ 300 ショット",
+      amount: "—",
+      date: "2026-05-23",
+      review_clinic: "江南区・スキンクリニック",
+      review_procedure: "ウルセラ",
+      review_amount: "—",
+      match_clinic: "ok",
+      match_procedure: "ok",
+      match_amount: "skip",
+      verdict: "verified",
+      grade_delta: "⭐⭐⭐⭐⭐ 認証 OK (加点 なし)"
+    },
+    {
+      id: "eml-002",
+      clinic: "清潭洞・美容皮膚科",
+      procedure: "ボトックス",
+      amount: "—",
+      date: "2026-05-18",
+      review_clinic: "清潭洞・美容皮膚科",
+      review_procedure: "ボトックス (額 + 眉間)",
+      review_amount: "—",
+      match_clinic: "ok",
+      match_procedure: "ok",
+      match_amount: "skip",
+      verdict: "verified",
+      grade_delta: "⭐⭐⭐⭐⭐ 認証 OK"
+    }
+  ],
+  sns: [
+    {
+      id: "sns-001",
+      clinic: "江南区・スキンクリニック (Instagram 公式)",
+      procedure: "ウルセラ 予約確認",
+      amount: "—",
+      review_clinic: "江南区・スキンクリニック",
+      review_procedure: "ウルセラ",
+      review_amount: "—",
+      match_clinic: "ok",
+      match_procedure: "ok",
+      match_amount: "skip",
+      verdict: "pending",
+      grade_delta: "キュレーター確認待ち → 24h 以内に判定"
+    },
+    {
+      id: "sns-002",
+      clinic: "(非公式アカウント)",
+      procedure: "ボトックス 問い合わせ",
+      amount: "—",
+      review_clinic: "清潭洞・美容皮膚科",
+      review_procedure: "ボトックス",
+      review_amount: "—",
+      match_clinic: "ng",
+      match_procedure: "ok",
+      match_amount: "skip",
+      verdict: "rejected",
+      grade_delta: "クリニック公式 ID 確認できず · 認証 NG"
+    }
+  ]
+};
+
+const PROOF_LABELS = {
+  receipt: { name: "領収書", icon: "📃", bonus: true },
+  email: { name: "予約確認メール", icon: "📧", bonus: false },
+  sns: { name: "SNS スクショ", icon: "📱", bonus: false }
+};
+
+let activeProof = "receipt";
+
+// === Tab switching ===
+document.querySelectorAll(".proof-tab").forEach(tab => {
+  tab.onclick = () => {
+    activeProof = tab.dataset.proof;
+    document.querySelectorAll(".proof-tab").forEach(t => {
+      t.classList.toggle("active", t === tab);
+      t.classList.toggle("with-bonus", t === tab && PROOF_LABELS[t.dataset.proof].bonus);
+    });
+    document.getElementById("upload-icon").textContent = PROOF_LABELS[activeProof].icon;
+    document.getElementById("upload-title").textContent =
+      `${PROOF_LABELS[activeProof].name} のサンプル を選んで認証フローを確認`;
+    renderSampleButtons();
+    hideResults();
+  };
+});
+
+function renderSampleButtons() {
+  const container = document.getElementById("sample-buttons");
+  container.innerHTML = SAMPLES[activeProof].map(s => `
+    <button class="sample-btn" data-sample="${s.id}">${s.id}</button>
+  `).join("");
+  container.querySelectorAll(".sample-btn").forEach(btn => {
+    btn.onclick = () => runFlow(btn.dataset.sample);
+  });
+}
+
+function hideResults() {
+  document.getElementById("processing").classList.remove("show");
+  document.getElementById("results").classList.remove("show");
+  document.querySelectorAll(".process-step .step-icon").forEach(el => {
+    el.className = "step-icon pending";
+    const num = el.parentElement.dataset.step;
+    el.textContent = num;
+  });
+}
+
+async function runFlow(sampleId) {
+  const sample = SAMPLES[activeProof].find(s => s.id === sampleId);
+  if (!sample) return;
+
+  hideResults();
+  document.getElementById("processing").classList.add("show");
+
+  const steps = document.querySelectorAll(".process-step");
+  for (let i = 0; i < steps.length; i++) {
+    const icon = steps[i].querySelector(".step-icon");
+    icon.className = "step-icon running";
+    icon.textContent = "⟳";
+    await new Promise(r => setTimeout(r, 420));
+    icon.className = "step-icon done";
+    icon.textContent = "✓";
+  }
+
+  await new Promise(r => setTimeout(r, 250));
+  showResults(sample);
+}
+
+function showResults(sample) {
+  const results = document.getElementById("results");
+  results.classList.add("show");
+
+  document.getElementById("results-title").textContent = `📋 認証結果: ${sample.id}`;
+
+  const badge = document.getElementById("verification-badge");
+  const badgeText = {
+    verified: "✅ Verified",
+    pending: "⏳ Pending (キュレーター確認待ち)",
+    rejected: "❌ Rejected"
+  }[sample.verdict];
+  badge.textContent = badgeText;
+  badge.className = "verification-badge " + sample.verdict;
+
+  const flow = document.getElementById("flow");
+  flow.innerHTML = `
+    <span class="flow-step">${PROOF_LABELS[activeProof].icon} ${PROOF_LABELS[activeProof].name}</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">OCR / 抽出</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">レビュー突合</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-result">${badgeText}</span>
+  `;
+
+  const rows = [
+    {
+      label: "クリニック名", extracted: sample.clinic, review: sample.review_clinic, status: sample.match_clinic
+    },
+    {
+      label: "施術名", extracted: sample.procedure, review: sample.review_procedure, status: sample.match_procedure
+    },
+    {
+      label: "金額", extracted: sample.amount, review: sample.review_amount, status: sample.match_amount
+    }
+  ];
+
+  if (sample.date) {
+    rows.push({
+      label: "日付", extracted: sample.date, review: "—", status: "ok"
+    });
+  }
+
+  const STATUS_ICON = { ok: ["✓", "ok"], ng: ["✗", "ng"], warn: ["⚠", "warn"], skip: ["—", ""] };
+
+  const tbody = document.getElementById("match-tbody");
+  tbody.innerHTML = rows.map(r => {
+    const [icon, cls] = STATUS_ICON[r.status] || ["—", ""];
+    return `
+      <tr>
+        <td class="label">${r.label}</td>
+        <td class="value">${r.extracted}</td>
+        <td class="value">${r.review}</td>
+        <td class="status ${cls}">${icon}</td>
+      </tr>
+    `;
+  }).join("");
+
+  const impact = document.getElementById("grade-impact");
+  const bonus = PROOF_LABELS[activeProof].bonus && sample.verdict === "verified";
+  impact.className = "grade-impact" + (bonus ? " bonus" : "");
+  impact.innerHTML = `
+    <div class="grade-impact-title">💡 等級への影響</div>
+    <div class="grade-impact-desc">
+      ${sample.grade_delta}
+      ${bonus ? '<div class="score-change up">⭐ <strong>領収書 提出者 加点</strong> — 信頼度 累積 80% 到達 加速</div>' : ''}
+    </div>
+  `;
+}
+
+document.getElementById("try-btn").onclick = () => {
+  hideResults();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+renderSampleButtons();
+</script>
+</body>
+</html>

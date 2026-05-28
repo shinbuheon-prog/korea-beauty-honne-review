@@ -50,18 +50,21 @@
 |---|---|---|
 | [scripts/w2_ai_test.py](scripts/w2_ai_test.py) | W2 (deferred) | P1-1 + P1-2 一致率測定 — **Anthropic 有料 API 必要、現在 deferred** (cost-free 方針) |
 
-### 🚀 動くデモ — demo/ (cost-free, API 0 呼び出し)
+### 🚀 動くデモ — demo/ (cost-free, API 0 呼び出し, 6 ページ)
 
-| ファイル | 役割 |
-|---|---|
-| [demo/index.html](demo/index.html) | **エントリーページ** (3 デモ + ロードマップ) |
-| [demo/v1_jp.html](demo/v1_jp.html) | メインデモ (10 件サンプル + 5 段階フィルタ + 待ち時間比較) |
-| [demo/recruit_jp.html](demo/recruit_jp.html) | レビュアー募集ページ (在住者 + 旅行者 並行 / mailto 送信) |
-| [demo/curator_jp.html](demo/curator_jp.html) | キュレーターキャリブレーション (N=10 ラベリング + Cohen's κ + 自動結果判定) |
-| [demo/HOSTING.md](demo/HOSTING.md) | Cloudflare Pages / Netlify / Vercel / GitHub Pages 比較 + セットアップ手順 |
+| ファイル | カテゴリ | 役割 |
+|---|---|---|
+| [demo/index.html](demo/index.html) | エントリー | **6 デモ + ロードマップ + W4 SNS 投稿 へのリンク** |
+| [demo/v1_jp.html](demo/v1_jp.html) | 担当者/関係者 | メインデモ JP (10 件 + 5 段階 + 待ち時間) |
+| [demo/v1_en.html](demo/v1_en.html) | 担当者/関係者 | **メインデモ EN** (海外ゲスト向け · 1040 lines) |
+| [demo/clinics_jp.html](demo/clinics_jp.html) | 担当者/関係者 | **クリニックマスタービュー** (7 クリニック比較 + 並び替え) |
+| [demo/receipt_proof_jp.html](demo/receipt_proof_jp.html) | 機能検証 | **領収書 認証 モックアップ** (3 パターン + 加点シミュ) |
+| [demo/curator_jp.html](demo/curator_jp.html) | キュレーター | N=10 ラベリング + Cohen's κ + 自動結果判定 |
+| [demo/recruit_jp.html](demo/recruit_jp.html) | レビュアー | 在住者 + 旅行者 並行募集 + mailto |
+| [demo/HOSTING.md](demo/HOSTING.md) | — | Cloudflare Pages / Netlify / Vercel 比較 + セットアップ |
 
-**ローカル動作**: ブラウザで `demo/index.html` を開けば即動作 (Google Fonts 以外の外部依存ゼロ)
-**公開公開**: [demo/HOSTING.md](demo/HOSTING.md) で Cloudflare Pages (private repo + 無料) 推奨セットアップ
+**ローカル動作**: `demo/index.html` をブラウザで開けば即動作 (Google Fonts 以外 外部依存ゼロ)
+**公開**: [demo/HOSTING.md](demo/HOSTING.md) で Cloudflare Pages (private repo + 無料) 推奨
 
 ### Phase 2 (Codex 委任) — codex_tasks/
 
@@ -80,7 +83,8 @@
 | [_handoff/phase_strategy_to_july_demo_jp.md](_handoff/phase_strategy_to_july_demo_jp.md) | **Phase 戦略 + 7 月デモ逆算 ソース文書** (NotebookLM/Gemini に追加) |
 | [_handoff/2026-05-28_v1.2_confirmation_request_jp.md](_handoff/2026-05-28_v1.2_confirmation_request_jp.md) | 担当者送付メール/Chat 雛形 |
 | [_handoff/2026-05-28_v1.2_presentation_prompts.md](_handoff/2026-05-28_v1.2_presentation_prompts.md) | 他ツール (Gemini / NotebookLM / ChatGPT / Gamma / Canva) 用プロンプト集 |
-| [_handoff/2026-05-28_v1.2_slack_message_jp.md](_handoff/2026-05-28_v1.2_slack_message_jp.md) | Slack JP メッセージ (メイン/短縮版 + 返信パターン 4 種) |
+| [_handoff/2026-05-28_v1.2_slack_message_jp.md](_handoff/2026-05-28_v1.2_slack_message_jp.md) | Slack JP メッセージ (メイン/短縮 + デモ URL 4 件 + 返信パターン 4 種) |
+| [_handoff/sns_first_posts_w4_jp.md](_handoff/sns_first_posts_w4_jp.md) | **W4 (6/18-) SNS 第 1 週 投稿 draft** (X 5 + Threads 3 + Instagram 2) |
 | [_handoff/presentation/v1.2_jp.html](_handoff/presentation/v1.2_jp.html) | **インタラクティブ HTML プレゼン** (9 スライド · ミント×チャコール · 印刷で PDF 変換可) |
 
 **HTML プレゼンの使い方**:
