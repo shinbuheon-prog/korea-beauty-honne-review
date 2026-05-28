@@ -32,6 +32,22 @@
 | インタビューガイド | [interview_guide.md](interview_guide.md) |
 | レビュアー受け入れテンプレート | [CONTRIBUTING_template.md](CONTRIBUTING_template.md) |
 
+### Phase 1 (Claude 直接) — prompts/
+
+| ファイル | 役割 |
+|---|---|
+| [prompts/p1-1_truth_classifier_v1.md](prompts/p1-1_truth_classifier_v1.md) | 本音 5 段階 真偽判別 AI v1 プロンプト |
+| [prompts/p1-2_ten_items_extractor_v1.md](prompts/p1-2_ten_items_extractor_v1.md) | 10 項目構造化抽出 AI v1 プロンプト |
+| [prompts/p1-3_labeling_guide.md](prompts/p1-3_labeling_guide.md) | キュレーター向けラベリングガイド + 一致率測定シート |
+
+### Phase 2 (Codex 委任) — codex_tasks/
+
+| ファイル | Phase | 役割 |
+|---|---|---|
+| [codex_tasks/c-1_nextjs_app_router_boilerplate.md](codex_tasks/c-1_nextjs_app_router_boilerplate.md) | P2-1 | Next.js 14 App Router + TS strict + Tailwind + Supabase + Bedrock |
+| [codex_tasks/c-2_supabase_schema.md](codex_tasks/c-2_supabase_schema.md) | P2-2 | Supabase 8 テーブル + RLS + Mermaid ERD |
+| [codex_tasks/c-3_receipt_ocr_validator.md](codex_tasks/c-3_receipt_ocr_validator.md) | P2-6 | 領収書/予約メール/SNS スクショ OCR + 一致検証 + 領収書加点 |
+
 ## ライセンス
 
 未定 (Phase 4 公開時に確定)
