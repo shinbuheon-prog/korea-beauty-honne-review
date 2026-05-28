@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="韓国美容 本音レビュー Platform 設計案 v1.2 担当者確認用プレゼンテーション">
+<meta name="description" content="韓国美容 本音レビュー Platform 設計案 v1.2 担当者確認用プレゼンテーション (9 slides)">
 <title>韓国美容 本音レビュー — 設計案 v1.2 ご報告</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,11 +31,7 @@
   --radius-lg: 28px;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif;
@@ -49,12 +45,7 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.deck {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-}
+.deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
 
 .slide {
   position: absolute;
@@ -68,19 +59,17 @@ html, body {
   pointer-events: none;
   transition: opacity 0.5s ease;
   background: var(--warm-white);
+  overflow-y: auto;
 }
 
-.slide.active {
-  opacity: 1;
-  pointer-events: auto;
-}
+.slide.active { opacity: 1; pointer-events: auto; }
 
 .slide-inner {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1100px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
 .eyebrow {
@@ -101,7 +90,7 @@ h1.title {
 }
 
 h2.section-title {
-  font-size: 40px;
+  font-size: 38px;
   font-weight: 700;
   color: var(--charcoal-900);
   line-height: 1.3;
@@ -109,17 +98,10 @@ h2.section-title {
 }
 
 p.lead {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--charcoal-500);
   line-height: 1.8;
   font-weight: 400;
-}
-
-p.subtitle {
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--charcoal-700);
-  margin-top: -8px;
 }
 
 /* === Slide 1: Cover === */
@@ -127,11 +109,7 @@ p.subtitle {
   background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
   position: relative;
 }
-.cover .slide-inner {
-  align-items: center;
-  text-align: center;
-  gap: 32px;
-}
+.cover .slide-inner { align-items: center; text-align: center; gap: 28px; }
 .cover-logo {
   width: 64px;
   height: 64px;
@@ -143,13 +121,9 @@ p.subtitle {
   margin-bottom: 8px;
   box-shadow: var(--shadow-md);
 }
-.cover-logo svg {
-  width: 32px;
-  height: 32px;
-  fill: white;
-}
+.cover-logo svg { width: 32px; height: 32px; fill: white; }
 .cover h1 {
-  font-size: 64px;
+  font-size: 60px;
   font-family: "DM Serif Display", "Noto Sans JP", serif;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -162,25 +136,18 @@ p.subtitle {
   letter-spacing: 0.04em;
 }
 .cover-divider {
-  width: 80px;
-  height: 3px;
-  background: var(--mint-400);
-  border-radius: 2px;
-  margin: 8px 0;
+  width: 80px; height: 3px; background: var(--mint-400);
+  border-radius: 2px; margin: 8px 0;
 }
 .cover-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  color: var(--charcoal-500);
-  font-size: 16px;
-  font-weight: 500;
+  display: flex; flex-direction: column; gap: 6px;
+  color: var(--charcoal-500); font-size: 15px; font-weight: 500;
 }
 .cover-meta .version {
-  font-size: 20px;
-  color: var(--charcoal-700);
-  font-weight: 700;
+  font-size: 20px; color: var(--charcoal-700); font-weight: 700;
 }
+.cover-meta .author { color: var(--charcoal-900); font-weight: 700; font-size: 16px; }
+.cover-meta .company { color: var(--mint-800); font-weight: 600; font-size: 14px; }
 .cover-stars {
   position: absolute;
   font-size: 24px;
@@ -208,281 +175,209 @@ p.subtitle {
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease;
 }
-.feedback-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-.feedback-icon {
-  font-size: 32px;
-  line-height: 1;
-  margin-bottom: 10px;
-}
+.feedback-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.feedback-icon { font-size: 30px; line-height: 1; margin-bottom: 10px; }
 .feedback-headline {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--charcoal-900);
-  margin-bottom: 8px;
-  line-height: 1.5;
+  font-size: 17px; font-weight: 700; color: var(--charcoal-900);
+  margin-bottom: 8px; line-height: 1.5;
 }
-.feedback-desc {
-  font-size: 14px;
-  color: var(--charcoal-500);
-  line-height: 1.7;
-}
+.feedback-desc { font-size: 14px; color: var(--charcoal-500); line-height: 1.7; }
 
 /* === Slide 3: Before / After === */
-.beforeafter {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 8px;
-}
+.beforeafter { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
 .ba-row {
   display: grid;
-  grid-template-columns: 200px 1fr 24px 1fr;
+  grid-template-columns: 180px 1fr 24px 1fr;
   align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
+  gap: 14px;
+  padding: 16px 20px;
   background: var(--warm-white);
   border: 1px solid var(--mint-100);
   border-radius: var(--radius-md);
 }
 .ba-label {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--mint-800);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 13px; font-weight: 700; color: var(--mint-800);
+  letter-spacing: 0.04em; text-transform: uppercase;
 }
 .ba-before {
-  font-size: 15px;
-  color: var(--charcoal-300);
-  text-decoration: line-through;
-  text-decoration-color: var(--charcoal-300);
+  font-size: 14px; color: var(--charcoal-300);
+  text-decoration: line-through; text-decoration-color: var(--charcoal-300);
 }
-.ba-arrow {
-  color: var(--mint-600);
-  font-size: 20px;
-  font-weight: 700;
-  text-align: center;
-}
+.ba-arrow { color: var(--mint-600); font-size: 20px; font-weight: 700; text-align: center; }
 .ba-after {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--charcoal-900);
-  padding: 8px 14px;
-  background: var(--mint-50);
-  border-radius: var(--radius-sm);
+  font-size: 15px; font-weight: 600; color: var(--charcoal-900);
+  padding: 8px 14px; background: var(--mint-50); border-radius: var(--radius-sm);
   display: inline-block;
 }
 
 /* === Slide 4: 待ち時間 design === */
-.waittime-fields {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 4px;
-}
+.waittime-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
 .field-card {
   background: var(--mint-50);
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: 16px;
   text-align: center;
   border: 1.5px solid var(--mint-100);
 }
-.field-icon { font-size: 32px; margin-bottom: 6px; }
-.field-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--charcoal-900);
-  margin-bottom: 6px;
-}
-.field-example {
-  font-size: 12px;
-  color: var(--charcoal-500);
-  line-height: 1.6;
-}
+.field-icon { font-size: 28px; margin-bottom: 6px; }
+.field-name { font-size: 13px; font-weight: 700; color: var(--charcoal-900); margin-bottom: 6px; }
+.field-example { font-size: 11px; color: var(--charcoal-500); line-height: 1.6; }
 
-.clinic-compare {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 4px;
-}
+.clinic-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
 .clinic-card {
   background: var(--warm-white);
   border: 2px solid;
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: 16px;
   position: relative;
 }
 .clinic-card.good { border-color: var(--mint-400); background: linear-gradient(180deg, var(--mint-50) 0%, var(--warm-white) 100%); }
 .clinic-card.warn { border-color: #E8C547; background: linear-gradient(180deg, #FEF8E7 0%, var(--warm-white) 100%); }
 .clinic-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--charcoal-900);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  font-size: 13px; font-weight: 700; color: var(--charcoal-900);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
 }
 .clinic-time {
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--charcoal-900);
-  margin-bottom: 6px;
-  letter-spacing: -0.02em;
+  font-size: 20px; font-weight: 900; color: var(--charcoal-900);
+  margin-bottom: 6px; letter-spacing: -0.02em;
 }
 .clinic-comment {
-  font-size: 12px;
-  color: var(--charcoal-500);
-  font-style: italic;
-  line-height: 1.6;
-  padding: 8px 10px;
-  background: rgba(255,255,255,0.6);
-  border-radius: var(--radius-sm);
-  margin-bottom: 8px;
+  font-size: 11px; color: var(--charcoal-500); font-style: italic;
+  line-height: 1.6; padding: 6px 10px;
+  background: rgba(255,255,255,0.6); border-radius: var(--radius-sm); margin-bottom: 6px;
 }
-.clinic-rating {
-  font-size: 14px;
-  font-weight: 700;
-}
+.clinic-rating { font-size: 13px; font-weight: 700; }
 .clinic-rating.good { color: var(--mint-800); }
 .clinic-rating.warn { color: #C58D1E; }
 .waittime-q {
-  text-align: center;
-  font-size: 14px;
-  color: var(--mint-800);
-  font-weight: 600;
-  padding: 12px;
-  background: var(--mint-50);
-  border-radius: var(--radius-sm);
+  text-align: center; font-size: 13px; color: var(--mint-800); font-weight: 600;
+  padding: 10px; background: var(--mint-50); border-radius: var(--radius-sm);
   border: 1px dashed var(--mint-400);
 }
 
-/* === Slide 5: Roadmap === */
-.roadmap {
-  position: relative;
-  padding-top: 30px;
-}
-.roadmap-line {
-  position: absolute;
-  top: 64px;
-  left: 5%;
-  right: 5%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--mint-200), var(--mint-400), var(--mint-200));
-  border-radius: 2px;
-}
-.milestones {
+/* === Slide 5 NEW: Phase 0-4 全体戦略 === */
+.phase-overview {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: 12px;
   position: relative;
-  z-index: 1;
+  margin-top: 8px;
 }
-.milestone {
+.phase-box {
+  background: var(--warm-white);
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 16px 12px;
+  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  gap: 6px;
+  position: relative;
 }
-.milestone-dot {
-  width: 56px;
-  height: 56px;
-  background: var(--mint-400);
-  border: 4px solid var(--warm-white);
+.phase-box.current {
+  background: linear-gradient(180deg, var(--mint-50) 0%, var(--warm-white) 100%);
+  border-color: var(--mint-400);
+  border-width: 2.5px;
+  box-shadow: var(--shadow-md);
+}
+.phase-num {
+  font-size: 11px; font-weight: 700; color: var(--mint-600);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.phase-period { font-size: 12px; color: var(--charcoal-500); font-weight: 600; }
+.phase-title {
+  font-size: 14px; font-weight: 700; color: var(--charcoal-900);
+  line-height: 1.4; margin-top: 2px;
+}
+.phase-desc { font-size: 10px; color: var(--charcoal-500); line-height: 1.6; }
+.phase-marker {
+  width: 24px; height: 24px;
+  background: var(--mint-400); color: white;
   border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 22px;
-  color: white;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 14px;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 12px; font-weight: 900;
+  margin: 0 auto 6px; box-shadow: var(--shadow-sm);
 }
-.milestone-week {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mint-800);
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
+.phase-marker.done { background: var(--mint-600); }
+.phase-arrow {
+  position: absolute;
+  right: -10px; top: 50%; transform: translateY(-50%);
+  color: var(--mint-400); font-size: 14px; font-weight: 700;
+  z-index: 1;
 }
-.milestone-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--charcoal-900);
-  margin-bottom: 6px;
-  line-height: 1.4;
-}
-.milestone-desc {
-  font-size: 11px;
-  color: var(--charcoal-500);
-  line-height: 1.6;
-}
-.roadmap-goal {
-  margin-top: 28px;
+.phase-goal {
+  margin-top: 16px;
   text-align: center;
   padding: 14px 24px;
   background: var(--mint-50);
   border-radius: var(--radius-md);
   border-left: 5px solid var(--mint-400);
-}
-.roadmap-goal strong {
-  color: var(--charcoal-900);
-  font-size: 16px;
-}
-
-/* === Slide 6: 5 questions === */
-.questions {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 4px;
-}
-.q-card {
-  background: var(--warm-white);
-  border: 1px solid var(--mint-100);
-  border-radius: var(--radius-md);
-  padding: 14px 18px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-.q-card:nth-child(5) {
-  grid-column: 1 / -1;
-}
-.q-num {
-  width: 32px;
-  height: 32px;
-  background: var(--mint-400);
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   font-size: 14px;
-  font-weight: 900;
-  flex-shrink: 0;
 }
-.q-text {
-  flex: 1;
-}
-.q-headline {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--charcoal-900);
-  margin-bottom: 4px;
-  line-height: 1.4;
-}
-.q-desc {
-  font-size: 12px;
-  color: var(--charcoal-500);
-  line-height: 1.6;
-}
-.questions-cta {
+.phase-goal strong { color: var(--charcoal-900); font-size: 15px; }
+
+/* === Slide 6 NEW: 7 月デモ逆算 === */
+.demo-plan {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  position: relative;
   margin-top: 8px;
+}
+.demo-week {
+  background: var(--warm-white);
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.demo-week.current {
+  background: linear-gradient(180deg, var(--mint-100) 0%, var(--mint-50) 100%);
+  border-color: var(--mint-400);
+  border-width: 2.5px;
+}
+.demo-week.target {
+  background: linear-gradient(180deg, #FEF8E7 0%, var(--warm-white) 100%);
+  border-color: var(--gold);
+  border-width: 2.5px;
+  box-shadow: var(--shadow-md);
+}
+.dw-num {
+  font-size: 11px; font-weight: 900;
+  color: var(--mint-600); letter-spacing: 0.05em;
+}
+.demo-week.target .dw-num { color: var(--gold); }
+.dw-date { font-size: 10px; color: var(--charcoal-500); font-weight: 600; }
+.dw-title {
+  font-size: 13px; font-weight: 700; color: var(--charcoal-900);
+  margin-top: 4px; line-height: 1.4;
+}
+.dw-desc { font-size: 10px; color: var(--charcoal-500); line-height: 1.5; }
+.demo-scope {
+  margin-top: 14px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.scope-box {
+  background: var(--warm-white);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  border-left: 4px solid;
+  font-size: 12px;
+}
+.scope-box.in { border-color: var(--mint-400); }
+.scope-box.out { border-color: var(--charcoal-300); }
+.scope-label {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.scope-box.in .scope-label { color: var(--mint-800); }
+.scope-box.out .scope-label { color: var(--charcoal-500); }
+.demo-message {
+  margin-top: 12px;
   text-align: center;
   font-size: 13px;
   color: var(--mint-800);
@@ -492,75 +387,115 @@ p.subtitle {
   border-radius: var(--radius-sm);
 }
 
-/* === Slide 7: Thank you === */
+/* === Slide 7: Phase 1 Roadmap === */
+.roadmap { position: relative; padding-top: 30px; }
+.roadmap-line {
+  position: absolute; top: 64px; left: 5%; right: 5%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mint-200), var(--mint-400), var(--mint-200));
+  border-radius: 2px;
+}
+.milestones {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  position: relative; z-index: 1;
+}
+.milestone {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.milestone-dot {
+  width: 52px; height: 52px;
+  background: var(--mint-400);
+  border: 4px solid var(--warm-white);
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 22px; color: white;
+  box-shadow: var(--shadow-sm); margin-bottom: 12px;
+}
+.milestone-week {
+  font-size: 12px; font-weight: 700; color: var(--mint-800);
+  letter-spacing: 0.04em; margin-bottom: 4px;
+}
+.milestone-title {
+  font-size: 13px; font-weight: 700; color: var(--charcoal-900);
+  margin-bottom: 4px; line-height: 1.4;
+}
+.milestone-desc { font-size: 11px; color: var(--charcoal-500); line-height: 1.6; }
+.roadmap-goal {
+  margin-top: 24px; text-align: center;
+  padding: 12px 24px;
+  background: var(--mint-50); border-radius: var(--radius-md);
+  border-left: 5px solid var(--mint-400);
+}
+.roadmap-goal strong { color: var(--charcoal-900); font-size: 15px; }
+
+/* === Slide 8: 5 questions === */
+.questions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 4px; }
+.q-card {
+  background: var(--warm-white);
+  border: 1px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.q-card:nth-child(5) { grid-column: 1 / -1; }
+.q-num {
+  width: 30px; height: 30px;
+  background: var(--mint-400); color: white;
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 14px; font-weight: 900; flex-shrink: 0;
+}
+.q-text { flex: 1; }
+.q-headline {
+  font-size: 14px; font-weight: 700; color: var(--charcoal-900);
+  margin-bottom: 4px; line-height: 1.4;
+}
+.q-desc { font-size: 12px; color: var(--charcoal-500); line-height: 1.6; }
+.questions-cta {
+  margin-top: 8px; text-align: center;
+  font-size: 13px; color: var(--mint-800); font-weight: 600;
+  padding: 10px;
+  background: var(--mint-50); border-radius: var(--radius-sm);
+}
+
+/* === Slide 9: Thank you === */
 .thanks {
   background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 50%, var(--mint-100) 100%);
 }
-.thanks .slide-inner {
-  align-items: center;
-  text-align: center;
-  gap: 28px;
-}
-.thanks-icon {
-  font-size: 56px;
-  margin-bottom: 8px;
-}
+.thanks .slide-inner { align-items: center; text-align: center; gap: 24px; }
+.thanks-icon { font-size: 56px; margin-bottom: 4px; }
 .thanks-msg {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--charcoal-900);
-  line-height: 1.5;
-  max-width: 700px;
+  font-size: 26px; font-weight: 700; color: var(--charcoal-900);
+  line-height: 1.5; max-width: 700px;
 }
-.thanks-sub {
-  font-size: 16px;
-  color: var(--charcoal-500);
-  margin-top: -12px;
-}
-.actions {
-  display: flex;
-  gap: 16px;
-  margin-top: 12px;
-}
+.thanks-sub { font-size: 15px; color: var(--charcoal-500); margin-top: -8px; }
+.actions { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
 .action-card {
   background: var(--warm-white);
   border: 2px solid var(--mint-400);
   border-radius: var(--radius-md);
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  padding: 12px 18px;
+  display: flex; align-items: center; gap: 10px;
   box-shadow: var(--shadow-sm);
 }
-.action-icon { font-size: 22px; }
-.action-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--charcoal-900);
-}
+.action-icon { font-size: 20px; }
+.action-text { font-size: 12px; font-weight: 600; color: var(--charcoal-900); }
 .contact {
-  margin-top: 20px;
-  padding-top: 20px;
+  margin-top: 16px; padding-top: 16px;
   border-top: 1px solid var(--mint-200);
-  width: 360px;
-  font-size: 13px;
+  width: 400px; font-size: 13px;
   color: var(--charcoal-500);
+  line-height: 1.8;
 }
-.contact a {
-  color: var(--mint-800);
-  text-decoration: none;
-  font-weight: 600;
-}
+.contact .name { color: var(--charcoal-900); font-weight: 700; font-size: 14px; }
+.contact .company { color: var(--mint-800); font-weight: 600; }
+.contact a { color: var(--mint-800); text-decoration: none; font-weight: 600; }
 
 /* === Nav === */
 .nav {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
+  position: fixed; bottom: 24px; left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: flex; align-items: center; gap: 8px;
   z-index: 100;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
@@ -569,65 +504,39 @@ p.subtitle {
   box-shadow: var(--shadow-md);
 }
 .nav-btn {
-  width: 32px;
-  height: 32px;
+  width: 32px; height: 32px;
   background: var(--mint-50);
-  border: none;
-  border-radius: 50%;
+  border: none; border-radius: 50%;
   cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 14px;
-  color: var(--mint-800);
+  display: flex; justify-content: center; align-items: center;
+  font-size: 14px; color: var(--mint-800);
   transition: background 0.2s;
 }
 .nav-btn:hover { background: var(--mint-200); }
 .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-.dots {
-  display: flex;
-  gap: 6px;
-  margin: 0 8px;
-}
+.dots { display: flex; gap: 6px; margin: 0 8px; }
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--mint-200);
-  cursor: pointer;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--mint-200); cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
-.dot.active {
-  background: var(--mint-600);
-  transform: scale(1.3);
-}
+.dot.active { background: var(--mint-600); transform: scale(1.3); }
 .slide-num {
-  font-size: 12px;
-  color: var(--charcoal-500);
-  font-weight: 600;
-  min-width: 30px;
-  text-align: right;
+  font-size: 12px; color: var(--charcoal-500); font-weight: 600;
+  min-width: 30px; text-align: right;
 }
 
 .hint {
-  position: fixed;
-  bottom: 80px;
-  left: 50%;
+  position: fixed; bottom: 80px; left: 50%;
   transform: translateX(-50%);
-  font-size: 11px;
-  color: var(--charcoal-300);
-  letter-spacing: 0.04em;
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity 1s ease;
+  font-size: 11px; color: var(--charcoal-300);
+  letter-spacing: 0.04em; pointer-events: none;
+  opacity: 1; transition: opacity 1s ease;
 }
 .hint.hidden { opacity: 0; }
 
-/* === Print (PDF) === */
-@page {
-  size: A4 landscape;
-  margin: 0;
-}
+/* === Print === */
+@page { size: A4 landscape; margin: 0; }
 @media print {
   html, body { height: auto; overflow: visible; background: white; }
   .deck { height: auto; width: 100%; }
@@ -636,23 +545,24 @@ p.subtitle {
     page-break-after: always;
     opacity: 1 !important;
     pointer-events: auto;
-    height: 100vh;
-    min-height: 100vh;
+    height: 100vh; min-height: 100vh;
     inset: auto;
   }
   .nav, .hint { display: none !important; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .slide { padding: 32px 24px; }
   h1.title, .cover h1 { font-size: 36px; }
-  h2.section-title { font-size: 26px; }
-  .feedback-grid, .clinic-compare, .questions { grid-template-columns: 1fr; }
-  .waittime-fields { grid-template-columns: 1fr; }
-  .milestones { grid-template-columns: 1fr; gap: 16px; }
+  h2.section-title { font-size: 24px; }
+  .feedback-grid, .clinic-compare, .questions, .demo-scope { grid-template-columns: 1fr; }
+  .waittime-fields, .phase-overview { grid-template-columns: 1fr 1fr; }
+  .demo-plan { grid-template-columns: repeat(3, 1fr); }
+  .milestones { grid-template-columns: 1fr; gap: 12px; }
   .roadmap-line { display: none; }
   .ba-row { grid-template-columns: 1fr; }
   .ba-arrow { display: none; }
+  .phase-arrow { display: none; }
 }
 </style>
 </head>
@@ -676,7 +586,8 @@ p.subtitle {
     <div class="cover-meta">
       <div class="version">設計案 v1.2 のご報告</div>
       <div>2026 年 5 月 28 日</div>
-      <div>シン・ブホン</div>
+      <div class="author">シン・ブホン (Shin Buheon)</div>
+      <div class="company">クラスメソッドコリア株式会社</div>
     </div>
   </div>
 </section>
@@ -727,25 +638,25 @@ p.subtitle {
         <div class="ba-label">検証項目</div>
         <div class="ba-before">9 項目</div>
         <div class="ba-arrow">→</div>
-        <div><span class="ba-after">10 項目 (待ち時間を追加)</span></div>
+        <div><span class="ba-after">10 項目 (待ち時間を追加) ✅</span></div>
       </div>
       <div class="ba-row">
         <div class="ba-label">投稿開始</div>
         <div class="ba-before">完全な情報が必須</div>
         <div class="ba-arrow">→</div>
-        <div><span class="ba-after">3 行から始めて OK (後で追加可能)</span></div>
+        <div><span class="ba-after">3 行から始めて OK (後で追加可能) ✅</span></div>
       </div>
       <div class="ba-row">
         <div class="ba-label">信頼確認</div>
         <div class="ba-before">領収書のみ</div>
         <div class="ba-arrow">→</div>
-        <div><span class="ba-after">3 パターン OK (領収書 / 予約メール / SNS)</span></div>
+        <div><span class="ba-after">3 パターン OK (領収書 / 予約メール / SNS) ✅</span></div>
       </div>
       <div class="ba-row">
         <div class="ba-label">初期声かけ</div>
         <div class="ba-before">在住者のみ</div>
         <div class="ba-arrow">→</div>
-        <div><span class="ba-after">在住者 + 旅行者 並行</span></div>
+        <div><span class="ba-after">在住者 + 旅行者 並行 ✅</span></div>
       </div>
     </div>
   </div>
@@ -791,18 +702,141 @@ p.subtitle {
       </div>
     </div>
     <div class="waittime-q">
-      → 同じウルセラを受けるなら、待ち時間ベースで選ぶ という新しい判断軸が生まれます。
+      → 同じウルセラを受けるなら、待ち時間ベースで選ぶ という新しい判断軸が生まれます
     </div>
   </div>
 </section>
 
-<!-- ===== Slide 5: Roadmap ===== -->
+<!-- ===== Slide 5 NEW: Phase 0-4 全体戦略 ===== -->
 <section class="slide" data-slide="5">
   <div class="slide-inner">
     <div>
-      <div class="eyebrow">Roadmap</div>
-      <h2 class="section-title">次の 3 ヶ月の道のり</h2>
-      <p class="lead">ご確認いただきましたら、すぐに動き始めます。</p>
+      <div class="eyebrow">Big Picture · 12 months</div>
+      <h2 class="section-title">12 ヶ月の全体戦略</h2>
+      <p class="lead">Phase 0 (今ここ) から Phase 4 まで、全体の流れをお伝えします。</p>
+    </div>
+    <div class="phase-overview">
+      <div class="phase-box current">
+        <div class="phase-marker done">✓</div>
+        <div class="phase-num">Phase 0 · 今ここ</div>
+        <div class="phase-period">5 月末まで</div>
+        <div class="phase-title">設計の確定</div>
+        <div class="phase-desc">フィードバック反映<br>準備完了</div>
+        <span class="phase-arrow">›</span>
+      </div>
+      <div class="phase-box">
+        <div class="phase-marker">1</div>
+        <div class="phase-num">Phase 1</div>
+        <div class="phase-period">6 月〜8 月</div>
+        <div class="phase-title">AI とデータの準備</div>
+        <div class="phase-desc">本音判定 AI<br>初期レビュー 50-100 件</div>
+        <span class="phase-arrow">›</span>
+      </div>
+      <div class="phase-box">
+        <div class="phase-marker">2</div>
+        <div class="phase-num">Phase 2</div>
+        <div class="phase-period">9 月〜11 月</div>
+        <div class="phase-title">Web 版の構築</div>
+        <div class="phase-desc">実際に使える<br>Web プラットフォーム</div>
+        <span class="phase-arrow">›</span>
+      </div>
+      <div class="phase-box">
+        <div class="phase-marker">3</div>
+        <div class="phase-num">Phase 3</div>
+        <div class="phase-period">12 月〜翌 2 月</div>
+        <div class="phase-title">公開・ユーザー獲得</div>
+        <div class="phase-desc">100-500 名<br>+ 精度測定</div>
+        <span class="phase-arrow">›</span>
+      </div>
+      <div class="phase-box">
+        <div class="phase-marker">4</div>
+        <div class="phase-num">Phase 4</div>
+        <div class="phase-period">3 月〜5 月</div>
+        <div class="phase-title">課金テスト・拡大</div>
+        <div class="phase-desc">月 500 円プラン<br>累計 1,000 件</div>
+      </div>
+    </div>
+    <div class="phase-goal">
+      🎯 <strong>12 ヶ月後</strong>: 日本人が韓国美容クリニックを選ぶ時の <strong>「最初に見る場所」</strong> を目指します
+    </div>
+  </div>
+</section>
+
+<!-- ===== Slide 6 NEW: 7 月デモ逆算 ===== -->
+<section class="slide" data-slide="6">
+  <div class="slide-inner">
+    <div>
+      <div class="eyebrow">⭐ Demo Plan · July 2026</div>
+      <h2 class="section-title">7 月デモ会に向けた 7 週間プラン</h2>
+      <p class="lead">「動くもの」 を 7 月中旬に担当者 + 関係者にお見せできるよう、道筋を引きました。</p>
+    </div>
+    <div class="demo-plan">
+      <div class="demo-week current">
+        <div class="dw-num">W1 ✅</div>
+        <div class="dw-date">5/28〜6/3</div>
+        <div class="dw-title">土台完成</div>
+        <div class="dw-desc">設計 · プロンプト · GitHub</div>
+      </div>
+      <div class="demo-week">
+        <div class="dw-num">W2</div>
+        <div class="dw-date">6/4〜6/10</div>
+        <div class="dw-title">AI が動く</div>
+        <div class="dw-desc">サンプル判定テスト</div>
+      </div>
+      <div class="demo-week">
+        <div class="dw-num">W3</div>
+        <div class="dw-date">6/11〜6/17</div>
+        <div class="dw-title">デモ画面試作</div>
+        <div class="dw-desc">待ち時間比較ビュー</div>
+      </div>
+      <div class="demo-week">
+        <div class="dw-num">W4</div>
+        <div class="dw-date">6/18〜6/24</div>
+        <div class="dw-title">SNS 募集開始</div>
+        <div class="dw-desc">在住者 + 旅行者</div>
+      </div>
+      <div class="demo-week">
+        <div class="dw-num">W5</div>
+        <div class="dw-date">6/25〜7/1</div>
+        <div class="dw-title">リアルデータ統合</div>
+        <div class="dw-desc">AI 判定反映</div>
+      </div>
+      <div class="demo-week">
+        <div class="dw-num">W6</div>
+        <div class="dw-date">7/2〜7/8</div>
+        <div class="dw-title">仕上げ + リハ</div>
+        <div class="dw-desc">UX 調整</div>
+      </div>
+      <div class="demo-week target">
+        <div class="dw-num">W7 🎯</div>
+        <div class="dw-date">7/9〜7/15</div>
+        <div class="dw-title">デモ会</div>
+        <div class="dw-desc">お披露目!</div>
+      </div>
+    </div>
+    <div class="demo-scope">
+      <div class="scope-box in">
+        <div class="scope-label">✅ デモで動くもの</div>
+        サンプル 10-15 件 · AI 5 段階判定 · 待ち時間軸比較
+      </div>
+      <div class="scope-box out">
+        <div class="scope-label">⏭ Phase 2 以降</div>
+        認証 · 領収書 OCR · 月額課金
+      </div>
+    </div>
+    <div class="demo-message">
+      7 月中旬には、コンセプトの心臓部 (本音判定 + 待ち時間軸) が動くものをお見せできます
+    </div>
+  </div>
+</section>
+
+<!-- ===== Slide 7: Phase 1 Roadmap ===== -->
+<section class="slide" data-slide="7">
+  <div class="slide-inner">
+    <div>
+      <div class="eyebrow">Phase 1 Roadmap</div>
+      <h2 class="section-title">Phase 1 — 3 ヶ月の道のり</h2>
+      <p class="lead">GO サインをいただきましたら、すぐに動き始めます。</p>
     </div>
     <div class="roadmap">
       <div class="roadmap-line"></div>
@@ -840,13 +874,13 @@ p.subtitle {
       </div>
     </div>
     <div class="roadmap-goal">
-      🎯 <strong>3 ヶ月後の目標</strong>: 「これは使えそう!」と判断できる材料が揃う状態
+      🎯 <strong>3 ヶ月後の目標</strong>: 「これは使えそう!」 と判断できる材料が揃う状態 (Phase 2 着手判断)
     </div>
   </div>
 </section>
 
-<!-- ===== Slide 6: 5 questions ===== -->
-<section class="slide" data-slide="6">
+<!-- ===== Slide 8: 5 questions ===== -->
+<section class="slide" data-slide="8">
   <div class="slide-inner">
     <div>
       <div class="eyebrow">30-min MTG Request</div>
@@ -891,13 +925,13 @@ p.subtitle {
       </div>
     </div>
     <div class="questions-cta">
-      → ご都合のよろしい日時を 2-3 候補お知らせください。オンライン 30 分で十分です。
+      → 今すぐ決める必要はありません。Phase 2 (3 ヶ月後) までに、オンライン 30 分で十分です。
     </div>
   </div>
 </section>
 
-<!-- ===== Slide 7: Thank you ===== -->
-<section class="slide thanks" data-slide="7">
+<!-- ===== Slide 9: Thank you ===== -->
+<section class="slide thanks" data-slide="9">
   <div class="slide-inner">
     <div class="thanks-icon">🌿</div>
     <div class="thanks-msg">あなたのご意見が、<br>このプロジェクトの土台になっています</div>
@@ -909,11 +943,13 @@ p.subtitle {
       </div>
       <div class="action-card">
         <span class="action-icon">📅</span>
-        <span class="action-text">30 分 MTG の候補日 2-3 (Slide 6)</span>
+        <span class="action-text">30 分 MTG の候補日 2-3 (Slide 8)</span>
       </div>
     </div>
     <div class="contact">
-      ご連絡先: <a href="mailto:shin.buheon@classmethod.jp">shin.buheon@classmethod.jp</a>
+      <div class="name">シン・ブホン (Shin Buheon)</div>
+      <div class="company">クラスメソッドコリア株式会社</div>
+      <div><a href="mailto:shin.buheon@classmethod.kr">shin.buheon@classmethod.kr</a></div>
     </div>
   </div>
 </section>
@@ -926,7 +962,7 @@ p.subtitle {
   <button class="nav-btn" id="prev" aria-label="Previous slide">‹</button>
   <div class="dots" id="dots"></div>
   <button class="nav-btn" id="next" aria-label="Next slide">›</button>
-  <div class="slide-num" id="slideNum">1 / 7</div>
+  <div class="slide-num" id="slideNum">1 / 9</div>
 </div>
 
 <script>
