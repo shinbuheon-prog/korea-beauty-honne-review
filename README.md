@@ -48,6 +48,21 @@
 | [codex_tasks/c-2_supabase_schema.md](codex_tasks/c-2_supabase_schema.md) | P2-2 | Supabase 8 テーブル + RLS + Mermaid ERD |
 | [codex_tasks/c-3_receipt_ocr_validator.md](codex_tasks/c-3_receipt_ocr_validator.md) | P2-6 | 領収書/予約メール/SNS スクショ OCR + 一致検証 + 領収書加点 |
 
+### 担当者送付 (_handoff/)
+
+| ファイル | 役割 |
+|---|---|
+| [_handoff/2026-05-28_v1.2_gamma_slide_outline_jp.md](_handoff/2026-05-28_v1.2_gamma_slide_outline_jp.md) | Gamma スライド構成案 (確定) |
+| [_handoff/2026-05-28_v1.2_confirmation_request_jp.md](_handoff/2026-05-28_v1.2_confirmation_request_jp.md) | 担当者送付メール/Chat 雛形 |
+| [_handoff/2026-05-28_v1.2_presentation_prompts.md](_handoff/2026-05-28_v1.2_presentation_prompts.md) | 他ツール (Gemini / NotebookLM / ChatGPT / Canva) 用プロンプト集 |
+| [_handoff/presentation/v1.2_jp.html](_handoff/presentation/v1.2_jp.html) | **インタラクティブ HTML プレゼン** (7 スライド · ミント×チャコール · 印刷で PDF 変換可) |
+
+**HTML プレゼンの使い方**:
+- ブラウザで開く → ←/→ キーまたは画面下のボタンで移動
+- F キーでフルスクリーン
+- P キーで PDF 印刷 (担当者送付用)
+- GitHub Pages 有効化で公開 URL として共有可能
+
 ## ライセンス
 
 未定 (Phase 4 公開時に確定)
