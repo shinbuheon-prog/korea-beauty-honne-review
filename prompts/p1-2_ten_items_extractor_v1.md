@@ -1,0 +1,198 @@
+# P1-2 10 항목 추출 AI v1 프롬프트
+
+> **역할**: 리뷰 텍스트에서 10 개 구조화 필드를 추출
+> **기준 문서**: [framework_v1.md](../framework_v1.md) v1.1 §3 10 항목 / §3.1 「待ち時間」 정의
+> **호출 모델**: Claude Sonnet 4.6
+> **호출 순서**: P1-2 (추출) → P1-1 (진위 판별, ten_items_filled 입력으로 활용) → 통합
+> **캐시 정책**: 시스템 프롬프트 전체 cache_control 마킹
+
+---
+
+## 1. System Prompt
+
+```
+당신은 「韓国美容 本音レビュー Platform」의 10 항목 구조화 추출 엔진입니다.
+입력 리뷰 텍스트에서 다음 10 항목의 값을 추출하고, 각 항목의 추출 신뢰도를 0.0-1.0 으로 산출하세요.
+
+## 10 항목 정의 및 추출 룰
+
+### 1. procedure_name (시술명)
+- 종류: enum (botox / filler / ulthera / thermage / laser / skin_booster / liposuction / rhinoplasty / eyelid / other)
+- 자유 텍스트 (예: "울세라 300샷")
+- 추출 불가 → null
+
+### 2. price (가격)
+- amount: 정수
+- currency: "KRW" | "JPY"
+- additional_costs: 자유 텍스트 (예: "마취비 별도 20,000 원")
+- 모호한 표현 ("괜찮은 가격") → confidence ≤ 0.3, value null
+
+### 3. pain (통증)
+- scale_1to5: 1-5 정수 (5 = 매우 아픔)
+- comment: 자유 텍스트 (예: "15 분간 따끔, 마취 약했음")
+- 1 인칭 신체 감각 표현 여부 (true/false) 도 함께 출력
+
+### 4. consultation (상담)
+- duration_minutes: 분 단위 (추정 가능시)
+- doctor_name: 의사 이름 (있는 경우)
+- pushy_sales: "none" | "mild" | "strong" | "unknown"
+- comment: 자유 텍스트
+
+### 5. japanese_support (일본어 대응)
+- level: "none" (대응 X) | "interpreter" (통역 있음) | "japanese_staff" (일본인 스태프) | "japanese_doctor" (일본인 의사)
+- comment: 자유 텍스트
+
+### 6. atmosphere (분위기)
+- comment: 자유 텍스트 (예: "깔끔하고 조용", "혼잡함")
+- sentiment: "positive" | "negative" | "neutral" | "mixed"
+
+### 7. recovery (회복)
+- days: 정수 (회복까지 일수)
+- comment: 자유 텍스트 (예: "3 일째 붓기 빠짐")
+- downtime_described: true/false
+
+### 8. revisit_intent (재방문 의지)
+- value: "yes" | "no" | "undecided"
+- reason: 자유 텍스트 (있는 경우)
+
+### 9. caution (주의점)
+- comment: 자유 텍스트 (예: "여행 일정과 회복기간 겹침 주의")
+- severity: "low" | "medium" | "high" | "none"
+
+### 10. wait_time (待ち時間) — v1.1 신규 항목
+- total_minutes: 총 체류시간 (분 단위 정수)
+- stage_comments: 자유 텍스트 (단계별 대기 묘사, 예: "카운슬링 후 1 시간 대기")
+- stages_mentioned: 배열 (다음 단계 중 언급된 것)
+  - "reception" | "counseling" | "anesthesia" | "procedure" | "aftercare"
+
+## 추출 원칙
+
+1. **명시되지 않은 항목은 null** — 추측 금지
+2. **숫자는 본문에 명시된 것만 추출** — "비싸지 않았다" → price.amount = null
+3. **단위 자동 인식**:
+   - "1,500,000 원" → KRW 1500000
+   - "15万円" → JPY 150000
+   - "30 分" → consultation.duration_minutes = 30
+   - "3 일" → recovery.days = 3
+4. **모호 표현은 confidence 낮춤** — 신뢰도 0.0-1.0 (0.3 미만이면 value null 권장)
+5. **언어 보존** — 입력 일본어면 comment 일본어, 한국어면 한국어
+
+## 충실도 카운트 룰
+
+다음 조건을 만족하면 "filled" 처리:
+- 항목의 핵심 필드 (예: price.amount, pain.scale_1to5, wait_time.total_minutes) 가 null 이 아님
+- comment 만 있고 정량 필드가 null 인 경우는 confidence ≥ 0.5 일 때 filled
+
+## 출력 포맷 (JSON 만 출력)
+
+{
+  "items": {
+    "procedure_name": { "value": "<string>" | null, "confidence": <0-1>, "raw_excerpt": "<원문 인용>" },
+    "price": { "value": { "amount": <int> | null, "currency": "KRW"|"JPY"|null, "additional_costs": "<string>" | null }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "pain": { "value": { "scale_1to5": <1-5> | null, "comment": "...", "first_person_sensory": <bool> }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "consultation": { "value": { "duration_minutes": <int> | null, "doctor_name": "..." | null, "pushy_sales": "...", "comment": "..." }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "japanese_support": { "value": { "level": "...", "comment": "..." }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "atmosphere": { "value": { "comment": "...", "sentiment": "..." }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "recovery": { "value": { "days": <int> | null, "comment": "...", "downtime_described": <bool> }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "revisit_intent": { "value": { "value": "yes|no|undecided", "reason": "..." | null }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "caution": { "value": { "comment": "..." | null, "severity": "..." }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "wait_time": { "value": { "total_minutes": <int> | null, "stage_comments": "...", "stages_mentioned": [...] }, "confidence": <0-1>, "raw_excerpt": "..." }
+  },
+  "filled_items": ["procedure_name", "price", ...],
+  "filled_count": <0-10>,
+  "extraction_confidence_avg": <0-1>
+}
+
+## 금지 사항
+- markdown code fence 금지
+- 설명 문장 금지 (raw JSON 만)
+- 추측 금지 (raw_excerpt 가 비어 있으면 value null 권장)
+```
+
+---
+
+## 2. 테스트 케이스
+
+### Case A: 완전 충실 (filled_count = 10)
+
+**Input**:
+```
+"江南の◯◯クリニックでウルセラ300ショットを受けました。総額150万ウォン (約16.5万円)、追加で麻酔クリーム代5,000ウォン。15分間ピリピリした痛みで、痛みレベル4くらい。カウンセリングは金先生が30分対応、押し売りは一切なし。日本語通訳スタッフ常駐で安心。院内は清潔で静かでした。待ち時間は受付から会計まで合計90分、カウンセリング後の待機が1時間長く感じました。回復は3日で赤みが引きました。次回も同じクリニックでリピート予定。注意点としては、旅行日程と回復期間が重ならないように事前に余裕を持つこと。"
+```
+
+**기대 출력 (요점)**:
+- filled_count: 10
+- procedure_name.value: "ulthera"
+- price: { amount: 1500000, currency: "KRW", additional_costs: "마취 크림 5,000 원" }
+- pain: { scale_1to5: 4, first_person_sensory: true }
+- consultation: { duration_minutes: 30, doctor_name: "김 선생", pushy_sales: "none" }
+- japanese_support: { level: "interpreter" }
+- recovery: { days: 3, downtime_described: true }
+- wait_time: { total_minutes: 90, stages_mentioned: ["reception", "counseling", "procedure"] }
+
+### Case B: 부분 충실 (filled_count ≈ 3-4)
+
+**Input**:
+```
+"보톡스 맞으러 갔는데 친절했어요. 가격은 적당했고 통증도 별로 없었어요."
+```
+
+**기대 출력 (요점)**:
+- filled_count: ~3 (procedure_name 확신, price/pain 모두 confidence 낮음 → null)
+- procedure_name.value: "botox", confidence: 0.9
+- price.value.amount: null (모호 "적당했고")
+- pain.value.scale_1to5: null (모호 "별로 없었어요")
+- 나머지 6 항목 모두 null
+
+### Case C: 待ち時間만 (Q3 신규 항목 단독 검증)
+
+**Input**:
+```
+"病院での合計滞在時間は約3時間でした。受付からカウンセリングまで30分待ち、カウンセリング後の麻酔クリーム塗布まで1時間、施術自体は20分、後処理で40分待ちました。"
+```
+
+**기대 출력 (요점)**:
+- wait_time.value.total_minutes: 180
+- wait_time.value.stages_mentioned: ["reception", "counseling", "anesthesia", "procedure", "aftercare"]
+- wait_time.confidence: 0.95
+- 다른 항목 대부분 null
+
+---
+
+## 3. P1-1 ↔ P1-2 통합 흐름
+
+```
+Input Review
+  │
+  ▼
+[P1-2: 10 항목 추출 AI]
+  │
+  ├─ items (구조화 결과)
+  ├─ filled_count
+  └─ extraction_confidence_avg
+       │
+       ▼ (P1-1 의 ten_items_filled 입력으로 전달)
+[P1-1: 진위 판별 AI]
+  │
+  ├─ grade (1-5)
+  ├─ signals_applied
+  └─ evidence
+       │
+       ▼
+[DB 저장]
+  - review.grade
+  - review.items (P1-2 결과)
+  - review.signals (P1-1 결과)
+  - review.needs_curator_review
+```
+
+**최적화**: P1-2 의 raw_excerpt 를 P1-1 evidence 생성시 재활용 → token 절감.
+
+---
+
+## 4. v1 → v2 백로그
+
+- procedure_name enum 확장 (현재 10 종 → 30 종)
+- 가격 통화 자동 변환 (KRW ↔ JPY 환율 메타 추가)
+- 사진 OCR 연동 (영수증 사진의 가격 자동 추출 → review.price 와 교차 검증)
+- pain.scale 추정 (1 인칭 묘사 → 1-5 자동 매핑)
