@@ -48,7 +48,20 @@
 
 | ファイル | Phase | 役割 |
 |---|---|---|
-| [scripts/w2_ai_test.py](scripts/w2_ai_test.py) | W2 (6/4-) | P1-1 + P1-2 を calibration N=10 に走らせて一致率測定 (Phase 1 通過ゲート ≥ 70%) |
+| [scripts/w2_ai_test.py](scripts/w2_ai_test.py) | W2 (deferred) | P1-1 + P1-2 一致率測定 — **Anthropic 有料 API 必要、現在 deferred** (cost-free 方針) |
+
+### 🚀 動くデモ — demo/
+
+| ファイル | 役割 |
+|---|---|
+| [demo/v1_jp.html](demo/v1_jp.html) | **インタラクティブ デモ** (10 件サンプルレビューに 5 段階 AI 判定済) — API 呼び出しゼロ |
+
+**デモの使い方**:
+- ブラウザで開く → サンプル 10 件が 5 段階で表示
+- フィルター切り替え (全て / ⭐⭐⭐⭐⭐ / ⭐⭐⭐⭐ / ⭐⭐⭐ / ⭐⭐ / ⭐)
+- 「待ち時間 比較」 タブで横棒チャート
+- 各レビュー カードクリック → 詳細モーダル (全文 / 10 項目 / AI シグナル / 判定根拠)
+- 7 月デモ会 (W7) で実演する元データ
 
 ### Phase 2 (Codex 委任) — codex_tasks/
 

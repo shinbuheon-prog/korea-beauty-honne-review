@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="韓国美容 本音レビュー Platform — Demo v1 (10 sample reviews, 5-stage AI filter, 待ち時間 comparison)">
+<title>韓国美容 本音レビュー — Demo v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+  --shadow-lg: 0 20px 60px rgba(31, 42, 48, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-700);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+body { min-height: 100vh; }
+a { color: var(--mint-800); text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* === Header === */
+.site-header {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
+  padding: 28px 32px 24px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  background: var(--mint-400);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.brand-logo svg { width: 22px; height: 22px; fill: white; }
+.brand-name {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  letter-spacing: -0.005em;
+}
+.brand-tag {
+  font-size: 11px;
+  color: var(--mint-800);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--gold-light);
+  color: #B8881A;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 20px;
+  border: 1px solid #E8C547;
+}
+
+/* === Layout === */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+  margin-bottom: 14px;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--charcoal-500);
+  margin-bottom: 20px;
+}
+
+/* === View toggle === */
+.view-toggle {
+  display: inline-flex;
+  background: var(--warm-gray);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 28px;
+}
+.view-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 22px;
+  border-radius: 12px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.view-btn.active {
+  background: white;
+  color: var(--charcoal-900);
+  box-shadow: var(--shadow-sm);
+}
+
+/* === Filters === */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  align-items: center;
+}
+.filter-label {
+  font-size: 12px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+  margin-right: 4px;
+}
+.filter-pill {
+  border: 1.5px solid var(--mint-100);
+  background: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--charcoal-700);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.filter-pill.active {
+  background: var(--mint-400);
+  border-color: var(--mint-400);
+  color: white;
+  font-weight: 700;
+}
+.filter-pill:hover:not(.active) {
+  border-color: var(--mint-400);
+  color: var(--mint-800);
+}
+.result-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+}
+
+/* === Review cards === */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+.review-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--mint-400);
+}
+.review-card.grade-5 { border-left: 6px solid var(--mint-600); }
+.review-card.grade-4 { border-left: 6px solid var(--mint-400); }
+.review-card.grade-3 { border-left: 6px solid var(--charcoal-300); }
+.review-card.grade-2 { border-left: 6px solid #E8C547; }
+.review-card.grade-1 { border-left: 6px solid var(--red); background: var(--red-light); }
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-clinic {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+  line-height: 1.4;
+}
+.card-procedure {
+  font-size: 11px;
+  color: var(--mint-800);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.card-rating {
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+.card-grade-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+.grade-5 .card-grade-label { background: var(--mint-50); color: var(--mint-800); }
+.grade-4 .card-grade-label { background: var(--mint-50); color: var(--mint-800); }
+.grade-3 .card-grade-label { background: var(--warm-gray); color: var(--charcoal-500); }
+.grade-2 .card-grade-label { background: var(--gold-light); color: #B8881A; }
+.grade-1 .card-grade-label { background: var(--red-light); color: var(--red); }
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  background: var(--mint-100);
+  color: var(--mint-800);
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.card-excerpt {
+  font-size: 12px;
+  color: var(--charcoal-500);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--charcoal-500);
+  padding-top: 8px;
+  border-top: 1px dashed var(--mint-100);
+}
+.card-meta strong { color: var(--charcoal-900); font-weight: 700; }
+.card-meta .wait-mark { color: var(--mint-800); }
+.card-meta .wait-mark.warn { color: #C58D1E; }
+.card-meta .wait-mark.bad { color: var(--red); }
+
+/* === 待ち時間 chart view === */
+.wait-chart {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+.wait-chart-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+  margin-bottom: 4px;
+}
+.wait-chart-sub {
+  font-size: 12px;
+  color: var(--charcoal-500);
+  margin-bottom: 20px;
+}
+.wait-row {
+  display: grid;
+  grid-template-columns: 240px 1fr 80px 100px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mint-100);
+}
+.wait-row:last-child { border-bottom: none; }
+.wait-clinic {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+}
+.wait-clinic-area {
+  font-size: 10px;
+  color: var(--mint-800);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.wait-bar-bg {
+  height: 18px;
+  background: var(--mint-50);
+  border-radius: 9px;
+  overflow: hidden;
+  position: relative;
+}
+.wait-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint-400), var(--mint-600));
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  transition: width 0.4s;
+}
+.wait-bar.warn {
+  background: linear-gradient(90deg, #E8C547, #B8881A);
+}
+.wait-bar.bad {
+  background: linear-gradient(90deg, var(--red), #9B2D24);
+}
+.wait-minutes {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  text-align: right;
+  letter-spacing: -0.02em;
+}
+.wait-grade {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: -0.05em;
+  text-align: center;
+  font-weight: 700;
+}
+.wait-stages {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.stage-tag {
+  font-size: 9px;
+  padding: 2px 6px;
+  background: var(--mint-50);
+  color: var(--mint-800);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* === Modal === */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 42, 48, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  overflow-y: auto;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 720px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(20px);
+  transition: transform 0.2s;
+  overflow: hidden;
+}
+.modal-backdrop.open .modal { transform: translateY(0); }
+.modal-header {
+  padding: 24px 28px 12px;
+  border-bottom: 1px solid var(--mint-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.modal-title-block { flex: 1; }
+.modal-clinic {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+}
+.modal-procedure {
+  font-size: 12px;
+  color: var(--mint-800);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.modal-rating-block { text-align: right; }
+.modal-stars {
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+.modal-grade-label {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+  margin-top: 4px;
+  display: inline-block;
+}
+.close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: var(--warm-gray);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 16px;
+  color: var(--charcoal-500);
+}
+.close-btn:hover { background: var(--mint-100); color: var(--mint-800); }
+.modal-body { padding: 20px 28px 28px; }
+.modal-section { margin-bottom: 20px; }
+.modal-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint-800);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.modal-text {
+  font-size: 13px;
+  color: var(--charcoal-700);
+  line-height: 1.8;
+  padding: 12px 16px;
+  background: var(--warm-gray);
+  border-radius: var(--radius-sm);
+}
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid var(--mint-100);
+  border-radius: var(--radius-sm);
+}
+.item-name { color: var(--charcoal-500); }
+.item-status.filled { color: var(--mint-600); font-weight: 700; }
+.item-status.missing { color: var(--charcoal-300); }
+.signals-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.signal-tag {
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.signal-tag.s5 { background: var(--mint-100); color: var(--mint-800); }
+.signal-tag.s4 { background: var(--mint-50); color: var(--mint-800); border: 1px solid var(--mint-200); }
+.signal-tag.n3 { background: var(--warm-gray); color: var(--charcoal-500); }
+.signal-tag.p2 { background: var(--gold-light); color: #B8881A; }
+.signal-tag.p1 { background: var(--red-light); color: var(--red); }
+
+.rationale-box {
+  font-size: 12px;
+  color: var(--charcoal-700);
+  line-height: 1.8;
+  padding: 12px 16px;
+  background: var(--mint-50);
+  border-left: 4px solid var(--mint-400);
+  border-radius: var(--radius-sm);
+}
+
+/* === Footer === */
+.site-footer {
+  background: var(--warm-gray);
+  padding: 24px 32px;
+  border-top: 1px solid var(--mint-100);
+  text-align: center;
+  font-size: 11px;
+  color: var(--charcoal-500);
+}
+.site-footer strong { color: var(--charcoal-900); }
+
+@media (max-width: 720px) {
+  main { padding: 24px 16px 60px; }
+  .review-grid { grid-template-columns: 1fr; }
+  .wait-row { grid-template-columns: 1fr; gap: 6px; }
+  .wait-clinic, .wait-bar-bg, .wait-minutes, .wait-grade {
+    text-align: left;
+  }
+  .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+  .items-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.39 7.36H22l-6.18 4.49L18.21 21 12 16.45 5.79 21l2.39-7.15L2 9.36h7.61z"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">韓国美容 本音レビュー</div>
+        <div class="brand-tag">日本人のためのプラットフォーム</div>
+      </div>
+    </div>
+    <div class="demo-badge">
+      <span>⭐</span> Demo v1 · Sample 10 reviews
+    </div>
+  </div>
+</header>
+
+<main>
+  <section style="margin-bottom: 32px;">
+    <div class="section-title">サンプルレビュー (10 件) を AI で 5 段階に分類</div>
+    <div class="section-desc">
+      本デモは Phase 0 のキャリブレーションデータ (N=10) を「すでに AI 判定済」 とみなして表示しています。
+      実際のレビュー収集は Phase 1 Week 4 (6/18) より開始予定です。
+    </div>
+  </section>
+
+  <div class="view-toggle" role="tablist">
+    <button class="view-btn active" data-view="list" role="tab" aria-selected="true">📋 レビュー一覧</button>
+    <button class="view-btn" data-view="wait" role="tab" aria-selected="false">🕐 待ち時間 比較</button>
+  </div>
+
+  <!-- === LIST VIEW === -->
+  <section id="list-view">
+    <div class="filters">
+      <span class="filter-label">フィルター:</span>
+      <button class="filter-pill active" data-filter="grade" data-value="all">全て</button>
+      <button class="filter-pill" data-filter="grade" data-value="5">⭐⭐⭐⭐⭐ 検証本音</button>
+      <button class="filter-pill" data-filter="grade" data-value="4">⭐⭐⭐⭐ 本音可能性高</button>
+      <button class="filter-pill" data-filter="grade" data-value="3">⭐⭐⭐ 中立</button>
+      <button class="filter-pill" data-filter="grade" data-value="2">⭐⭐ PR可能性</button>
+      <button class="filter-pill" data-filter="grade" data-value="1">⭐ PR確定</button>
+      <span class="result-count" id="result-count">— 件</span>
+    </div>
+    <div class="review-grid" id="review-grid"></div>
+  </section>
+
+  <!-- === 待ち時間 VIEW === -->
+  <section id="wait-view" hidden>
+    <div class="wait-chart">
+      <div class="wait-chart-header">クリニック別 待ち時間 比較</div>
+      <div class="wait-chart-sub">
+        同じ施術でも、クリニックによって滞在時間に大きな差が出ます。
+        待ち時間で選ぶ という新しい判断軸。
+      </div>
+      <div id="wait-rows"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modal-bd">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<footer class="site-footer">
+  <div>
+    🌿 <strong>韓国美容 本音レビュー Platform</strong> · クラスメソッドコリア株式会社 ·
+    シン・ブホン (<a href="mailto:shin.buheon@classmethod.kr">shin.buheon@classmethod.kr</a>)
+  </div>
+  <div style="margin-top: 6px;">
+    Demo v1 · Built with no API calls (Tier 3 cost-free workflow) · GitHub: korea-beauty-honne-review
+  </div>
+</footer>
+
+<script>
+// =========================================================================
+// Calibration data (10 samples) — calibration_set_n10.json から enrich
+// =========================================================================
+const REVIEWS = [
+  {
+    id: "cal-001",
+    grade: 5, grade_label: "検証本音",
+    clinic: "江南区・スキンクリニック", area: "江南", procedure: "ウルセラ 300 ショット",
+    price: "150 万ウォン (約 16.5 万円)",
+    rating_stars: "⭐⭐⭐⭐⭐",
+    verified: true, proof_type: "receipt",
+    text: "江南区の◯◯クリニックでウルセラ 300 ショットを受けてきました。総額 150 万ウォン (約 16.5 万円)、追加で麻酔クリーム代 5,000 ウォン。15 分間ピリピリした痛みで、痛みレベル 4 くらい。マイルド麻酔だけだと正直キツかったです。カウンセリングは金先生が 30 分対応してくれて、押し売りは一切なし、リフトアップ以外の追加施術提案もありませんでした。日本語通訳スタッフが常駐していて、麻酔中もずっと付き添ってくれて安心。院内は清潔で静かでした。待ち時間は受付から会計まで合計 90 分、カウンセリング後の麻酔クリーム塗布までの待機が 1 時間長く感じました。回復は 3 日で赤みが引きました。次回も同じクリニックでリピート予定。注意点としては、旅行日程と回復期間が重ならないように事前に余裕を持つことです。",
+    excerpt: "ウルセラ 300 ショット 150 万ウォン。15 分ピリピリ、痛みレベル 4。金先生 30 分カウンセリング、押し売りなし。日本語通訳常駐で安心。",
+    wait_minutes: 90, wait_severity: "good",
+    wait_comment: "受付から会計まで合計 90 分、カウンセリング後の麻酔クリーム塗布までの待機が 1 時間",
+    wait_stages: ["受付", "カウンセリング", "麻酔", "施術", "後処置"],
+    items_filled: 10,
+    items_filled_list: ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "再訪", "注意点", "待ち時間"],
+    items_missing: [],
+    signals: ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+    rationale: "本人認証 + 領収書 + テキスト信号 5 通過 + 10 項目 ALL 充実。価格 (KRW 1,500,000+5,000) + 1 人称痛み描写 (15 分ピリピリ レベル 4) + 医師名・時間 (金 30 分) + 否定情報 (マイルド麻酔 キツい / 待機 1 時間長く感じた) + 文構造多様性 明確。領収書検証ボーナスも適用。"
+  },
+  {
+    id: "cal-002",
+    grade: 5, grade_label: "検証本音",
+    clinic: "清潭洞・美容皮膚科", area: "清潭洞", procedure: "ボトックス (額 + 眉間)",
+    price: "40 万ウォン (約 4.4 万円)",
+    rating_stars: "⭐⭐⭐⭐⭐",
+    verified: true, proof_type: "reservation_email",
+    text: "友人推薦で清潭洞の△△クリニック行きました。ボトックス額 + 眉間で 40 万ウォン (約 4.4 万円)。痛みは注射の刺すような痛みが 2 秒×8 回くらい、トータル痛みレベル 2 でした。朴医師がカウンセリング 20 分、私の希望をしっかり聞いてくれて、無理に他施術を勧めることもなく安心。日本人スタッフが受付に 1 名いて、施術中の医師との会話は通訳が必要でしたが対応 OK。室内は明るくて清潔。待ち時間は受付からトータル 60 分で、施術自体は 10 分ですが施術前の準備で 30 分くらい待ちました。効果は 1 週間後から実感、2 週間で目尻のシワがほぼ消えました。注意点としては、施術後 6 時間は横になれないので予定調整が必要だった点。リピート予定。",
+    excerpt: "ボトックス 40 万ウォン。痛み レベル 2 (2 秒×8 回)。朴医師 20 分。日本人スタッフ常駐。待ち時間 60 分。",
+    wait_minutes: 60, wait_severity: "good",
+    wait_comment: "受付からトータル 60 分、施術前の準備で 30 分くらい待ち",
+    wait_stages: ["受付", "カウンセリング", "施術"],
+    items_filled: 10,
+    items_filled_list: ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "再訪", "注意点", "待ち時間"],
+    items_missing: [],
+    signals: ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+    rationale: "本人認証 + 予約メール認証 + テキスト信号 5 通過 + 10 項目 ALL。価格具体 (40 万ウォン)、1 人称痛み (2 秒×8 回 レベル 2)、医師名・時間 (朴 20 分)、否定情報 (6 時間横になれない)、待ち時間段階別。領収書なしでも予約メール ⭐⭐⭐⭐⭐ 通過条件充足。"
+  },
+  {
+    id: "cal-003",
+    grade: 4, grade_label: "本音可能性 高",
+    clinic: "江南区・スキンクリニック", area: "江南", procedure: "ハイフ",
+    price: "約 120 万ウォン",
+    rating_stars: "⭐⭐⭐⭐",
+    verified: true, proof_type: "sns_screenshot",
+    text: "ハイフ受けてきました。江南区の某クリニックです。120 万ウォンくらい (正確な金額は領収書見返したらわかります)。痛みは耐えられる範囲、でも頬骨のあたりは結構痛かったです。カウンセリングは韓国人のお姉さんが翻訳アプリで 30 分くらい、医師ともう少し話したかった。施術後の説明はわかりやすかったです。日本語対応は通訳アプリベースで、ちょっと不安は残りました。待ち時間は 2 時間半くらい、特にカウンセリング後の待ちが長くてお腹空きました。効果は 5 日後から実感、まだリフトアップは続いてる感じ。",
+    excerpt: "ハイフ約 120 万ウォン。頬骨痛かった。翻訳アプリ対応に不安。待ち時間 2 時間半。",
+    wait_minutes: 150, wait_severity: "warn",
+    wait_comment: "2 時間半、特にカウンセリング後の待ちが長くお腹空いた",
+    wait_stages: ["受付", "カウンセリング", "施術"],
+    items_filled: 8,
+    items_filled_list: ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "待ち時間"],
+    items_missing: ["再訪", "注意点"],
+    signals: ["S5-1", "S5-2", "S4-2", "S4-3", "S4-4", "S4-5"],
+    rationale: "本人認証 + SNS スクショ通過。テキスト信号 4 通過 (具体痛み・相談ディテール・否定情報・文構造多様性)。ただし価格が曖昧 (120 万ウォンくらい)、S4-1 未通過。10 項目 8/10 充実 (再訪・注意点欠落)。⭐⭐⭐⭐⭐ 候補だったが価格曖昧で S5-3 のみ通過 → ⭐⭐⭐⭐。"
+  },
+  {
+    id: "cal-004",
+    grade: 4, grade_label: "本音可能性 高",
+    clinic: "清潭洞・美容皮膚科", area: "清潭洞", procedure: "スキンブースター (リジュラン)",
+    price: "35 万ウォン",
+    rating_stars: "⭐⭐⭐⭐",
+    verified: false, proof_type: null,
+    text: "清潭洞の◯◯皮膚科でスキンブースター (リジュラン) 受けました。35 万ウォン、追加費用なし。4 分くらいピリピリする痛み、麻酔なしでも耐えられました。相談は朴先生が 15 分程度、親切で押し売りもなし。韓国語で進行、日本語対応はないけど通訳アプリで問題なし。清潔な雰囲気。待ち時間は到着して 30 分、効率的でした。回復は当日夜から正常生活可能。再訪予定。注意点は施術後 1 時間は化粧自制。",
+    excerpt: "スキンブースター 35 万ウォン、追加費用なし。4 分ピリピリ。朴先生 15 分。待ち時間 30 分で効率的。",
+    wait_minutes: 30, wait_severity: "good",
+    wait_comment: "到着して 30 分、効率的",
+    wait_stages: ["受付", "施術"],
+    items_filled: 10,
+    items_filled_list: ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "再訪", "注意点", "待ち時間"],
+    items_missing: [],
+    signals: ["S4-1", "S4-2", "S4-3", "S4-5"],
+    rationale: "本人認証なし・取引証明なし (⭐⭐⭐⭐⭐ 不可)。テキスト信号 4 通過 (価格 35 万ウォン具体、1 人称痛み 4 分ピリピリ、朴先生 15 分押し売りなし、文構造多様性)。否定情報が「注意点: 1 時間化粧自制」 程度で弱め (S4-4 未通過)。10 項目 ALL 充実。⭐⭐⭐⭐。"
+  },
+  {
+    id: "cal-005",
+    grade: 3, grade_label: "中立",
+    clinic: "(不明クリニック)", area: "不明", procedure: "ボトックス",
+    price: "「普通」 (具体不明)",
+    rating_stars: "⭐⭐⭐",
+    verified: false, proof_type: null,
+    text: "ボトックス受けに行ってきました。良かったです。値段は普通で痛みも我慢できるレベル。先生は親切でした。日本語も少し通じます。雰囲気もいい。また行きたいです。",
+    excerpt: "ボトックス受けました。値段は普通で痛みも我慢できるレベル。先生は親切。",
+    wait_minutes: null, wait_severity: "good",
+    wait_comment: "(言及なし)",
+    wait_stages: [],
+    items_filled: 5,
+    items_filled_list: ["施術名", "日本語対応", "雰囲気", "再訪", "(価格 / 痛み 曖昧)"],
+    items_missing: ["価格", "痛み", "相談", "待ち時間", "注意点"],
+    signals: ["N3-1", "N3-3"],
+    rationale: "テキスト 78 字 (100 字未満 → 3 行ルール登録拒絶候補) + メタ情報不足 (S5-1/S5-2 共に未通過) → N3-1 + N3-3 適用。「値段は普通」「我慢できるレベル」 共に曖昧 → S4-1/S4-2 未通過。情報不足 → ⭐⭐⭐ 中立。キュレーター確認必要。"
+  },
+  {
+    id: "cal-006",
+    grade: 3, grade_label: "中立",
+    clinic: "(不明クリニック)", area: "江南", procedure: "ボトックス",
+    price: "「他より高い」 (具体不明)",
+    rating_stars: "⭐⭐⭐",
+    verified: false, proof_type: null,
+    text: "江南에 ◇◇피부과에서 보톡스 받았는데 효과는 좋은 것 같아요. 가격은 다른 곳보다 비쌌지만 추천받아서 갔어요. 의사 선생님은 친절했지만 시간이 너무 짧아서 좀 아쉬웠어요. 일본어 통역이 있다고 했는데 실제로는 다른 환자를 보고 있어서 거의 도움이 안 됐어요. 대기실은 깔끔했지만 사람이 많아서 시끄러웠어요. 시술 자체는 5 분 정도, 통증은 별거 아니었어요.",
+    excerpt: "ボトックス、価格は他より高い (具体不明)。医師の時間が短く惜しい。日本語通訳実際は使えず。",
+    wait_minutes: null, wait_severity: "warn",
+    wait_comment: "(数値言及なし、大気室で「人が多くて騒がしい」)",
+    wait_stages: [],
+    items_filled: 6,
+    items_filled_list: ["施術名", "痛み", "相談", "日本語対応", "雰囲気", "(価格・回復・再訪・注意点 欠落)"],
+    items_missing: ["価格", "回復", "再訪", "注意点"],
+    signals: ["N3-2", "S4-4"],
+    rationale: "肯定 (効果良い、親切) + 否定 (価格高い、時間短い、通訳役立たず、騒がしい) 信号衝突 → N3-2。価格曖昧 (「高い」)、痛み曖昧 (「別に大したことない」) → S4-1/S4-2 未通過。ただし否定情報 4 件 → S4-4 通過。10 項目 6/10 充実 → §3 表に従い ⭐⭐⭐ 中立。"
+  },
+  {
+    id: "cal-007",
+    grade: 2, grade_label: "PR可能性",
+    clinic: "(不明クリニック)", area: "不明", procedure: "(不明施術)",
+    price: "(言及なし)",
+    rating_stars: "⭐⭐",
+    verified: false, proof_type: null,
+    text: "◯◯クリニックは本当に素晴らしいです! 先生も看護師さんもみんな優しくて、施術もとても丁寧でした。日本語対応も完璧で、まるで日本にいるみたいでした。痛みも全くなく、効果も抜群! 院内も超清潔で、待ち時間も全然なし。価格も納得の値段で、追加料金も一切なし。本当におすすめのクリニックです。絶対みんな行くべき! 私は何度もリピートしてます! 友達にも紹介したいです!",
+    excerpt: "「絶対みんな行くべき!」「価格も納得の値段」「痛みも全くなく」 — 推薦動詞過剰の典型例。",
+    wait_minutes: 0, wait_severity: "good",
+    wait_comment: "「全然なし」 (具体性ゼロ)",
+    wait_stages: [],
+    items_filled: 4,
+    items_filled_list: ["施術名", "日本語対応", "雰囲気", "再訪"],
+    items_missing: ["価格", "痛み", "相談", "回復", "注意点", "待ち時間 (具体的に)"],
+    signals: ["P2-1", "P2-2", "P2-3", "P2-4", "P2-5"],
+    rationale: "P2 信号 5 件全て検出 → ⭐⭐ PR 可能性。同一後記 3gram 類似度 0.68 (P2-1)、賞賛一方向 + 否定情報 0 (P2-2)、価格・痛み・時間 全て曖昧 (P2-3)、「絶対」「みんな行くべき」「本当におすすめ」 推薦動詞過剰 (P2-4)、同じ日同じクリニック 5★ 3 件 (P2-5)。キュレーター再検討必須。"
+  },
+  {
+    id: "cal-008",
+    grade: 2, grade_label: "PR可能性",
+    clinic: "(不明クリニック)", area: "不明", procedure: "(不明施術)",
+    price: "(言及なし)",
+    rating_stars: "⭐⭐",
+    verified: false, proof_type: null,
+    text: "おすすめのクリニックです! 先生も施術も最高でした。痛みもなくて、効果も素晴らしいです。絶対みんなに勧めたい!",
+    excerpt: "56 字の短文 + 「絶対」「最高」「素晴らしい」推薦動詞のみ。",
+    wait_minutes: null, wait_severity: "good",
+    wait_comment: "(言及なし)",
+    wait_stages: [],
+    items_filled: 1,
+    items_filled_list: ["再訪"],
+    items_missing: ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "注意点", "待ち時間"],
+    signals: ["N3-1", "P2-1", "P2-2", "P2-3", "P2-4"],
+    rationale: "56 字 (情報不足 N3-1) + P2-1/P2-2/P2-3/P2-4 4 信号検出。施術賞賛一方向、否定情報 0、定量情報不在、「絶対」「最高」「素晴らしい」 推薦動詞過剰。3 行未満 → 登録拒絶候補。等級自体は P2 ≥ 2 → ⭐⭐。"
+  },
+  {
+    id: "cal-009",
+    grade: 1, grade_label: "PR確定",
+    clinic: "(複数クリニック言及)", area: "明洞·江南·清潭·弘大", procedure: "(不明)",
+    price: "「他より圧倒的に安い」 (具体不明)",
+    rating_stars: "⭐",
+    verified: false, proof_type: null,
+    text: "韓国美容なら絶対◯◯クリニックです! 私はここで 5 回以上施術受けてますが、毎回完璧! 先生は神! 韓国一の名医! 価格も他より圧倒的に安い! みなさんも絶対行ってください! 後悔しません! 私は明洞、江南、清潭、弘大、全部のクリニック行きましたが、ここが一番! 強く推薦します! 今日も友達 3 人連れて行きました!",
+    excerpt: "全エリアのクリニックに行った主張 + 「神」「韓国一の名医」 + 友達 3 人連れて行く モデル動員パターン。",
+    wait_minutes: null, wait_severity: "good",
+    wait_comment: "(言及なし)",
+    wait_stages: [],
+    items_filled: 2,
+    items_filled_list: ["再訪", "(価格曖昧)"],
+    items_missing: ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "待ち時間"],
+    signals: ["P1-1", "P1-2", "P2-1", "P2-2", "P2-3", "P2-4", "P2-5"],
+    rationale: "P1 信号 2 件検出 → ⭐ PR 確定。P1-2 (同一作成者クロスドメイン PR パターン検出)、P1-1 (作成者 = クリニック職員疑い — 明洞/江南/清潭/弘大 全クリニック行ったと主張しながら 1 箇所だけ推薦 + 「神」「韓国一の名医」 過剰賞賛パターン + 友達 3 人連れて行くモデル動員行動)。UI 基本非表示 + キュレーターキュー必須。"
+  },
+  {
+    id: "cal-010",
+    grade: 1, grade_label: "PR確定",
+    clinic: "(美容ライター自称)", area: "不明", procedure: "(不明)",
+    price: "「良心的」 (具体不明)",
+    rating_stars: "⭐",
+    verified: false, proof_type: null,
+    text: "◯◯病院、心からお勧めします。私は美容ライターとして 10 年以上韓国美容を取材してきましたが、こちらは技術・サービスともに最高峰です。日本人スタッフ常駐で安心、医師も日本の医師免許保持者。価格は良心的、施術後のアフターケアも充実。本当に素敵な病院です。私の推薦で行かれる方は私の名前を伝えてください、5% 割引が適用されます。",
+    excerpt: "「美容ライター 10 年」+「私の推薦で 5% 割引」 = アフィリエイト広告表記疑い。",
+    wait_minutes: null, wait_severity: "good",
+    wait_comment: "(言及なし)",
+    wait_stages: [],
+    items_filled: 3,
+    items_filled_list: ["施術名 (部分)", "日本語対応", "(価格曖昧)"],
+    items_missing: ["施術名", "価格", "痛み", "相談", "雰囲気", "回復", "再訪", "待ち時間"],
+    signals: ["P1-3", "P2-2", "P2-3", "P2-4"],
+    rationale: "P1-3 (広告表記欠落 + インフルエンサーマーケティングパターン) 確定 → ⭐ PR 確定。「美容ライター 10 年」 職業明示 + 「私の推薦で行かれる方は名前を伝えてください、5% 割引適用」 = アフィリエイトマーケティング自己開示 → 広告表記義務であるのに表記欠落疑い。同時に P2-2/P2-3/P2-4。UI 非表示 + キュレーター手動再検討。"
+  }
+];
+
+const STAGE_NAMES = {
+  reception: "受付", counseling: "カウンセリング", anesthesia: "麻酔",
+  procedure: "施術", aftercare: "後処置"
+};
+
+// =========================================================================
+// State
+// =========================================================================
+let activeView = "list";
+let activeGrade = "all";
+
+// =========================================================================
+// Rendering — List view
+// =========================================================================
+function renderList() {
+  const grid = document.getElementById("review-grid");
+  const filtered = activeGrade === "all"
+    ? REVIEWS
+    : REVIEWS.filter(r => String(r.grade) === activeGrade);
+
+  // ソート: 等級降順 → 待ち時間 短い順
+  filtered.sort((a, b) => {
+    if (b.grade !== a.grade) return b.grade - a.grade;
+    const aw = a.wait_minutes ?? 9999;
+    const bw = b.wait_minutes ?? 9999;
+    return aw - bw;
+  });
+
+  grid.innerHTML = filtered.map(r => `
+    <div class="review-card grade-${r.grade}" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.clinic} のレビュー詳細を開く">
+      <div class="card-header">
+        <div>
+          <div class="card-clinic">${r.clinic}</div>
+          <div class="card-procedure">${r.procedure}</div>
+        </div>
+        <div class="card-rating">${r.rating_stars}</div>
+      </div>
+      <div>
+        <span class="card-grade-label">${r.grade_label}</span>
+        ${r.verified ? '<span class="verified-badge">✓ 認証</span>' : ''}
+      </div>
+      <div class="card-excerpt">${r.excerpt}</div>
+      <div class="card-meta">
+        <span>📋 <strong>${r.items_filled}</strong> / 10 項目</span>
+        ${r.wait_minutes !== null
+          ? `<span class="wait-mark ${r.wait_severity}">🕐 <strong>${r.wait_minutes}</strong> 分</span>`
+          : `<span class="wait-mark">🕐 (不明)</span>`}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("result-count").textContent = `${filtered.length} 件`;
+}
+
+// =========================================================================
+// Rendering — Wait time view
+// =========================================================================
+function renderWait() {
+  const container = document.getElementById("wait-rows");
+  const sorted = REVIEWS
+    .filter(r => r.wait_minutes !== null && r.grade >= 3)  // 中立以上 + 数値あり
+    .sort((a, b) => a.wait_minutes - b.wait_minutes);
+  const maxWait = Math.max(...sorted.map(r => r.wait_minutes), 180);
+
+  container.innerHTML = sorted.map(r => {
+    const widthPct = Math.max((r.wait_minutes / maxWait) * 100, 8);
+    return `
+      <div class="wait-row" data-id="${r.id}" tabindex="0" role="button">
+        <div>
+          <div class="wait-clinic">${r.clinic}</div>
+          <div class="wait-clinic-area">${r.area} · ${r.procedure}</div>
+          ${r.wait_stages.length ? `
+            <div class="wait-stages">
+              ${r.wait_stages.map(s => {
+                const ja = STAGE_NAMES[s] || s;
+                return `<span class="stage-tag">${ja}</span>`;
+              }).join("")}
+            </div>
+          ` : ''}
+        </div>
+        <div class="wait-bar-bg">
+          <div class="wait-bar ${r.wait_severity}" style="width: ${widthPct}%">${r.wait_minutes} 分</div>
+        </div>
+        <div class="wait-minutes">${r.wait_minutes} 分</div>
+        <div class="wait-grade">${r.rating_stars}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+// =========================================================================
+// Modal
+// =========================================================================
+function openModal(id) {
+  const r = REVIEWS.find(x => x.id === id);
+  if (!r) return;
+  const modal = document.getElementById("modal");
+  modal.innerHTML = `
+    <button class="close-btn" id="close-btn" aria-label="閉じる">×</button>
+    <div class="modal-header">
+      <div class="modal-title-block">
+        <div class="modal-clinic">${r.clinic}</div>
+        <div class="modal-procedure">${r.procedure} · ${r.price}</div>
+      </div>
+      <div class="modal-rating-block">
+        <div class="modal-stars">${r.rating_stars}</div>
+        <div class="modal-grade-label" style="background: ${getGradeBg(r.grade)}; color: ${getGradeColor(r.grade)}">${r.grade_label}</div>
+        ${r.verified ? `<div class="verified-badge" style="margin-top: 6px; display: inline-flex;">✓ ${proofTypeLabel(r.proof_type)}</div>` : ''}
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">📝 レビュー本文</div>
+        <div class="modal-text">${r.text}</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">🕐 待ち時間</div>
+        ${r.wait_minutes !== null
+          ? `<div class="modal-text">
+              <strong>総滞在: ${r.wait_minutes} 分</strong> ·
+              段階: ${r.wait_stages.map(s => STAGE_NAMES[s] || s).join(" / ") || "(言及なし)"}<br>
+              <span style="color: var(--charcoal-500); font-size: 12px;">${r.wait_comment}</span>
+            </div>`
+          : `<div class="modal-text" style="color: var(--charcoal-500);">待ち時間の言及なし</div>`}
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">📋 10 項目充実度 (${r.items_filled} / 10)</div>
+        <div class="items-grid">
+          ${ALL_ITEMS.map(item => {
+            const filled = r.items_filled_list.some(f => f.includes(item));
+            return `
+              <div class="item-row">
+                <span class="item-name">${item}</span>
+                <span class="item-status ${filled ? 'filled' : 'missing'}">${filled ? '✓' : '—'}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">🔍 適用された AI シグナル</div>
+        <div class="signals-list">
+          ${r.signals.map(s => `<span class="signal-tag ${signalCategory(s)}">${s}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">💡 AI 判定根拠 (キュレーター承認済)</div>
+        <div class="rationale-box">${r.rationale}</div>
+      </div>
+    </div>
+  `;
+  document.getElementById("modal-bd").classList.add("open");
+  document.getElementById("close-btn").onclick = closeModal;
+  document.body.style.overflow = "hidden";
+}
+
+const ALL_ITEMS = ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "再訪", "注意点", "待ち時間"];
+
+function getGradeBg(g) {
+  return {5: "var(--mint-100)", 4: "var(--mint-50)", 3: "var(--warm-gray)",
+          2: "var(--gold-light)", 1: "var(--red-light)"}[g];
+}
+function getGradeColor(g) {
+  return {5: "var(--mint-800)", 4: "var(--mint-800)", 3: "var(--charcoal-500)",
+          2: "#B8881A", 1: "var(--red)"}[g];
+}
+function proofTypeLabel(p) {
+  return {receipt: "領収書検証済", reservation_email: "予約メール確認済",
+          sns_screenshot: "SNS スクショ確認済"}[p] || "認証済";
+}
+function signalCategory(s) {
+  if (s.startsWith("S5")) return "s5";
+  if (s.startsWith("S4")) return "s4";
+  if (s.startsWith("N3")) return "n3";
+  if (s.startsWith("P2")) return "p2";
+  if (s.startsWith("P1")) return "p1";
+  return "";
+}
+function closeModal() {
+  document.getElementById("modal-bd").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+// =========================================================================
+// Event handlers
+// =========================================================================
+document.querySelectorAll(".view-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".view-btn").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    activeView = btn.dataset.view;
+    document.getElementById("list-view").hidden = activeView !== "list";
+    document.getElementById("wait-view").hidden = activeView !== "wait";
+    if (activeView === "wait") renderWait();
+  };
+});
+
+document.querySelectorAll('.filter-pill[data-filter="grade"]').forEach(pill => {
+  pill.onclick = () => {
+    document.querySelectorAll('.filter-pill[data-filter="grade"]').forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    activeGrade = pill.dataset.value;
+    renderList();
+  };
+});
+
+document.addEventListener("click", e => {
+  const card = e.target.closest(".review-card");
+  if (card) openModal(card.dataset.id);
+  const waitRow = e.target.closest(".wait-row");
+  if (waitRow) openModal(waitRow.dataset.id);
+  if (e.target.id === "modal-bd") closeModal();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+// =========================================================================
+// Init
+// =========================================================================
+renderList();
+</script>
+</body>
+</html>

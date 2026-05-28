@@ -2,6 +2,14 @@
 
 Phase 1 작업용 스크립트 모음. Python 3.10+ 권장.
 
+## ⚠ 비용 정책 (2026-05-28 결정)
+
+본 프로젝트는 **Max 구독료 외 추가 비용 0 원** 원칙 (memory: `feedback_kbeauty_no_api_cost`).
+
+- `w2_ai_test.py` 는 Anthropic 유료 API 호출 → **현재 deferred** (사용자가 명시적 OK 시에만 실행)
+- 대신 [demo/v1_jp.html](../demo/v1_jp.html) 에서 `calibration_set_n10.json` 의 `ground_truth` 를 "AI 가 도달해야 할 출력" 으로 간주하여 데모 직접 활용
+- 본격 API 호출은 Phase 2 후반 (실제 Web 운영 단계) 또는 클라이언트 측 비용 부담 결정 후
+
 ## 셋업
 
 ```bash
