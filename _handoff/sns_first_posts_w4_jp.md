@@ -2,7 +2,7 @@
 
 > **目的**: Phase 1 Week 4 開設日 (2026-06-18) に 3 アカウント (X / Threads / Instagram) で 同時投稿する 「最初の 5 投稿」 draft
 > **依存**: [p1-4_sns_tone_manual.md](../prompts/p1-4_sns_tone_manual.md) + [p1-5_reviewer_recruitment_copy.md](../prompts/p1-5_reviewer_recruitment_copy.md)
-> **デモ URL** (Cloudflare Pages セットアップ後置換): `https://<PROJECT>.pages.dev/`
+> **デモ URL** (Cloudflare Pages セットアップ後置換): `https://korea-beauty-honne-review.pages.dev/`
 > **トーン**: 信頼 + 温かみ + 日本人視点 (専門用語禁止)
 > **準備**: 投稿前に [demo/HOSTING.md](../demo/HOSTING.md) で URL 確定 + 各プラットフォーム アカウント (@kbeauty_honne_jp) 開設済み 前提
 
@@ -34,7 +34,7 @@
 区別が難しいと感じたことありませんか?
 
 ▼ 開発中のサンプル
-https://<PROJECT>.pages.dev/v1_jp.html
+https://korea-beauty-honne-review.pages.dev/v1_jp.html
 (10 件サンプル + 5 段階 AI 判定済)
 
 #韓国美容 #江南クリニック #韓国情報
@@ -53,7 +53,7 @@ https://<PROJECT>.pages.dev/v1_jp.html
 これ、事前に知っておきたかったやつです...
 
 ▼ 本音レビューでは「待ち時間」を必須項目に
-https://<PROJECT>.pages.dev/clinics_jp.html
+https://korea-beauty-honne-review.pages.dev/clinics_jp.html
 (クリニック別 待ち時間 比較)
 
 #韓国美容 #待ち時間
@@ -72,7 +72,7 @@ https://<PROJECT>.pages.dev/clinics_jp.html
 ✅ 領収書なくても 予約メール や SNS で OK
 
 応募はこちら👇
-https://<PROJECT>.pages.dev/recruit_jp.html
+https://korea-beauty-honne-review.pages.dev/recruit_jp.html
 
 #韓国美容 #レビュアー募集 #江南
 ```
@@ -90,7 +90,7 @@ https://<PROJECT>.pages.dev/recruit_jp.html
 3 つ揃ってたら、それは「本音率 高い」 レビュー 🌿
 
 詳しい仕組み:
-https://<PROJECT>.pages.dev/v1_jp.html
+https://korea-beauty-honne-review.pages.dev/v1_jp.html
 
 #韓国美容 #レビューの見方
 ```
@@ -110,7 +110,7 @@ https://<PROJECT>.pages.dev/v1_jp.html
 等級が自動で上がる仕組みにしました 🌿
 
 詳細デモ:
-https://<PROJECT>.pages.dev/v1_jp.html
+https://korea-beauty-honne-review.pages.dev/v1_jp.html
 
 #韓国美容 #AI
 ```
@@ -138,7 +138,7 @@ PR を見抜けず 後悔した話、たくさん聞きました。
 - 在住者 + 旅行者 両方 から レビュー収集
 
 ▼ 動くサンプル
-https://<PROJECT>.pages.dev/v1_jp.html
+https://korea-beauty-honne-review.pages.dev/v1_jp.html
 
 ご意見・ご質問、コメントで お待ちしています🌿
 ```
@@ -159,7 +159,7 @@ E. その他
 リサーチで一番見つからなくて困りました...
 
 ▼ 「待ち時間」 比較 のサンプル
-https://<PROJECT>.pages.dev/clinics_jp.html
+https://korea-beauty-honne-review.pages.dev/clinics_jp.html
 
 教えてください、コメントで👇
 ```
@@ -183,7 +183,7 @@ https://<PROJECT>.pages.dev/clinics_jp.html
 今後の課金プラン (Phase 4) でも 引き続き 無料利用が可能です。
 
 ▼ 応募はこちら
-https://<PROJECT>.pages.dev/recruit_jp.html
+https://korea-beauty-honne-review.pages.dev/recruit_jp.html
 
 少しでもご興味ある方、コメント / DM ください🙏
 ```
@@ -247,7 +247,7 @@ https://<PROJECT>.pages.dev/recruit_jp.html
 すべて揃ったら、それは「本音」 ⭐⭐⭐⭐⭐
 
 ▼ サンプルで見てみる
-https://<PROJECT>.pages.dev/v1_jp.html
+https://korea-beauty-honne-review.pages.dev/v1_jp.html
 ```
 
 **キャプション**:
