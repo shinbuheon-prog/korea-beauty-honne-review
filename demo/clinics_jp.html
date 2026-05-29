@@ -268,6 +268,67 @@ main {
 .lang-level.staff { background: var(--mint-600); }
 .lang-level.doctor { background: var(--mint-800); }
 
+/* === Wait environment (v1.3) === */
+.wait-env-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.wait-env-row.L1 { background: var(--mint-100); color: var(--mint-800); border-left: 3px solid var(--mint-600); }
+.wait-env-row.L2 { background: var(--gold-light); color: #B8881A; border-left: 3px solid var(--gold); }
+.wait-env-row.L3 { background: var(--red-light); color: var(--red); border-left: 3px solid var(--red); }
+.wait-env-icon { font-size: 16px; }
+.wait-env-label {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.wait-env-desc {
+  flex: 1;
+  font-weight: 500;
+  font-size: 10px;
+}
+.pain-score-bar {
+  display: flex;
+  gap: 2px;
+}
+.pain-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(0,0,0,0.15);
+}
+.pain-dot.active.L1 { background: var(--mint-600); }
+.pain-dot.active.L2 { background: var(--gold); }
+.pain-dot.active.L3 { background: var(--red); }
+
+.suffering-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #FCFCFA, var(--warm-gray));
+  border-radius: 10px;
+  font-size: 11px;
+  border: 1px solid var(--mint-100);
+}
+.suffering-badge strong {
+  color: var(--charcoal-900);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+.suffering-label {
+  font-size: 9px;
+  color: var(--charcoal-500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
 /* === Modal === */
 .modal-bd {
   position: fixed;
@@ -427,8 +488,8 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
 <header class="app-header">
   <div class="app-header-inner">
     <div>
-      <div class="h-title">🏥 クリニック マスタービュー</div>
-      <div class="h-sub">7 クリニック · 待ち時間 / 日本語対応 / 平均等級 で 並び替え 可能</div>
+      <div class="h-title">🏥 クリニック マスタービュー (v1.3)</div>
+      <div class="h-sub">7 クリニック · 待ち時間 × 待機場所の質 (L1-L3) で 苦痛総合 算出</div>
     </div>
     <span class="demo-badge">⭐ Demo (架空クリニック)</span>
   </div>
@@ -437,10 +498,10 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
 <main>
 
   <div class="intro">
-    <h2>「待ち時間 で選ぶ」 が成立する 新しい判断軸</h2>
+    <h2>「待ち時間 × 待機場所の質」 で選ぶ 新しい判断軸 (v1.3)</h2>
     <p>
-      担当者フィードバック「同じ施術でも 病院によって 2 時間の差」 を受けて、
-      クリニックの 平均 待ち時間 を 一覧 + 並び替え 可能にしました。
+      Yi Natsumi CEO のご指摘 「同じ 1 時間でも 個室か ロビーかで 苦痛度が違う」 を反映し、
+      待ち時間 (定量) × 待機場所の質 L1-L3 (定性) の <strong>苦痛総合</strong> で クリニックを並び替え 可能にしました。
       実 サービスでは Phase 2 で 50+ クリニック まで 拡張予定。
     </p>
   </div>
@@ -463,8 +524,16 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
       <button class="pill" data-filter="lang" data-value="doctor">日本人医師</button>
     </div>
     <div class="controls-row">
+      <span class="control-label">待機場所 (v1.3):</span>
+      <button class="pill active" data-filter="env" data-value="all">全て</button>
+      <button class="pill" data-filter="env" data-value="L1">🛋️ L1 のみ (個室)</button>
+      <button class="pill" data-filter="env" data-value="L1L2">🛋️🪑 L1+L2</button>
+      <button class="pill" data-filter="env" data-value="L3">🚇 L3 (要注意)</button>
+    </div>
+    <div class="controls-row">
       <span class="control-label">並び替え:</span>
       <button class="pill active" data-sort="grade">⭐ 平均等級 高い順</button>
+      <button class="pill" data-sort="suffering">😣 苦痛総合 低い順 (v1.3)</button>
       <button class="pill" data-sort="wait">🕐 待ち時間 短い順</button>
       <button class="pill" data-sort="reviews">📝 レビュー数 多い順</button>
       <span class="result-info" id="result-info">— 件</span>
@@ -509,7 +578,8 @@ const CLINICS = [
     recent_reviews: [
       { id: "cal-001", grade: 5, text: "ウルセラ 300。総額 150 万、金先生 30 分カウンセリング、押し売りなし..." },
       { id: "cal-003", grade: 4, text: "ハイフ 120 万くらい。頬骨痛かった。翻訳アプリ対応で不安残る..." }
-    ]
+    ],
+    wait_environment: { level: "L1", short: "個室", description: "個室・フラットベッド・充電可・静寂", pain_score: 1 }
   },
   {
     id: "c-002",
@@ -531,7 +601,8 @@ const CLINICS = [
     recent_reviews: [
       { id: "cal-002", grade: 5, text: "ボトックス 40 万。朴先生 20 分、日本人スタッフ常駐、待ち時間 60 分..." },
       { id: "cal-004", grade: 4, text: "スキンブースター 35 万。朴先生 15 分、待ち時間 30 分、効率的..." }
-    ]
+    ],
+    wait_environment: { level: "L1", short: "静寂室", description: "静寂な相談室・1 名ずつ呼び出し制", pain_score: 1 }
   },
   {
     id: "c-003",
@@ -553,7 +624,8 @@ const CLINICS = [
     recent_reviews: [
       { id: "mock-031", grade: 5, text: "糸リフト 200 万。山田医師 (日本人) のカウンセリング 40 分..." },
       { id: "mock-022", grade: 4, text: "ヒアルロン酸 35 万。日本語対応完璧、回復早い..." }
-    ]
+    ],
+    wait_environment: { level: "L2", short: "大部屋", description: "大部屋カウンセリング・カーテン区切り", pain_score: 2 }
   },
   {
     id: "c-004",
@@ -575,7 +647,8 @@ const CLINICS = [
     recent_reviews: [
       { id: "cal-003", grade: 4, text: "ハイフ。待ち時間 2 時間半、カウンセリング後の 待ちが長い..." },
       { id: "mock-019", grade: 3, text: "スキンブースター。スタッフは親切だが、麻酔後 1 時間放置..." }
-    ]
+    ],
+    wait_environment: { level: "L3", short: "ロビー", description: "50 名以上ロビー・仕切りなし・電車のような空間", pain_score: 3 }
   },
   {
     id: "c-005",
@@ -597,7 +670,8 @@ const CLINICS = [
     recent_reviews: [
       { id: "mock-014", grade: 4, text: "シミ取り 1 日完結。観光予定と組み合わせやすい、当日帰り OK..." },
       { id: "mock-008", grade: 4, text: "ボトックス。明洞ホテルから 5 分、待ち時間 50 分..." }
-    ]
+    ],
+    wait_environment: { level: "L2", short: "観光客多", description: "グループ大部屋・観光客多数で活気あり", pain_score: 2 }
   },
   {
     id: "c-006",
@@ -619,7 +693,8 @@ const CLINICS = [
     recent_reviews: [
       { id: "mock-040", grade: 3, text: "ボトックス。価格は安いが 麻酔後 1 時間半待ち、流れ作業..." },
       { id: "mock-038", grade: 4, text: "効果は良かったが、待ち時間に疲れた..." }
-    ]
+    ],
+    wait_environment: { level: "L3", short: "大型ロビー", description: "大型ロビー・雑音多・他人の声常に聞こえる", pain_score: 3 }
   },
   {
     id: "c-007",
@@ -641,15 +716,25 @@ const CLINICS = [
     recent_reviews: [
       { id: "mock-051", grade: 5, text: "糸リフト 220 万。院長と直接相談、待ち時間ほぼゼロ..." },
       { id: "mock-049", grade: 5, text: "プライベート空間で安心、日本語で全て対応..." }
-    ]
+    ],
+    wait_environment: { level: "L1", short: "完全個室", description: "完全個室・院長対応・プライベート完備", pain_score: 1 }
   }
 ];
+
+const WAIT_ENV_RANK = { L1: 1, L2: 2, L3: 3 };
+const WAIT_ENV_COLORS = {
+  L1: { bg: "var(--mint-100)", color: "var(--mint-800)", icon: "🛋️" },
+  L2: { bg: "var(--gold-light)", color: "#B8881A", icon: "🪑" },
+  L3: { bg: "var(--red-light)", color: "var(--red)", icon: "🚇" }
+};
+const WAIT_ENV_LABEL = { L1: "L1 低苦痛", L2: "L2 中苦痛", L3: "L3 高苦痛" };
 
 const LANG_LEVEL_RANK = { none: 0, interpreter: 1, staff: 2, doctor: 3 };
 
 // === State ===
 let filterArea = "all";
 let filterLang = "all";
+let filterEnv = "all";
 let sortBy = "grade";
 
 // === Filtering ===
@@ -660,8 +745,19 @@ function filtered() {
     const minRank = LANG_LEVEL_RANK[filterLang];
     list = list.filter(c => LANG_LEVEL_RANK[c.lang_level] >= minRank);
   }
+  if (filterEnv !== "all") {
+    list = list.filter(c => {
+      if (!c.wait_environment) return false;
+      const lv = c.wait_environment.level;
+      if (filterEnv === "L1") return lv === "L1";
+      if (filterEnv === "L1L2") return lv === "L1" || lv === "L2";
+      if (filterEnv === "L3") return lv === "L3";
+      return true;
+    });
+  }
   if (sortBy === "grade") list.sort((a, b) => b.avg_grade - a.avg_grade);
   else if (sortBy === "wait") list.sort((a, b) => a.avg_wait - b.avg_wait);
+  else if (sortBy === "suffering") list.sort((a, b) => sufferingScore(a) - sufferingScore(b));
   else if (sortBy === "reviews") list.sort((a, b) => b.review_count - a.review_count);
   return list;
 }
@@ -676,6 +772,38 @@ function langBadgeText(level) {
 }
 function langIcon(level) {
   return { none: "🌐", interpreter: "🗣️", staff: "👩‍💼", doctor: "👨‍⚕️" }[level];
+}
+
+function renderWaitEnv(env) {
+  if (!env) return "";
+  const cfg = WAIT_ENV_COLORS[env.level] || WAIT_ENV_COLORS.L1;
+  const score = env.pain_score || 1;
+  const dots = [1,2,3].map(i => `<span class="pain-dot ${i<=score?'active '+env.level:''}"></span>`).join("");
+  return `
+    <div class="wait-env-row ${env.level}">
+      <span class="wait-env-icon">${cfg.icon}</span>
+      <span class="wait-env-label">${WAIT_ENV_LABEL[env.level]}</span>
+      <span class="wait-env-desc">${env.short}</span>
+      <span class="pain-score-bar">${dots}</span>
+    </div>
+  `;
+}
+
+function sufferingScore(c) {
+  if (!c.wait_environment) return c.avg_wait;
+  return c.avg_wait * c.wait_environment.pain_score;
+}
+
+function renderSufferingScore(c) {
+  const score = sufferingScore(c);
+  const explanation = `${c.avg_wait} 分 × ${c.wait_environment ? c.wait_environment.pain_score : 1} (${c.wait_environment?.level || "?"})`;
+  return `
+    <div class="suffering-badge">
+      <span class="suffering-label">苦痛総合</span>
+      <strong>${score}</strong>
+      <span style="color: var(--charcoal-500); font-size: 10px;">${explanation}</span>
+    </div>
+  `;
 }
 
 function render() {
@@ -713,6 +841,8 @@ function render() {
         <span class="lang-text">${c.lang_text}</span>
         <span class="lang-level ${c.lang_level}">${langBadgeText(c.lang_level)}</span>
       </div>
+      ${renderWaitEnv(c.wait_environment)}
+      ${renderSufferingScore(c)}
     </div>
   `).join("");
 
@@ -753,6 +883,22 @@ function openModal(id) {
             <div class="metric-value" style="font-size: 13px;">${langBadgeText(c.lang_level)}</div>
           </div>
         </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">🛋️ 待機場所の質 (v1.3)</div>
+        ${c.wait_environment ? `
+          <div class="wait-env-row ${c.wait_environment.level}" style="margin-top: 0;">
+            <span class="wait-env-icon">${WAIT_ENV_COLORS[c.wait_environment.level].icon}</span>
+            <span class="wait-env-label">${WAIT_ENV_LABEL[c.wait_environment.level]}</span>
+            <span class="wait-env-desc">${c.wait_environment.description}</span>
+          </div>
+          <div class="suffering-badge" style="margin-top: 10px;">
+            <span class="suffering-label">体感 待ち時間 (苦痛総合)</span>
+            <strong>${sufferingScore(c)}</strong>
+            <span style="color: var(--charcoal-500); font-size: 11px;">= ${c.avg_wait} 分 × ${c.wait_environment.pain_score} 倍 (場所係数)</span>
+          </div>
+        ` : '<div style="color: var(--charcoal-500); font-size: 12px;">未登録</div>'}
       </div>
 
       <div class="modal-section">
@@ -807,6 +953,14 @@ document.querySelectorAll('.pill[data-filter="lang"]').forEach(p => {
     document.querySelectorAll('.pill[data-filter="lang"]').forEach(x => x.classList.remove("active"));
     p.classList.add("active");
     filterLang = p.dataset.value;
+    render();
+  };
+});
+document.querySelectorAll('.pill[data-filter="env"]').forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll('.pill[data-filter="env"]').forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    filterEnv = p.dataset.value;
     render();
   };
 });

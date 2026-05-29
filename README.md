@@ -75,10 +75,19 @@
 | [codex_tasks/c-3_receipt_ocr_validator.md](codex_tasks/c-3_receipt_ocr_validator.md) | P2-6 | 領収書/予約メール/SNS スクショ OCR + 一致検証 + 領収書加点 |
 | [codex_tasks/c-4_auth_flow.md](codex_tasks/c-4_auth_flow.md) | P2-3 | OAuth 3 (Google/Apple/LINE) + SMS OTP + 本人認証で S5-1 自動通過 |
 
+### 設計ドキュメント (v1.3 신규)
+
+| ファイル | 役割 |
+|---|---|
+| [framework_v1.md](framework_v1.md) | v1.3 本音 5 段階 + **11 項目 (待機場所質追加)** + 訪問日時·はしご パターン |
+| [erd_v1.md](erd_v1.md) | **Mermaid ERD** 10 テーブル (待機場所 + はしご 신규) — MTG 자료 |
+| [workflow_v1.md](workflow_v1.md) | **Mermaid 워크플로우** 5 종 (オンボーディング / キュレーター / 旅行者 はしご / AI シーケンス / 통계 갱신) |
+
 ### 担当者送付 (_handoff/) — v2 9 スライド拡張
 
 | ファイル | 役割 |
 |---|---|
+| [_handoff/2026-06_meeting_agenda_jp.md](_handoff/2026-06_meeting_agenda_jp.md) | **認識合わせ MTG アジェンダ** (60 分 / LINE 4 패턴자료 형식 차용) |
 | [_handoff/2026-05-28_v1.2_gamma_slide_outline_jp.md](_handoff/2026-05-28_v1.2_gamma_slide_outline_jp.md) | スライド構成案 (9 枚, Phase 0-4 + 7月デモ逆算反映) |
 | [_handoff/phase_strategy_to_july_demo_jp.md](_handoff/phase_strategy_to_july_demo_jp.md) | **Phase 戦略 + 7 月デモ逆算 ソース文書** (NotebookLM/Gemini に追加) |
 | [_handoff/2026-05-28_v1.2_confirmation_request_jp.md](_handoff/2026-05-28_v1.2_confirmation_request_jp.md) | 担当者送付メール/Chat 雛形 |
