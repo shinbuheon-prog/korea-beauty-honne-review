@@ -36,13 +36,14 @@
 
 | ファイル | 役割 |
 |---|---|
-| [prompts/p1-1_truth_classifier_v1.md](prompts/p1-1_truth_classifier_v1.md) | 本音 5 段階 真偽判別 AI v1 プロンプト |
-| [prompts/p1-2_ten_items_extractor_v1.md](prompts/p1-2_ten_items_extractor_v1.md) | 10 項目構造化抽出 AI v1 プロンプト |
+| [prompts/p1-1_truth_classifier_v1.md](prompts/p1-1_truth_classifier_v1.md) | 本音 5 段階 真偽判別 AI **v2** (v1.3 — 11 항목 기준) |
+| [prompts/p1-2_ten_items_extractor_v1.md](prompts/p1-2_ten_items_extractor_v1.md) | **11 항목** + visited_at + はしご 추출 AI **v2** |
 | [prompts/p1-3_labeling_guide.md](prompts/p1-3_labeling_guide.md) | キュレーター向けラベリングガイド + 一致率測定シート |
 | [prompts/p1-4_sns_tone_manual.md](prompts/p1-4_sns_tone_manual.md) | X / Threads / Instagram 3 アカウントの運用基準 |
 | [prompts/p1-5_reviewer_recruitment_copy.md](prompts/p1-5_reviewer_recruitment_copy.md) | 在住者 + 旅行者 並行リーチ 6 種募集コピー |
 | [prompts/p1-6_reviewer_4_patterns.md](prompts/p1-6_reviewer_4_patterns.md) v1.3 | **レビュアー 4 パターン アプローチ** (LINE 자료 형식 차용) |
-| [prompts/calibration_set_n10.json](prompts/calibration_set_n10.json) | キュレーター事前学習用 N=10 正解ラベリングセット |
+| [prompts/calibration_set_n10.json](prompts/calibration_set_n10.json) | キュレーター事前学習用 N=10 正解ラベリングセット (v1.0) |
+| [prompts/calibration_v1_3_patch.json](prompts/calibration_v1_3_patch.json) | **v1.3 패치** — 10 케이스에 待機場所·visited_at·はしご 정답 라벨 추가 |
 | [interview_guide.md](interview_guide.md) v1.2 | Phase 1 W11-W12 の 5 名コンセプトインタビュー (10 項目 + 旅行者 反映) |
 
 ### Phase 1 実行スクリプト — scripts/
@@ -75,14 +76,18 @@
 |---|---|---|
 | [codex_tasks/c-1_nextjs_app_router_boilerplate.md](codex_tasks/c-1_nextjs_app_router_boilerplate.md) | P2-1 | Next.js 14 App Router + TS strict + Tailwind + Supabase + Bedrock |
 | [codex_tasks/c-2_supabase_schema.md](codex_tasks/c-2_supabase_schema.md) | P2-2 | Supabase 8 テーブル + RLS + Mermaid ERD |
+| [codex_tasks/c-2_v1_3_patch_wait_environments_hashigo.md](codex_tasks/c-2_v1_3_patch_wait_environments_hashigo.md) | P2-2.1 | **v1.3 패치 마이그레이션** — wait_environments + hashigo_sessions + reviews 확장 |
 | [codex_tasks/c-3_receipt_ocr_validator.md](codex_tasks/c-3_receipt_ocr_validator.md) | P2-6 | 領収書/予約メール/SNS スクショ OCR + 一致検証 + 領収書加点 |
 | [codex_tasks/c-4_auth_flow.md](codex_tasks/c-4_auth_flow.md) | P2-3 | OAuth 3 (Google/Apple/LINE) + SMS OTP + 本人認証で S5-1 自動通過 |
 
-### 設計ドキュメント (v1.3 신규)
+### 設計ドキュメント (v1.3)
 
 | ファイル | 役割 |
 |---|---|
 | [framework_v1.md](framework_v1.md) | v1.3 本音 5 段階 + **11 項目 (待機場所質追加)** + 訪問日時·はしご パターン |
+| [設計案_v1_担当者確認用_JP.md](設計案_v1_担当者確認用_JP.md) | v1.1 原本 (audit 用) |
+| [設計案_v1.2_確定差分_JP.md](設計案_v1.2_確定差分_JP.md) | v1.2 차분 (5/28 첫 担당자 피드백) |
+| [設計案_v1.3_確定差分_JP.md](設計案_v1.3_確定差分_JP.md) | **v1.3 차분** (5/29 Yi Natsumi CEO 추가 피드백) — 担당자 정식 송부용 |
 | [erd_v1.md](erd_v1.md) | **Mermaid ERD** 10 テーブル (待機場所 + はしご 신규) — MTG 자료 |
 | [workflow_v1.md](workflow_v1.md) | **Mermaid 워크플로우** 5 종 (オンボーディング / キュレーター / 旅行者 はしご / AI シーケンス / 통계 갱신) |
 

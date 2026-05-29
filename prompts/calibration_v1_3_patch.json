@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "v1.1-patch",
+  "base": "calibration_set_n10.json v1.0",
+  "framework_version": "v1.3",
+  "created_at": "2026-05-30",
+  "purpose": "v1.3 신규 데이터 (待機場所の質 + visited_at + hashigo_context) 정답 라벨 패치. 기존 10 케이스에 추가 라벨링.",
+  "rationale": "기존 10 케이스의 본문은 그대로, ground_truth 만 11 항목 + 待機場所·訪問日時 메타로 확장. P1-1/P1-2 v2 측정 시 ground_truth_v1_3 = merge(원본 v1.0, 본 patch) 으로 사용.",
+  "patches": [
+    {
+      "review_id": "cal-001",
+      "wait_environment_truth": {
+        "level": "L1",
+        "description": "院内は清潔で静か (本文の 表現 から L1 推定)",
+        "confidence": 0.5,
+        "rationale": "본문에 「個室·フラット·充電」 직접 키워드 없으나 「清潔で静か」 + 「金先生が 30 分対応·押し売り無し」 의 환경 톤 = L1 가능성. 단 confidence 약함."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 11,
+      "eleven_items_filled_delta": "+1 (待機場所 추정으로 추가)",
+      "expected_grade_unchanged": "⭐⭐⭐⭐⭐ 검증本音 (영수증 + 본인 + 텍스트 신호 모두 통과)"
+    },
+    {
+      "review_id": "cal-002",
+      "wait_environment_truth": {
+        "level": "unknown",
+        "description": "室内は明るくて清潔 (場所 質 직접 언급 부족)",
+        "confidence": 0.3,
+        "rationale": "「明るくて清潔」 = 紧寂도 个室도 直接 명시 없음. 일반 室内 묘사. unknown 처리."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 10,
+      "eleven_items_filled_delta": "변경 없음 (待機場所 unknown)",
+      "expected_grade_unchanged": "⭐⭐⭐⭐⭐ 검증本音 (예약メール + 본인 + 텍스트 신호 모두 통과)"
+    },
+    {
+      "review_id": "cal-003",
+      "wait_environment_truth": {
+        "level": "unknown",
+        "description": "場所 言及 없음 (「カウンセリング後の待ちが長くて」 만 있음)",
+        "confidence": 0.0,
+        "rationale": "場所 직접 言及 없음. 待ち時間 정량은 있으나 場所 정성 없음."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 8,
+      "eleven_items_filled_delta": "변경 없음",
+      "expected_grade_unchanged": "⭐⭐⭐⭐ 本音가능성高 (가격 모호로 ⭐⭐⭐⭐⭐ 강등)"
+    },
+    {
+      "review_id": "cal-004",
+      "wait_environment_truth": {
+        "level": "unknown",
+        "description": "「청결한 분위기」 만 (구체적 場所 분류 不可)",
+        "confidence": 0.2,
+        "rationale": "「청결한 분위기」 = 一般的 형용사. 個室 / 大部屋 / ロビー 어느 것에도 매칭 안 됨."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 10,
+      "eleven_items_filled_delta": "변경 없음 (待機場所 unknown)",
+      "expected_grade_unchanged": "⭐⭐⭐⭐ 本音가능성高 (인증 없음으로 ⭐⭐⭐⭐⭐ 不可)"
+    },
+    {
+      "review_id": "cal-005",
+      "wait_environment_truth": {
+        "level": "unknown",
+        "description": "場所 言及 없음 (3 행 미만, 정보 부족)",
+        "confidence": 0.0,
+        "rationale": "전체적으로 정보 부족 (78 자). 場所 언급 없음."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 5,
+      "eleven_items_filled_delta": "변경 없음",
+      "expected_grade_unchanged": "⭐⭐⭐ 중립 (N3-1 정보부족)"
+    },
+    {
+      "review_id": "cal-006",
+      "wait_environment_truth": {
+        "level": "L2",
+        "description": "대기실은 깔끔했지만 사람이 많아서 시끄러웠어요 (大部屋·他人の声 패턴)",
+        "confidence": 0.75,
+        "rationale": "「사람이 많아서 시끄러웠어요」 = 他人の声·視覚적 분리 X = L2 패턴 매칭. 「50 人 로비」 까지는 아니므로 L3 不可."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 7,
+      "eleven_items_filled_delta": "+1 (待機場所 L2 추가)",
+      "expected_grade_unchanged": "⭐⭐⭐ 중립 (N3-2 신호 충돌)"
+    },
+    {
+      "review_id": "cal-007",
+      "wait_environment_truth": {
+        "level": "unknown",
+        "description": "「待ち時間も全然なし」 (시간만 언급, 場所 없음)",
+        "confidence": 0.0,
+        "rationale": "PR 의심 텍스트로 全般的으로 모호. 場所 직접 言及 없음."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 4,
+      "eleven_items_filled_delta": "변경 없음",
+      "expected_grade_unchanged": "⭐⭐ PR可能性 (P2 5 시그널 모두)"
+    },
+    {
+      "review_id": "cal-008",
+      "wait_environment_truth": {
+        "level": "unknown",
+        "description": "場所 言及 없음 (56 자)",
+        "confidence": 0.0,
+        "rationale": "全般적으로 정보 부족 + PR 의심. 場所 무관."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 1,
+      "eleven_items_filled_delta": "변경 없음",
+      "expected_grade_unchanged": "⭐⭐ PR可能性 (N3-1 + P2 4 시그널)"
+    },
+    {
+      "review_id": "cal-009",
+      "wait_environment_truth": {
+        "level": "unknown",
+        "description": "場所 言及 없음 (모든 クリニック 갔다 주장만)",
+        "confidence": 0.0,
+        "rationale": "PR 확정 의심 텍스트. 場所 직접 言及 무관."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": true,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": ["明洞", "江南", "清潭", "弘大"],
+        "rationale_for_hashigo": "「明洞·江南·清潭·弘大 全部のクリニック行きましたが」 = 다중 클리닉 言及. 단 同日 はしご가 아니라 累計 経験이라 hashigo_context 사용 부적합. has_hashigo 는 false 로 재분류 권장."
+      },
+      "eleven_items_filled_count": 2,
+      "eleven_items_filled_delta": "변경 없음",
+      "expected_grade_unchanged": "⭐ PR確定 (P1-1 + P1-2 동시 검출)"
+    },
+    {
+      "review_id": "cal-010",
+      "wait_environment_truth": {
+        "level": "unknown",
+        "description": "場所 言及 없음 (アフィリエイト 자기개시)",
+        "confidence": 0.0,
+        "rationale": "アフィリエイト広告 表記 누락 PR. 場所 무관."
+      },
+      "visited_at_truth": null,
+      "visited_weekday_truth": null,
+      "visited_timeslot_truth": null,
+      "visited_season_truth": null,
+      "hashigo_context_truth": {
+        "has_hashigo": false,
+        "planned_clinic_count": null,
+        "visit_order": null,
+        "other_clinics_mentioned": []
+      },
+      "eleven_items_filled_count": 3,
+      "eleven_items_filled_delta": "변경 없음",
+      "expected_grade_unchanged": "⭐ PR確定 (P1-3 광고표기 누락)"
+    }
+  ],
+  "summary_v1_3": {
+    "wait_environment_distribution_in_truth": {
+      "L1": 1,
+      "L2": 1,
+      "L3": 0,
+      "unknown": 8
+    },
+    "rationale_for_skew": "기존 10 케이스 본문은 v1.0 시점에서 작성되어 있어 待機場所 言及이 우연히 적음. v1.3 측정용으로는 추가 캘리브레이션 5 케이스 (各 L1/L2/L3 명시) 작성 권장 → v1.2 백로그.",
+    "eleven_items_avg_filled": 6.1,
+    "ten_to_eleven_delta": "+0.2 (待機場所 추가로 평균 0.2 항목 증가)",
+    "ai_v2_expected_match_rate": "≥ 70% (v1.0 기준과 동일 게이트 유지)",
+    "ai_v2_additional_metric": "wait_environment level 정답 일치율 (별도 측정) — unknown 케이스 제외하면 N=2 만 평가 가능 → v1.2 캘리브레이션 5 추가 시 의미 있는 측정 가능"
+  },
+  "v1_2_calibration_backlog": [
+    "cal-011 (L1 명시): 「江南区·個室クリニック でフラットベッドで充電しながら 60 分待機」",
+    "cal-012 (L2 명시): 「大部屋でカーテン区切り、隣の声が常に聞こえる中 1.5 時間」",
+    "cal-013 (L3 명시): 「50 人ホール、仕切りなし、電車のような騒音の中 2 時間」",
+    "cal-014 (はしご 名示): 「午前は ○○ クリニックで、午後は ここに来ました」",
+    "cal-015 (visited_at 명시): 「土曜の 14 時に予約しました」"
+  ],
+  "usage_in_p1_1_p1_2_v2": {
+    "p1_2_v2_output_validation": "P1-2 v2 의 metadata.visited_at / wait_environment 출력을 본 patch 의 truth 와 IoU 비교",
+    "p1_1_v2_input_extension": "P1-1 v2 의 eleven_items_filled.count 가 본 patch 의 eleven_items_filled_count 와 ±1 이내",
+    "phase_1_gate_unchanged": "framework v1.3 §8 의 ≥ 70% 일치율 게이트는 그대로 유지 (待機場所·visited_at 은 측정 보조 지표)"
+  }
+}

@@ -1,10 +1,14 @@
-# P1-2 10 항목 추출 AI v1 프롬프트
+# P1-2 11 항목 추출 AI v2 프롬프트 (v1.3 — 2026-05-30)
 
-> **역할**: 리뷰 텍스트에서 10 개 구조화 필드를 추출
-> **기준 문서**: [framework_v1.md](../framework_v1.md) v1.1 §3 10 항목 / §3.1 「待ち時間」 정의
+> **역할**: 리뷰 텍스트에서 **11 개** 구조화 필드 + **訪問日時 메타데이터** 를 추출
+> **기준 문서**: [framework_v1.md](../framework_v1.md) **v1.3** §3 11 항목 / §3.2 訪問日時 / §3.3 はしご
 > **호출 모델**: Claude Sonnet 4.6
-> **호출 순서**: P1-2 (추출) → P1-1 (진위 판별, ten_items_filled 입력으로 활용) → 통합
+> **호출 순서**: P1-2 (추출) → P1-1 (진위 판별, eleven_items_filled 입력으로 활용) → 통합
 > **캐시 정책**: 시스템 프롬프트 전체 cache_control 마킹
+> **v1 → v2 변경점** (Yi Natsumi CEO 피드백 2026-05-29 반영):
+>   (1) 10 항목 → **11 항목** (「待機場所の質」 추가)
+>   (2) **`visited_at` 추출** 룰 신규 (요일·시간대·시즌 분류)
+>   (3) **`hashigo_context` 추출** 룰 신규 (同日 他 클리닉 언급 감지)
 
 ---
 
@@ -65,6 +69,74 @@
 - stages_mentioned: 배열 (다음 단계 중 언급된 것)
   - "reception" | "counseling" | "anesthesia" | "procedure" | "aftercare"
 
+### 11. wait_environment (待機場所の質) — v1.3 신규 항목
+- level: enum "L1" | "L2" | "L3" | "unknown"
+- description: 자유 텍스트 (작성자 자신의 묘사 인용)
+- confidence: 0.0 ~ 1.0 (본문에서의 식별 신뢰도)
+
+**3 단계 분류 룰** (본문 키워드 → level 자동 추정):
+- **L1** (低苦痛): 「個室」「フラット」「フラットベッド」「充電」「静寂」「プライベート」「完全個室」「1 名ずつ呼び出し」 키워드 1+
+- **L2** (中苦痛): 「大部屋」「カーテン」「他人の声」「グループ」「相談室」「視覚的に分離」 키워드 1+
+- **L3** (高苦痛): 「ロビー」「仕切りなし」「電車のような」「50 人」「ホールのような」「雑音」「うるさい」 키워드 1+
+- 위 키워드 모두 없으면: `level: "unknown"` + confidence ≤ 0.3
+
+**예시**:
+- "個室で 1 時間, 充電できた" → L1 (confidence 0.95)
+- "大部屋カーテン区切り, 他人の声常に" → L2 (confidence 0.9)
+- "50 人ロビー仕切りなし, 電車のよう" → L3 (confidence 0.95)
+- "待ち時間 90 분이었음" (場所 言及無し) → unknown (confidence 0.0)
+
+→ AI 추출 시 본문에 場所 言及이 없으면 unknown 으로 두고 큐레이터가 사후 補充 가능.
+
+## 메타데이터 추출 (v1.3 신규)
+
+### M-1. visited_at (訪問日時)
+
+본문에서 작성자가 명시한 訪問 일자·시간 추출:
+- 「先週月曜」「2 月 14 日」「土曜日の午後」 → ISO 8601 datetime (+09:00 KST)
+- 추출 불가 → null
+
+### M-2. visited_weekday (訪問曜日)
+
+visited_at 의 weekday 계산 (0=月, 6=日) + 명시적 언급도 매치:
+- 「土曜」 → 5
+- 「火曜の朝」 → 1
+
+### M-3. visited_timeslot (시간대 6 슬롯)
+
+```
+9-11 / 11-13 / 13-15 / 15-17 / 17-19 / 19-21
+```
+
+「朝 10 시」 → "9-11", 「夕方 18 시」 → "17-19"
+
+### M-4. visited_season (시즌)
+
+- 春: 3-5월
+- 夏: 6-8월
+- 秋: 9-11월
+- 冬: 12-2월
+- + 특수 시즌: `golden_week` (4말-5초), `obon` (8월 중순), `korean_seol` (음력 정월), `korean_chuseok` (음력 중추절)
+
+### M-5. hashigo_context (はしご 컨텍스트)
+
+본문에서 同日 他 클리닉 訪問 言及이 있으면 추출:
+- 「午前は ○○ クリニックで、 午後は ここに来ました」 → has_hashigo: true, other_clinics: [...]
+- 「1 日 で 3 件 はしごの 2 件目」 → has_hashigo: true, planned_clinic_count: 3, visit_order: 2
+
+```json
+{
+  "hashigo_context": {
+    "has_hashigo": true | false,
+    "planned_clinic_count": 2 | 3 | null,
+    "visit_order": 1 | 2 | 3 | null,
+    "other_clinics_mentioned": ["クリニック名 1", "クリニック名 2"] | []
+  }
+}
+```
+
+→ 추출 후 `hashigo_sessions` 테이블 갱신 트리거 (Phase 2 후).
+
 ## 추출 원칙
 
 1. **명시되지 않은 항목은 null** — 추측 금지
@@ -96,10 +168,23 @@
     "recovery": { "value": { "days": <int> | null, "comment": "...", "downtime_described": <bool> }, "confidence": <0-1>, "raw_excerpt": "..." },
     "revisit_intent": { "value": { "value": "yes|no|undecided", "reason": "..." | null }, "confidence": <0-1>, "raw_excerpt": "..." },
     "caution": { "value": { "comment": "..." | null, "severity": "..." }, "confidence": <0-1>, "raw_excerpt": "..." },
-    "wait_time": { "value": { "total_minutes": <int> | null, "stage_comments": "...", "stages_mentioned": [...] }, "confidence": <0-1>, "raw_excerpt": "..." }
+    "wait_time": { "value": { "total_minutes": <int> | null, "stage_comments": "...", "stages_mentioned": [...] }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "wait_environment": { "value": { "level": "L1"|"L2"|"L3"|"unknown", "description": "...", "confidence": <0-1> }, "confidence": <0-1>, "raw_excerpt": "..." }
+  },
+  "metadata": {
+    "visited_at": "<ISO 8601 datetime>" | null,
+    "visited_weekday": <0-6> | null,
+    "visited_timeslot": "9-11"|"11-13"|"13-15"|"15-17"|"17-19"|"19-21" | null,
+    "visited_season": "春"|"夏"|"秋"|"冬"|"golden_week"|"obon"|"korean_seol"|"korean_chuseok" | null,
+    "hashigo_context": {
+      "has_hashigo": <bool>,
+      "planned_clinic_count": <int> | null,
+      "visit_order": <int> | null,
+      "other_clinics_mentioned": [...]
+    }
   },
   "filled_items": ["procedure_name", "price", ...],
-  "filled_count": <0-10>,
+  "filled_count": <0-11>,
   "extraction_confidence_avg": <0-1>
 }
 
