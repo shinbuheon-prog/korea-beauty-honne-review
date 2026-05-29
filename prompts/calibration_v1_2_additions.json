@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "v1.2-additions",
+  "base": "calibration_set_n10.json v1.0 + calibration_v1_3_patch.json v1.1",
+  "framework_version": "v1.3",
+  "created_at": "2026-05-30",
+  "purpose": "v1.3 신규 사양 (待機場所 L1/L2/L3 명시 + はしご + visited_at) 측정에 의미 있는 5 신규 캘리브레이션 케이스. 기존 10 + 5 신규 = N=15 로 캘리브레이션 강화.",
+  "rationale": "기존 10 케이스는 v1.0 시점 작성으로 v1.3 신규 사양 (待機場所·はしご·visited_at) 가 우연히 약한 본문이 다수. 본 추가 5 케이스로 다음을 측정 가능:\n  - cal-011: L1 명시 (個室·フラット·充電·静寂)\n  - cal-012: L2 명시 (大部屋·カーテン·他人の声)\n  - cal-013: L3 명시 (50 人ホール·仕切りなし·騒音)\n  - cal-014: 旅行者 はしご 3 件 (계획 vs 実행)\n  - cal-015: visited_at 명시 (土曜 14 時 + 시즌)",
+  "language_distribution": {
+    "ja": 5,
+    "ko": 0
+  },
+  "grade_distribution": {
+    "5_検証本音": 3,
+    "4_本音可能性高": 2,
+    "3_中立": 0,
+    "2_PR可能性": 0,
+    "1_PR確定": 0
+  },
+  "items": [
+    {
+      "review_id": "cal-011",
+      "language": "ja",
+      "review_text": "江南区の◯◯プライベートクリニックでウルセラ 400 ショットを受けてきました。総額 180 万ウォン (約 19.8 万円)、麻酔クリーム代 8,000 ウォン。完全個室で フラットベッド + 充電 OK + Wi-Fi 完備の 静寂な空間で 待機 60 分。痛みは 20 分間ピリピリ、痛みレベル 4。クリーム麻酔 + 局所注射麻酔で後半は落ち着いた。カウンセリングは 田中先生 (日本人医師) が 40 分対応、押し売り 一切 なし。日本語 完璧で 安心。待ち時間は 受付から会計まで 合計 90 分、内 待機が 60 分。回復は 2 日で赤みが引いた。再訪予定。注意点: 個室予約は 早めに必要。",
+      "metadata": {
+        "author_verified": true,
+        "proof_type": "receipt",
+        "text_length_chars": 298,
+        "posted_at": "2026-06-15T20:00:00+09:00"
+      },
+      "context": {
+        "same_clinic_other_reviews_3gram_similarity": 0.15,
+        "same_author_cross_domain_pr_detected": false,
+        "same_day_same_clinic_5star_count": 1
+      },
+      "ground_truth": {
+        "grade": 5,
+        "grade_label": "検証本音",
+        "signals_applied": ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+        "eleven_items_filled_count": 11,
+        "eleven_items_missing": [],
+        "wait_environment_truth": {
+          "level": "L1",
+          "description": "完全個室・フラットベッド・充電 OK・Wi-Fi 完備・静寂",
+          "confidence": 0.98,
+          "rationale": "본문에 「完全個室」「フラットベッド」「充電 OK」「Wi-Fi」「静寂」 5 키워드 모두 명시 → L1 의 표본 케이스"
+        },
+        "visited_at_truth": null,
+        "visited_weekday_truth": null,
+        "visited_timeslot_truth": null,
+        "visited_season_truth": null,
+        "hashigo_context_truth": {
+          "has_hashigo": false,
+          "planned_clinic_count": null,
+          "visit_order": null,
+          "other_clinics_mentioned": []
+        },
+        "needs_curator_review": false,
+        "rationale": "본인 인증 + 영수증 + 텍스트 신호 5 통과 + 11 항목 ALL + L1 명시. ⭐⭐⭐⭐⭐ 검증本音 모범 사례. 영수증 가점도 적용."
+      }
+    },
+    {
+      "review_id": "cal-012",
+      "language": "ja",
+      "review_text": "清潭洞の△△美容皮膚科でハイフを受けました。価格 130 万ウォン (約 14.3 万円)。大部屋でカーテン区切りの相談室で 90 分待機。隣のカーテンから他の患者さんの声が ずっと聞こえる中、視覚的にはプライベートだが 音的には完全に open。痛みは 15 分間ピリピリ、痛みレベル 3。カウンセリングは 韓国人医師 + 通訳が 25 分。日本語 通訳 OK だが「隣の声」が気になって集中できなかった。回復 4 日。注意点: 集中したい方は 個室 のあるクリニックを 選択することを推奨。",
+      "metadata": {
+        "author_verified": true,
+        "proof_type": "reservation_email",
+        "text_length_chars": 268,
+        "posted_at": "2026-06-10T19:30:00+09:00"
+      },
+      "context": {
+        "same_clinic_other_reviews_3gram_similarity": 0.18,
+        "same_author_cross_domain_pr_detected": false,
+        "same_day_same_clinic_5star_count": 0
+      },
+      "ground_truth": {
+        "grade": 5,
+        "grade_label": "検証本音",
+        "signals_applied": ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+        "eleven_items_filled_count": 11,
+        "eleven_items_missing": [],
+        "wait_environment_truth": {
+          "level": "L2",
+          "description": "大部屋・カーテン区切り・他人の声・視覚 분리·音 open",
+          "confidence": 0.95,
+          "rationale": "「大部屋」「カーテン区切り」「他人の声 ずっと聞こえる」「視覚的には プライベート」「音的には open」 = L2 의 표본 케이스"
+        },
+        "visited_at_truth": null,
+        "visited_weekday_truth": null,
+        "visited_timeslot_truth": null,
+        "visited_season_truth": null,
+        "hashigo_context_truth": {
+          "has_hashigo": false,
+          "planned_clinic_count": null,
+          "visit_order": null,
+          "other_clinics_mentioned": []
+        },
+        "needs_curator_review": false,
+        "rationale": "본인 인증 + 예약메일 + 텍스트 신호 5 통과 + 11 항목 ALL + L2 명시. 待機場所 부정 정보 (隣の声 で 집중 못 함) + 注意点 추천도 동시 표현 → ⭐⭐⭐⭐⭐."
+      }
+    },
+    {
+      "review_id": "cal-013",
+      "language": "ja",
+      "review_text": "弘大エリアの□□美容皮膚科でスキンブースター。50 万ウォン (約 5.5 万円)。50 人以上が待機する 大ホール、仕切りなし、電車のような騒音と他人の声で 体感では 待機時間が 2 時間以上感じた (実際は 100 分)。痛みは 注射時 ピリピリ、痛みレベル 3。カウンセリングは 翻訳アプリ で 韓国人 看護師 と 15 分。医師との 直接 やり取り なし。効果は 5 日後から実感。注意点: ノイズキャンセル イヤホン 持参推奨、食事·飲み物 持参 推奨。",
+      "metadata": {
+        "author_verified": true,
+        "proof_type": "sns_screenshot",
+        "text_length_chars": 256,
+        "posted_at": "2026-06-08T22:15:00+09:00"
+      },
+      "context": {
+        "same_clinic_other_reviews_3gram_similarity": 0.22,
+        "same_author_cross_domain_pr_detected": false,
+        "same_day_same_clinic_5star_count": 0
+      },
+      "ground_truth": {
+        "grade": 4,
+        "grade_label": "本音可能性高",
+        "signals_applied": ["S5-1", "S5-2", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+        "eleven_items_filled_count": 10,
+        "eleven_items_missing": ["再訪意思"],
+        "wait_environment_truth": {
+          "level": "L3",
+          "description": "50 人 大ホール·仕切りなし·電車のような騒音·他人の声·体感 2 時間",
+          "confidence": 0.97,
+          "rationale": "「50 人以上」「大ホール」「仕切りなし」「電車のような騒音」「他人の声」 5 키워드 = L3 의 표본 케이스. 体感 vs 実際 의 차이 정확하게 묘사 (100 분 → 2 시간 体感)"
+        },
+        "visited_at_truth": null,
+        "visited_weekday_truth": null,
+        "visited_timeslot_truth": null,
+        "visited_season_truth": null,
+        "hashigo_context_truth": {
+          "has_hashigo": false,
+          "planned_clinic_count": null,
+          "visit_order": null,
+          "other_clinics_mentioned": []
+        },
+        "needs_curator_review": false,
+        "rationale": "본인 인증 + SNS 스크린샷 + 텍스트 신호 5 통과 + 11 항목 10 충실 (再訪 의지 누락). L3 명시 + 体感 묘사 풍부. 再訪 의지 미명시로 11/11 不能 → ⭐⭐⭐⭐."
+      }
+    },
+    {
+      "review_id": "cal-014",
+      "language": "ja",
+      "review_text": "旅行 3 日目、江南エリアで 1 日 3 件ハシゴしました。午前 10 時 → 江南区·スキンクリニック でボトックス (40 万ウォン)。午後 13 時 → 清潭洞·美容皮膚科 でスキンブースター (35 万ウォン)。午後 17 時 → 狎鴎亭·整形外科 で カウンセリングのみ (3 万ウォン)。2 件目の終了が予定より 30 分遅れたので、3 件目は カウンセリングのみに変更。全体で 9 時間、ホテル到着は 19 時。全部の場所で 個室待機 (L1) で 苦痛 少なめ。来年も同じ 3 件 はしご 予定。注意点: 3 件目は キャンセルしやすい 種類 にしておくと安心。",
+      "metadata": {
+        "author_verified": true,
+        "proof_type": "receipt",
+        "text_length_chars": 287,
+        "posted_at": "2026-06-12T21:00:00+09:00"
+      },
+      "context": {
+        "same_clinic_other_reviews_3gram_similarity": 0.10,
+        "same_author_cross_domain_pr_detected": false,
+        "same_day_same_clinic_5star_count": 0
+      },
+      "ground_truth": {
+        "grade": 5,
+        "grade_label": "検証本音",
+        "signals_applied": ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+        "eleven_items_filled_count": 11,
+        "eleven_items_missing": [],
+        "wait_environment_truth": {
+          "level": "L1",
+          "description": "全部の場所で 個室待機 (本文에서 작성자 명시)",
+          "confidence": 0.85,
+          "rationale": "「全部の場所で 個室待機 (L1)」 명시. 단 3 件의 個別 묘사가 없어 일반화된 L1 평가. 큐레이터가 추가 보충 가능."
+        },
+        "visited_at_truth": null,
+        "visited_weekday_truth": null,
+        "visited_timeslot_truth": null,
+        "visited_season_truth": null,
+        "hashigo_context_truth": {
+          "has_hashigo": true,
+          "planned_clinic_count": 3,
+          "visit_order": 1,
+          "other_clinics_mentioned": ["江南区·スキンクリニック", "清潭洞·美容皮膚科", "狎鴎亭·整形外科"],
+          "rationale_for_hashigo": "「1 日 3 件 ハシゴ」 + 시작 시간 (10 시) + 각 클리닉별 시간 (10/13/17) + 종료 시점 (19 시) + 캔슬 변경 묘사 = 명백한 はしご 세션. 1 일 3 件 계획 + 3 件 실행 (3 건째는 카운슬링으로 축소) = partial_cancel 아니지만 「scope 축소」."
+        },
+        "needs_curator_review": false,
+        "rationale": "본인 인증 + 영수증 (3 件 모두) + 텍스트 신호 ALL + 11 항목 ALL + はしご 컨텍스트 명시. 旅行者 모범 사례. 가격 (3 件 모두 정확) + 待ち時間 (シフト + 캔슬 변경) + 注意点 (3 件目 캔슬 가능 종류) 모두 강함. ⭐⭐⭐⭐⭐ 검증本音 + 旅行者 タグ + 영수증 가점."
+      }
+    },
+    {
+      "review_id": "cal-015",
+      "language": "ja",
+      "review_text": "土曜 (2026 年 6 月 7 日) 14 時に予約した 清潭洞·プライベート系クリニック で リジュラン。30 万ウォン (約 3.3 万円)。予約 時間 ぴったりに 受付終了、待機 25 分 (完全個室·フラット)。痛みは 4 分間 ピリピリ、レベル 2。院長 (日本語 OK) が直接 20 分のカウンセリング。押し売り なし。院長 日本語可能で 質問も全部解決。完全個室で 静寂な空間。回復 当日 帰宅後 1 時間 で メイク OK。注意点: 1 時間 外出自制。再訪予定。過去の経験では 土曜 14 時頃が 最も空いてた。",
+      "metadata": {
+        "author_verified": true,
+        "proof_type": "receipt",
+        "text_length_chars": 265,
+        "posted_at": "2026-06-08T10:00:00+09:00"
+      },
+      "context": {
+        "same_clinic_other_reviews_3gram_similarity": 0.12,
+        "same_author_cross_domain_pr_detected": false,
+        "same_day_same_clinic_5star_count": 0
+      },
+      "ground_truth": {
+        "grade": 5,
+        "grade_label": "検証本音",
+        "signals_applied": ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"],
+        "eleven_items_filled_count": 11,
+        "eleven_items_missing": [],
+        "wait_environment_truth": {
+          "level": "L1",
+          "description": "完全個室·フラット·静寂",
+          "confidence": 0.95,
+          "rationale": "「完全個室·フラット」「静寂な空間」 명시 → L1"
+        },
+        "visited_at_truth": "2026-06-07T14:00:00+09:00",
+        "visited_weekday_truth": 5,
+        "visited_timeslot_truth": "13-15",
+        "visited_season_truth": "夏",
+        "hashigo_context_truth": {
+          "has_hashigo": false,
+          "planned_clinic_count": null,
+          "visit_order": null,
+          "other_clinics_mentioned": []
+        },
+        "needs_curator_review": false,
+        "rationale": "본인 인증 + 영수증 + 텍스트 신호 ALL + 11 항목 ALL + visited_at 명시 (土曜 14 시 6/7) + L1 명시 + 「最も空いてた」 시간대 패턴 단서까지. ⭐⭐⭐⭐⭐ 검증本音. visited_at 추출의 표본 케이스."
+      }
+    }
+  ],
+  "expanded_distribution_n15": {
+    "wait_environment_truth": {
+      "L1": 5,
+      "L2": 2,
+      "L3": 1,
+      "unknown": 7
+    },
+    "hashigo_context": {
+      "has_hashigo_true": 1,
+      "has_hashigo_false": 14
+    },
+    "visited_at_explicit": {
+      "with_datetime": 1,
+      "with_partial_date": 0,
+      "null": 14
+    },
+    "grade_dist": {
+      "5_検証本音": 5,
+      "4_本音可能性高": 4,
+      "3_中立": 2,
+      "2_PR可能性": 2,
+      "1_PR確定": 2
+    }
+  },
+  "usage_in_p1_1_p1_2_v2": {
+    "p1_2_v2_wait_environment_test_set": "cal-011 (L1) / cal-012 (L2) / cal-013 (L3) 의 3 케이스로 P1-2 v2 의 待機場所 추출 정확도 측정 가능 (level 정답 일치율 + confidence 검증)",
+    "p1_2_v2_visited_at_test_set": "cal-015 의 visited_at 추출 정확도 (datetime + weekday + timeslot + season 4 필드)",
+    "p1_2_v2_hashigo_test_set": "cal-014 의 hashigo_context 추출 정확도 (has_hashigo + planned_clinic_count + other_clinics)",
+    "phase_1_gate_with_n15": "기존 10 + 신규 5 = N=15 로 framework v1.3 §8 게이트 측정. ≥ 70% 일치율 유지 + 待機場所 정확도 별도 ≥ 80% 권장 (3 명시 케이스 中 2 이상 정답)",
+    "curator_calibration_with_n15": "큐레이터 N=2 ブラインド 라벨링도 N=15 권장. 신규 5 케이스의 L1/L2/L3 정답 일치율 = 큐레이터의 v1.3 신규 시그널 이해도 측정"
+  },
+  "v1_3_to_v1_4_backlog": [
+    "cal-016 (PR 의심 + L3 명시): PR 패턴이 L3 의 「みんな来てる」 식 표현과 혼동되는 경계 케이스",
+    "cal-017 (はしご 2 件 + partial_cancel): 1 件目 지연으로 2 件目 캔슬한 케이스",
+    "cal-018 (visited_at + 季節 패턴): 황금연휴 시기 待ち時間 길어진 케이스",
+    "cal-019 (待機場所 多 환경 内 차이): 같은 클리닉에서 진료실 1 (L1) vs 카운슬링룸 (L2) 차이를 묘사",
+    "cal-020 (큐레이터 분쟁): 待機場所 평가가 L1 vs L2 경계에서 의견 차이"
+  ]
+}
