@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="旅行者 1 日プランナー — 2-3 件 はしご の 累積待ち時間 + 苦痛総合 リスク予測">
+<title>1 日プランナー · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-700);
+  line-height: 1.65;
+  font-size: 14px;
+}
+button { font-family: inherit; cursor: pointer; }
+
+.app-header {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.app-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.h-title { font-size: 17px; font-weight: 900; color: var(--charcoal-900); }
+.h-sub { font-size: 11px; color: var(--mint-800); font-weight: 600; }
+.demo-badge {
+  font-size: 10px;
+  background: var(--gold-light); color: #B8881A;
+  padding: 4px 10px; border-radius: 12px;
+  border: 1px solid #E8C547; font-weight: 700;
+}
+
+main {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px 60px;
+}
+
+.intro {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.intro h2 { font-size: 18px; font-weight: 900; color: var(--charcoal-900); margin-bottom: 6px; }
+.intro p { font-size: 13px; color: var(--charcoal-500); }
+.intro .quote {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--mint-50);
+  border-left: 3px solid var(--mint-400);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--charcoal-700);
+  font-style: italic;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+}
+
+.panel {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.panel h3 {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.panel-desc { font-size: 11px; color: var(--charcoal-500); margin-bottom: 12px; }
+
+/* === Form === */
+.form-row {
+  margin-bottom: 14px;
+}
+.form-row label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint-800);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.form-row input, .form-row select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--charcoal-900);
+  background: var(--warm-gray);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.form-row input:focus, .form-row select:focus {
+  outline: none;
+  border-color: var(--mint-400);
+  background: white;
+}
+
+.visit-card {
+  background: var(--mint-50);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.visit-card .visit-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint-800);
+  letter-spacing: 0.04em;
+}
+.remove-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border: none;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--charcoal-500);
+}
+.remove-btn:hover { background: var(--red-light); color: var(--red); }
+
+.add-visit-btn {
+  width: 100%;
+  padding: 12px;
+  background: white;
+  border: 1.5px dashed var(--mint-400);
+  color: var(--mint-800);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.add-visit-btn:hover { background: var(--mint-50); }
+.add-visit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.calc-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--mint-600);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.calc-btn:hover { background: var(--mint-800); }
+
+/* === Result === */
+.result-summary {
+  background: linear-gradient(135deg, var(--mint-50), white);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.result-summary.warn { background: linear-gradient(135deg, var(--gold-light), white); }
+.result-summary.bad { background: linear-gradient(135deg, var(--red-light), white); }
+
+.risk-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+.risk-badge.ok { background: var(--mint-200); color: var(--mint-800); }
+.risk-badge.warn { background: #FCE3A0; color: #7A5A0E; }
+.risk-badge.bad { background: #F5A370; color: var(--red); }
+
+.summary-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+}
+.summary-detail {
+  font-size: 12px;
+  color: var(--charcoal-500);
+  margin-top: 6px;
+}
+
+.timeline {
+  margin-top: 16px;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+.timeline-time {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  text-align: right;
+  letter-spacing: -0.02em;
+}
+.timeline-bar {
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  position: relative;
+}
+.timeline-bar.clinic-1 { background: linear-gradient(90deg, var(--mint-400), var(--mint-600)); }
+.timeline-bar.clinic-2 { background: linear-gradient(90deg, var(--mint-600), var(--mint-800)); }
+.timeline-bar.clinic-3 { background: linear-gradient(90deg, var(--mint-800), #2A6B5D); }
+.timeline-bar.move {
+  background: var(--warm-gray);
+  color: var(--charcoal-500);
+  font-style: italic;
+}
+.timeline-bar.move::before {
+  content: "→";
+  margin-right: 6px;
+}
+.timeline-bar.wait {
+  background: repeating-linear-gradient(45deg, #FCE3A0, #FCE3A0 6px, #FEF1B8 6px, #FEF1B8 12px);
+  color: #7A5A0E;
+}
+
+.recommendations {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--mint-50);
+  border-left: 4px solid var(--mint-400);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--charcoal-700);
+  line-height: 1.8;
+}
+.recommendations strong { color: var(--mint-800); font-weight: 700; }
+.recommendations.bad {
+  background: var(--red-light);
+  border-color: var(--red);
+}
+.recommendations.bad strong { color: var(--red); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.kpi-card {
+  background: white;
+  border: 1px solid var(--mint-100);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.kpi-value {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  letter-spacing: -0.02em;
+}
+.kpi-label {
+  font-size: 10px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.kpi-value.warn { color: #B8881A; }
+.kpi-value.bad { color: var(--red); }
+
+footer {
+  background: var(--warm-gray);
+  padding: 20px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--charcoal-500);
+  border-top: 1px solid var(--mint-100);
+  margin-top: 30px;
+}
+footer strong { color: var(--charcoal-900); }
+footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <div>
+      <div class="h-title">✈️ 1 日プランナー (v1.3)</div>
+      <div class="h-sub">旅行者向け · 2-3 件 はしご の 累積待ち時間 + 苦痛総合 を 予測 (担当者 Yi さん フィードバック ②)</div>
+    </div>
+    <span class="demo-badge">⭐ Demo (架空データ)</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <h2>「旅行者は 1 日で 2-3 件 はしご。1 件目が遅れると後続がズレる」</h2>
+    <p>
+      Yi Natsumi CEO のご指摘 「旅行者は 価格 + 待ち時間 に 特に敏感 + 1 日で 2-3 件をハシゴ」 を反映し、
+      1 日プランナー を 試作しました。希望クリニック 2-3 件 + 開始時刻 を入力すると、
+      <strong>累積待ち時間 / 苦痛総合 / 終了予想時刻 / 危険度</strong> を 計算します。
+    </p>
+    <div class="quote">
+      💬 Yi さんからのコメント: 「待つ場所により 体感時間に差が出る. 1〜3 の順に苦痛が感じるような環境です」
+    </div>
+  </div>
+
+  <div class="split">
+
+    <!-- LEFT: フォーム -->
+    <div class="panel">
+      <h3>📋 旅程入力</h3>
+      <div class="panel-desc">出発時刻 + 訪問クリニック 2-3 件 を 順に 入力 してください.</div>
+
+      <div class="form-row">
+        <label>🕐 開始時刻 (ホテル 出発)</label>
+        <input type="time" id="start-time" value="10:00">
+      </div>
+
+      <div id="visits"></div>
+
+      <button class="add-visit-btn" id="add-visit">＋ クリニックを追加 (最大 3 件)</button>
+
+      <button class="calc-btn" id="calc-btn">📊 1 日プラン を 計算</button>
+    </div>
+
+    <!-- RIGHT: 結果 -->
+    <div class="panel">
+      <h3>📊 計算結果</h3>
+      <div id="result"></div>
+      <div id="result-empty" style="text-align: center; padding: 60px 20px; color: var(--charcoal-500);">
+        <div style="font-size: 36px; margin-bottom: 10px;">🗓️</div>
+        左の フォームを 入力して<br>「1 日プラン を計算」 を 押してください.
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  🌿 <strong>韓国美容 本音レビュー</strong> · クラスメソッドコリア株式会社 ·
+  <a href="mailto:shin.buheon@classmethod.kr">shin.buheon@classmethod.kr</a>
+  · <a href="index.html">← デモエントリーへ</a>
+</footer>
+
+<script>
+// ============================================================================
+// Mock clinic data (clinics_jp.html の 7 클리닉 + 좌표 추가)
+// ============================================================================
+const CLINICS = [
+  { id: "c-001", name: "江南区・スキンクリニック", area: "江南", avg_wait: 92, env: { level: "L1", short: "個室", pain: 1 }, procedure_minutes: 30 },
+  { id: "c-002", name: "清潭洞・美容皮膚科", area: "清潭洞", avg_wait: 47, env: { level: "L1", short: "静寂室", pain: 1 }, procedure_minutes: 20 },
+  { id: "c-003", name: "狎鴎亭・整形外科クリニック", area: "狎鴎亭", avg_wait: 110, env: { level: "L2", short: "大部屋", pain: 2 }, procedure_minutes: 45 },
+  { id: "c-004", name: "弘大エリア・美容皮膚科", area: "弘大", avg_wait: 175, env: { level: "L3", short: "ロビー", pain: 3 }, procedure_minutes: 30 },
+  { id: "c-005", name: "明洞・観光客向けクリニック", area: "明洞", avg_wait: 65, env: { level: "L2", short: "観光客多", pain: 2 }, procedure_minutes: 25 },
+  { id: "c-006", name: "江南区・大型工場系クリニック", area: "江南", avg_wait: 145, env: { level: "L3", short: "大型ロビー", pain: 3 }, procedure_minutes: 35 },
+  { id: "c-007", name: "清潭洞・プライベート系クリニック", area: "清潭洞", avg_wait: 45, env: { level: "L1", short: "完全個室", pain: 1 }, procedure_minutes: 30 }
+];
+
+// 에리어 간 이동 시간 (분)
+const AREA_TRAVEL = {
+  "江南-江南": 10, "江南-清潭洞": 15, "江南-狎鴎亭": 12, "江南-弘大": 35, "江南-明洞": 25,
+  "清潭洞-江南": 15, "清潭洞-清潭洞": 5, "清潭洞-狎鴎亭": 8, "清潭洞-弘大": 40, "清潭洞-明洞": 30,
+  "狎鴎亭-江南": 12, "狎鴎亭-清潭洞": 8, "狎鴎亭-狎鴎亭": 5, "狎鴎亭-弘大": 38, "狎鴎亭-明洞": 28,
+  "弘大-江南": 35, "弘大-清潭洞": 40, "弘大-狎鴎亭": 38, "弘大-弘大": 5, "弘大-明洞": 25,
+  "明洞-江南": 25, "明洞-清潭洞": 30, "明洞-狎鴎亭": 28, "明洞-弘大": 25, "明洞-明洞": 5
+};
+
+let visitIds = ["", ""]; // 초기 2 슬롯
+
+// ============================================================================
+// UI Render
+// ============================================================================
+function renderVisits() {
+  const container = document.getElementById("visits");
+  container.innerHTML = visitIds.map((id, i) => `
+    <div class="visit-card">
+      <div class="visit-num">クリニック ${i + 1}</div>
+      ${visitIds.length > 1 ? `<button class="remove-btn" data-remove="${i}">×</button>` : ""}
+      <div class="form-row" style="margin-bottom: 6px;">
+        <label>選択</label>
+        <select data-visit="${i}">
+          <option value="">-- 選んでください --</option>
+          ${CLINICS.map(c => `
+            <option value="${c.id}" ${id === c.id ? "selected" : ""}>
+              ${c.name} (平均 ${c.avg_wait} 분 · ${c.env.short})
+            </option>
+          `).join("")}
+        </select>
+      </div>
+    </div>
+  `).join("");
+
+  container.querySelectorAll("[data-visit]").forEach(s => {
+    s.onchange = () => {
+      const idx = parseInt(s.dataset.visit);
+      visitIds[idx] = s.value;
+    };
+  });
+  container.querySelectorAll("[data-remove]").forEach(b => {
+    b.onclick = () => {
+      const idx = parseInt(b.dataset.remove);
+      visitIds.splice(idx, 1);
+      renderVisits();
+      updateAddBtn();
+    };
+  });
+}
+
+function updateAddBtn() {
+  document.getElementById("add-visit").disabled = visitIds.length >= 3;
+}
+
+document.getElementById("add-visit").onclick = () => {
+  if (visitIds.length < 3) {
+    visitIds.push("");
+    renderVisits();
+    updateAddBtn();
+  }
+};
+
+// ============================================================================
+// Calculator
+// ============================================================================
+function calculate() {
+  const startTime = document.getElementById("start-time").value;
+  if (!startTime) { alert("開始時刻 を 입력하세요"); return; }
+  const selected = visitIds.filter(id => id).map(id => CLINICS.find(c => c.id === id));
+  if (selected.length === 0) { alert("クリニックを 1 件以上 選んでください"); return; }
+
+  // 累積 タイムライン 계산
+  const [h, m] = startTime.split(":").map(Number);
+  let currentMinutes = h * 60 + m;
+  const timeline = [];
+  let totalWait = 0;
+  let totalSuffering = 0;
+  let totalProcedure = 0;
+  let totalMove = 0;
+
+  selected.forEach((c, i) => {
+    // 이동 시간 (첫 클리닉은 호텔→클리닉 평균 20 분)
+    const fromArea = i === 0 ? null : selected[i - 1].area;
+    const moveMin = i === 0 ? 20 : (AREA_TRAVEL[`${fromArea}-${c.area}`] || 30);
+    totalMove += moveMin;
+    timeline.push({
+      type: "move",
+      label: i === 0 ? `🏨 ホテル → ${c.area}` : `→ ${c.area} へ移動`,
+      duration: moveMin,
+      startTime: currentMinutes,
+      endTime: currentMinutes + moveMin
+    });
+    currentMinutes += moveMin;
+
+    // 待ち時間
+    const waitMin = c.avg_wait;
+    const suffering = waitMin * c.env.pain;
+    totalWait += waitMin;
+    totalSuffering += suffering;
+    timeline.push({
+      type: "wait",
+      label: `🕐 待機 (${c.env.short})`,
+      duration: waitMin,
+      startTime: currentMinutes,
+      endTime: currentMinutes + waitMin,
+      env: c.env
+    });
+    currentMinutes += waitMin;
+
+    // 시술 시간
+    const procMin = c.procedure_minutes;
+    totalProcedure += procMin;
+    timeline.push({
+      type: "clinic",
+      label: `💉 ${c.name.replace(/^[^・]+・/, "")} 施術`,
+      duration: procMin,
+      startTime: currentMinutes,
+      endTime: currentMinutes + procMin,
+      clinicIdx: i + 1,
+      clinicName: c.name
+    });
+    currentMinutes += procMin;
+  });
+
+  const endMinutes = currentMinutes;
+  const totalDuration = endMinutes - (h * 60 + m);
+
+  // リスク 판정
+  let risk = "ok";
+  let recommendations = [];
+
+  if (endMinutes >= 23 * 60) {
+    risk = "bad";
+    recommendations.push("⚠️ <strong>終了時刻が 23 時超</strong> — 3 件目 キャンセル 推奨.");
+  } else if (endMinutes >= 21 * 60) {
+    risk = "warn";
+    recommendations.push("⚠️ <strong>夕方 21 時以降終了</strong> — 観光 / 食事 時間 が ほぼ ない. 計画 見直し 推奨.");
+  } else if (totalDuration >= 8 * 60) {
+    risk = "warn";
+    recommendations.push("⚠️ <strong>8 時間以上の長丁場</strong> — 体力 リスク + 後続 件 の キャンセル 確率 高.");
+  } else if (totalSuffering >= 800) {
+    risk = "warn";
+    recommendations.push("😣 <strong>苦痛総合 800 超</strong> — 主に L3 ロビー で長時間 待機. 別 クリニック 検討推奨.");
+  }
+
+  if (selected.some(c => c.env.level === "L3") && totalWait >= 200) {
+    recommendations.push("🚇 <strong>L3 ロビー での 長時間待機あり</strong> — 食事·飲み物 持参 + ノイズキャンセル イヤホン 推奨.");
+  }
+
+  if (selected.length >= 3) {
+    recommendations.push("📋 <strong>3 件 はしご</strong> — 各 クリニックへ <strong>事前 LINE 連絡</strong> し、遅刻 時 対応を 確認しておく.");
+  }
+
+  if (risk === "ok") {
+    recommendations.unshift("✨ <strong>余裕のあるプラン</strong> — 観光や 食事 も 楽しめます. 旅程に 余裕を 持って 楽しんでください.");
+  }
+
+  renderResult({ timeline, selected, totalWait, totalSuffering, totalProcedure, totalMove, totalDuration, endMinutes, risk, recommendations });
+}
+
+// ============================================================================
+// Result rendering
+// ============================================================================
+function formatTime(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
+function renderResult(r) {
+  document.getElementById("result-empty").style.display = "none";
+  const container = document.getElementById("result");
+
+  const riskLabel = { ok: "✅ 余裕あり", warn: "⚠️ 注意", bad: "❌ 高リスク" }[r.risk];
+  const summaryClass = r.risk === "ok" ? "" : (r.risk === "warn" ? "warn" : "bad");
+
+  const timelineHtml = r.timeline.map(item => {
+    let cls = "";
+    if (item.type === "move") cls = "move";
+    else if (item.type === "wait") cls = "wait";
+    else cls = `clinic-${item.clinicIdx}`;
+    return `
+      <div class="timeline-item">
+        <div class="timeline-time">${formatTime(item.startTime)}</div>
+        <div class="timeline-bar ${cls}">
+          ${item.label} (${item.duration} 분)
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const lastEndTime = r.timeline[r.timeline.length - 1].endTime;
+
+  container.innerHTML = `
+    <div class="result-summary ${summaryClass}">
+      <div class="risk-badge ${r.risk}">${riskLabel}</div>
+      <div class="summary-title">${r.selected.length} 件 はしご · ${formatTime(r.timeline[0].startTime)} → ${formatTime(lastEndTime)}</div>
+      <div class="summary-detail">
+        所要時間: <strong>${Math.floor(r.totalDuration / 60)} 時間 ${r.totalDuration % 60} 분</strong>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value ${r.totalWait >= 250 ? 'bad' : (r.totalWait >= 150 ? 'warn' : '')}">${r.totalWait}</div>
+          <div class="kpi-label">累積 待ち分</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value ${r.totalSuffering >= 800 ? 'bad' : (r.totalSuffering >= 500 ? 'warn' : '')}">${r.totalSuffering}</div>
+          <div class="kpi-label">苦痛総合</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">${r.totalMove}</div>
+          <div class="kpi-label">移動 (분)</div>
+        </div>
+      </div>
+    </div>
+
+    <h4 style="font-size: 12px; font-weight: 700; color: var(--mint-800); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px;">⏱ タイムライン</h4>
+    <div class="timeline">${timelineHtml}</div>
+
+    <div class="recommendations ${r.risk === 'bad' ? 'bad' : ''}">
+      <div style="font-weight: 700; margin-bottom: 6px;">💡 提案</div>
+      ${r.recommendations.map(rec => `<div>${rec}</div>`).join("")}
+    </div>
+  `;
+}
+
+document.getElementById("calc-btn").onclick = calculate;
+
+// 초기화: 2 슬롯 표시
+renderVisits();
+updateAddBtn();
+</script>
+</body>
+</html>

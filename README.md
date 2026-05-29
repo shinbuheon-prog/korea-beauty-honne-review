@@ -41,6 +41,7 @@
 | [prompts/p1-3_labeling_guide.md](prompts/p1-3_labeling_guide.md) | キュレーター向けラベリングガイド + 一致率測定シート |
 | [prompts/p1-4_sns_tone_manual.md](prompts/p1-4_sns_tone_manual.md) | X / Threads / Instagram 3 アカウントの運用基準 |
 | [prompts/p1-5_reviewer_recruitment_copy.md](prompts/p1-5_reviewer_recruitment_copy.md) | 在住者 + 旅行者 並行リーチ 6 種募集コピー |
+| [prompts/p1-6_reviewer_4_patterns.md](prompts/p1-6_reviewer_4_patterns.md) v1.3 | **レビュアー 4 パターン アプローチ** (LINE 자료 형식 차용) |
 | [prompts/calibration_set_n10.json](prompts/calibration_set_n10.json) | キュレーター事前学習用 N=10 正解ラベリングセット |
 | [interview_guide.md](interview_guide.md) v1.2 | Phase 1 W11-W12 の 5 名コンセプトインタビュー (10 項目 + 旅行者 反映) |
 
@@ -50,18 +51,20 @@
 |---|---|---|
 | [scripts/w2_ai_test.py](scripts/w2_ai_test.py) | W2 (deferred) | P1-1 + P1-2 一致率測定 — **Anthropic 有料 API 必要、現在 deferred** (cost-free 方針) |
 
-### 🚀 動くデモ — demo/ (cost-free, API 0 呼び出し, 6 ページ)
+### 🚀 動くデモ — demo/ (cost-free, API 0 呼び出し, **8 ページ** v1.3)
 
 | ファイル | カテゴリ | 役割 |
 |---|---|---|
-| [demo/index.html](demo/index.html) | エントリー | **6 デモ + ロードマップ + W4 SNS 投稿 へのリンク** |
+| [demo/index.html](demo/index.html) | エントリー | **8 デモ + ロードマップ** |
 | [demo/v1_jp.html](demo/v1_jp.html) | 担当者/関係者 | メインデモ JP (10 件 + 5 段階 + 待ち時間) |
-| [demo/v1_en.html](demo/v1_en.html) | 担当者/関係者 | **メインデモ EN** (海外ゲスト向け · 1040 lines) |
-| [demo/clinics_jp.html](demo/clinics_jp.html) | 担当者/関係者 | **クリニックマスタービュー** (7 クリニック比較 + 並び替え) |
-| [demo/receipt_proof_jp.html](demo/receipt_proof_jp.html) | 機能検証 | **領収書 認証 モックアップ** (3 パターン + 加点シミュ) |
-| [demo/curator_jp.html](demo/curator_jp.html) | キュレーター | N=10 ラベリング + Cohen's κ + 自動結果判定 |
+| [demo/v1_en.html](demo/v1_en.html) | 担当者/関係者 | メインデモ EN (海外ゲスト向け) |
+| [demo/clinics_jp.html](demo/clinics_jp.html) v1.3 | 担当者/関係者 | クリニックマスター + **待機場所 L1-L3 + 苦痛総合** |
+| [demo/heatmap_jp.html](demo/heatmap_jp.html) v1.3 | 担当者/関係者 | **曜日×時間帯 ヒートマップ** (担당자 ① 반영) |
+| [demo/planner_jp.html](demo/planner_jp.html) v1.3 | 担当者/関係者 | **1 日プランナー** 旅行者 はしご (담당자 ② 반영) |
+| [demo/receipt_proof_jp.html](demo/receipt_proof_jp.html) | 機能検証 | 領収書 認証 モックアップ (3 パターン + 加点) |
+| [demo/curator_jp.html](demo/curator_jp.html) | キュレーター | N=10 ラベリング + Cohen's κ + 自動判定 |
 | [demo/recruit_jp.html](demo/recruit_jp.html) | レビュアー | 在住者 + 旅行者 並行募集 + mailto |
-| [demo/HOSTING.md](demo/HOSTING.md) | — | Cloudflare Pages / Netlify / Vercel 比較 + セットアップ |
+| [demo/HOSTING.md](demo/HOSTING.md) | — | Cloudflare Pages / Netlify / Vercel 比較 |
 
 **ローカル動作**: `demo/index.html` をブラウザで開けば即動作 (Google Fonts 以外 外部依存ゼロ)
 **公開**: [demo/HOSTING.md](demo/HOSTING.md) で Cloudflare Pages (private repo + 無料) 推奨

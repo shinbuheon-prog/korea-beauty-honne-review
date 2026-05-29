@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="曜日 × 時間帯 別 待ち時間 ヒートマップ — クリニック比較">
+<title>待ち時間 ヒートマップ · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-700);
+  line-height: 1.65;
+  font-size: 14px;
+}
+button { font-family: inherit; cursor: pointer; }
+
+.app-header {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--mint-100);
+}
+.app-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.h-title { font-size: 17px; font-weight: 900; color: var(--charcoal-900); }
+.h-sub { font-size: 11px; color: var(--mint-800); font-weight: 600; }
+.demo-badge {
+  font-size: 10px;
+  background: var(--gold-light); color: #B8881A;
+  padding: 4px 10px; border-radius: 12px;
+  border: 1px solid #E8C547;
+  font-weight: 700;
+}
+
+main {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px 60px;
+}
+
+.intro {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.intro h2 { font-size: 18px; font-weight: 900; color: var(--charcoal-900); margin-bottom: 6px; }
+.intro p { font-size: 13px; color: var(--charcoal-500); }
+
+.controls {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.control-group { display: flex; flex-direction: column; gap: 6px; }
+.control-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mint-800);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+select {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--charcoal-900);
+  background: var(--warm-gray);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  min-width: 280px;
+  font-weight: 600;
+}
+select:focus {
+  outline: none;
+  border-color: var(--mint-400);
+  background: white;
+}
+
+.compare-add {
+  background: var(--mint-100);
+  color: var(--mint-800);
+  border: 1.5px dashed var(--mint-400);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.compare-add:hover { background: var(--mint-200); }
+
+.heatmaps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.heatmap-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 22px;
+  position: relative;
+}
+.hm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+.hm-title-block { flex: 1; }
+.hm-clinic-name {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  letter-spacing: -0.005em;
+}
+.hm-clinic-meta {
+  font-size: 11px;
+  color: var(--charcoal-500);
+  margin-top: 4px;
+  font-weight: 600;
+}
+.hm-close-btn {
+  background: var(--warm-gray);
+  border: none;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--charcoal-500);
+}
+.hm-close-btn:hover { background: var(--red-light); color: var(--red); }
+
+.hm-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+.hm-header-row, .hm-time-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--charcoal-500);
+  text-align: center;
+  padding: 8px 4px;
+  letter-spacing: 0.04em;
+}
+.hm-header-row { color: var(--mint-800); }
+.hm-header-row.weekend { color: #B8881A; }
+.hm-time-label { text-align: right; }
+
+.hm-cell {
+  height: 50px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.hm-cell:hover {
+  transform: scale(1.05);
+  z-index: 1;
+  box-shadow: var(--shadow-md);
+}
+.hm-cell .hm-value {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--mint-100);
+  font-size: 11px;
+  color: var(--charcoal-500);
+}
+.legend-label { font-weight: 700; }
+.legend-scale {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.legend-cell {
+  width: 28px; height: 14px; border-radius: 3px;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--charcoal-900);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 10;
+}
+.hm-cell:hover .tooltip { opacity: 1; }
+
+.insights {
+  margin-top: 18px;
+  background: var(--mint-50);
+  border-left: 4px solid var(--mint-400);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--charcoal-700);
+  line-height: 1.7;
+}
+.insights strong { color: var(--mint-800); font-weight: 700; }
+
+.empty-state {
+  background: white;
+  border: 2px dashed var(--mint-200);
+  border-radius: 16px;
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--charcoal-500);
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+
+footer {
+  background: var(--warm-gray);
+  padding: 20px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--charcoal-500);
+  border-top: 1px solid var(--mint-100);
+}
+footer strong { color: var(--charcoal-900); }
+footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 720px) {
+  .hm-grid { grid-template-columns: 60px repeat(7, 1fr); }
+  .hm-cell { height: 38px; }
+  .hm-cell .hm-value { font-size: 11px; }
+  select { min-width: 200px; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <div>
+      <div class="h-title">🌡️ 待ち時間 ヒートマップ (v1.3)</div>
+      <div class="h-sub">曜日 × 時間帯 で クリニック の 待ち時間 パターン を 可視化 (担当者 Yi さん フィードバック ①)</div>
+    </div>
+    <span class="demo-badge">⭐ Demo (架空データ)</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <h2>「同じクリニックでも 訪問日時·曜日 によって 待ち時間 が大きく変わる」</h2>
+    <p>
+      Yi Natsumi CEO のご指摘 「訪問時間や曜日によって 待機時間の差も変わる」 を反映し、
+      クリニックごとに 曜日 × 時間帯 の 待ち時間 ヒートマップ を作成しました。
+      最大 3 クリニックまで 比較できます。実 サービスでは Phase 2 で 数百件 のデータから 自動生成。
+    </p>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <span class="control-label">🏥 クリニック 選択</span>
+      <select id="clinic-select">
+        <option value="">-- 클리닉을 추가 --</option>
+      </select>
+    </div>
+    <button class="compare-add" id="add-btn">＋ 比較に追加</button>
+  </div>
+
+  <div id="heatmaps" class="heatmaps"></div>
+  <div id="empty" class="empty-state">
+    <div class="empty-icon">📊</div>
+    <div><strong>クリニックを選んでください</strong></div>
+    <div style="margin-top: 6px; font-size: 12px;">最大 3 クリニックまで 比較可能です</div>
+  </div>
+
+</main>
+
+<footer>
+  🌿 <strong>韓国美容 本音レビュー</strong> · クラスメソッドコリア株式会社 ·
+  <a href="mailto:shin.buheon@classmethod.kr">shin.buheon@classmethod.kr</a>
+  · <a href="index.html">← デモエントリーへ</a>
+</footer>
+
+<script>
+// ============================================================================
+// クリニックデータ + 曜日×時間帯 ヒートマップ (모의 데이터)
+// ============================================================================
+// 各クリニックは 7 曜日 × 6 時間帯 = 42 セル の 待ち時間 (分) を 持つ
+// 時間帯: 9-11 / 11-13 / 13-15 / 15-17 / 17-19 / 19-21
+
+const TIME_SLOTS = ["9-11", "11-13", "13-15", "15-17", "17-19", "19-21"];
+const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"];
+
+const CLINICS = [
+  {
+    id: "c-001",
+    name: "江南区・スキンクリニック",
+    area: "江南",
+    avg_wait: 92,
+    wait_environment: "L1 個室",
+    // 평일 아침 짧음, 토요일 오후 길음
+    heatmap: [
+      // 月    火    水    木    金    土    日
+      [ 60,   65,   70,   65,   75,  110,  100], // 9-11
+      [ 75,   80,   85,   80,   90,  130,  125], // 11-13
+      [ 85,   90,   90,   85,  100,  140,  135], // 13-15
+      [ 90,   95,   95,   90,  105,  150,  140], // 15-17
+      [ 95,  100,  100,   95,  110,  155,  145], // 17-19
+      [ 80,   85,   85,   80,   95,  120,  110]  // 19-21
+    ]
+  },
+  {
+    id: "c-002",
+    name: "清潭洞・美容皮膚科",
+    area: "清潭洞",
+    avg_wait: 47,
+    wait_environment: "L1 静寂室",
+    heatmap: [
+      [ 35,   38,   40,   38,   42,   55,   50],
+      [ 42,   45,   45,   42,   48,   60,   58],
+      [ 45,   48,   48,   45,   52,   65,   60],
+      [ 48,   50,   50,   48,   55,   68,   62],
+      [ 50,   52,   52,   50,   58,   70,   65],
+      [ 40,   42,   42,   40,   48,   55,   50]
+    ]
+  },
+  {
+    id: "c-003",
+    name: "狎鴎亭・整形外科クリニック",
+    area: "狎鴎亭",
+    avg_wait: 110,
+    wait_environment: "L2 大部屋",
+    heatmap: [
+      [ 75,   80,   85,   80,   95,  150,  140],
+      [ 90,   95,  100,   95,  115,  170,  160],
+      [105,  110,  115,  110,  130,  185,  175],
+      [110,  115,  120,  115,  140,  195,  180],
+      [115,  120,  125,  120,  145,  200,  185],
+      [ 95,  100,  105,  100,  120,  170,  155]
+    ]
+  },
+  {
+    id: "c-004",
+    name: "弘大エリア・美容皮膚科",
+    area: "弘大",
+    avg_wait: 175,
+    wait_environment: "L3 ロビー",
+    heatmap: [
+      [120,  130,  135,  130,  145,  200,  185],
+      [145,  155,  160,  155,  175,  220,  210],
+      [160,  170,  175,  170,  190,  235,  225],
+      [175,  185,  190,  185,  205,  250,  240],
+      [180,  190,  195,  190,  210,  255,  245],
+      [155,  165,  170,  165,  185,  225,  210]
+    ]
+  },
+  {
+    id: "c-005",
+    name: "明洞・観光客 向けクリニック",
+    area: "明洞",
+    avg_wait: 65,
+    wait_environment: "L2 観光客多",
+    heatmap: [
+      [ 45,   50,   52,   50,   58,   90,   85],
+      [ 55,   60,   62,   60,   70,  105,  100],
+      [ 65,   68,   70,   68,   78,  115,  110],
+      [ 70,   72,   75,   72,   82,  120,  115],
+      [ 72,   75,   78,   75,   85,  125,  120],
+      [ 60,   62,   65,   62,   72,  100,   95]
+    ]
+  },
+  {
+    id: "c-006",
+    name: "江南区・大型工場系クリニック",
+    area: "江南",
+    avg_wait: 145,
+    wait_environment: "L3 大型ロビー",
+    heatmap: [
+      [ 90,  100,  110,  100,  120,  185,  170],
+      [115,  125,  135,  125,  150,  205,  195],
+      [135,  145,  155,  145,  170,  220,  210],
+      [150,  160,  170,  160,  185,  230,  220],
+      [155,  165,  175,  165,  190,  235,  225],
+      [125,  135,  145,  135,  165,  205,  195]
+    ]
+  },
+  {
+    id: "c-007",
+    name: "清潭洞・プライベート系クリニック",
+    area: "清潭洞",
+    avg_wait: 45,
+    wait_environment: "L1 完全個室",
+    heatmap: [
+      [ 30,   32,   35,   32,   38,   55,   50],
+      [ 38,   40,   42,   40,   45,   60,   55],
+      [ 42,   45,   45,   42,   48,   62,   58],
+      [ 45,   48,   50,   48,   52,   65,   60],
+      [ 48,   50,   52,   50,   55,   68,   62],
+      [ 38,   40,   42,   40,   45,   58,   52]
+    ]
+  }
+];
+
+// ============================================================================
+// State
+// ============================================================================
+let selectedIds = []; // 表示中の クリニック id 配列 (max 3)
+
+// ============================================================================
+// Color scale: 30 분 → 250 분 → mint → gold → red
+// ============================================================================
+function waitColor(min) {
+  // 0-60: mint range
+  // 60-120: mint → gold transition
+  // 120-180: gold → light red
+  // 180+: deep red
+  if (min <= 50) return { bg: "#DDF1E5", text: "var(--mint-800)" };
+  if (min <= 75) return { bg: "#B8E0CE", text: "var(--mint-800)" };
+  if (min <= 100) return { bg: "#FEF1B8", text: "#8B6914" };
+  if (min <= 130) return { bg: "#FCE3A0", text: "#7A5A0E" };
+  if (min <= 160) return { bg: "#F9C580", text: "#6B4D0A" };
+  if (min <= 200) return { bg: "#F5A370", text: "var(--red)" };
+  return { bg: "#E88565", text: "white" };
+}
+
+// ============================================================================
+// Insights generator
+// ============================================================================
+function generateInsights(clinic) {
+  const matrix = clinic.heatmap;
+  const flat = matrix.flat();
+  const min = Math.min(...flat);
+  const max = Math.max(...flat);
+  const avg = Math.round(flat.reduce((s, x) => s + x, 0) / flat.length);
+
+  // Find min/max position
+  let minPos = null, maxPos = null;
+  for (let t = 0; t < matrix.length; t++) {
+    for (let d = 0; d < matrix[t].length; d++) {
+      if (matrix[t][d] === min && !minPos) minPos = { t, d };
+      if (matrix[t][d] === max && !maxPos) maxPos = { t, d };
+    }
+  }
+
+  // Weekend avg vs weekday avg
+  let weekdaySum = 0, weekdayCount = 0, weekendSum = 0, weekendCount = 0;
+  for (let t = 0; t < matrix.length; t++) {
+    for (let d = 0; d < 5; d++) { weekdaySum += matrix[t][d]; weekdayCount++; }
+    for (let d = 5; d < 7; d++) { weekendSum += matrix[t][d]; weekendCount++; }
+  }
+  const weekdayAvg = Math.round(weekdaySum / weekdayCount);
+  const weekendAvg = Math.round(weekendSum / weekendCount);
+  const ratio = Math.round((weekendAvg / weekdayAvg) * 10) / 10;
+
+  return `
+    💡 <strong>${clinic.name} の 待ち時間 パターン</strong><br>
+    最短: <strong>${min} 分</strong> (${WEEKDAYS[minPos.d]} ${TIME_SLOTS[minPos.t]}) /
+    最長: <strong>${max} 分</strong> (${WEEKDAYS[maxPos.d]} ${TIME_SLOTS[maxPos.t]}) /
+    平均: <strong>${avg} 分</strong><br>
+    平日 平均 ${weekdayAvg} 분 vs 週末 平均 ${weekendAvg} 분 = <strong>週末は 平日の ${ratio} 倍</strong>
+    ${ratio >= 1.5 ? ' ⚠️ 週末を 避けるのが ベター' : (ratio >= 1.2 ? ' 🤔 週末は 多少 混む' : ' ✨ 曜日 影響 少なめ')}
+  `;
+}
+
+// ============================================================================
+// Render
+// ============================================================================
+function renderHeatmaps() {
+  const container = document.getElementById("heatmaps");
+  const empty = document.getElementById("empty");
+
+  if (selectedIds.length === 0) {
+    container.innerHTML = "";
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  container.innerHTML = selectedIds.map(id => {
+    const c = CLINICS.find(x => x.id === id);
+    if (!c) return "";
+    const cellsHtml = [];
+
+    // Header row
+    cellsHtml.push('<div></div>');
+    for (let d = 0; d < 7; d++) {
+      const cls = d >= 5 ? "weekend" : "";
+      cellsHtml.push(`<div class="hm-header-row ${cls}">${WEEKDAYS[d]}</div>`);
+    }
+
+    // Time rows
+    for (let t = 0; t < TIME_SLOTS.length; t++) {
+      cellsHtml.push(`<div class="hm-time-label">${TIME_SLOTS[t]}</div>`);
+      for (let d = 0; d < 7; d++) {
+        const minutes = c.heatmap[t][d];
+        const color = waitColor(minutes);
+        cellsHtml.push(`
+          <div class="hm-cell" style="background: ${color.bg}; color: ${color.text};">
+            <span class="hm-value">${minutes}</span>
+            <div class="tooltip">${WEEKDAYS[d]}曜日 ${TIME_SLOTS[t]} → ${minutes} 分</div>
+          </div>
+        `);
+      }
+    }
+
+    return `
+      <div class="heatmap-card" data-id="${id}">
+        <div class="hm-header">
+          <div class="hm-title-block">
+            <div class="hm-clinic-name">${c.name}</div>
+            <div class="hm-clinic-meta">📍 ${c.area} · 平均 ${c.avg_wait} 分 · ${c.wait_environment}</div>
+          </div>
+          <button class="hm-close-btn" data-remove="${id}">×</button>
+        </div>
+        <div class="hm-grid">${cellsHtml.join("")}</div>
+        <div class="legend">
+          <span class="legend-label">凡例:</span>
+          <span class="legend-scale">
+            <span class="legend-cell" style="background: #DDF1E5"></span> ≤ 50 分
+            <span class="legend-cell" style="background: #B8E0CE; margin-left: 10px"></span> 50-75
+            <span class="legend-cell" style="background: #FEF1B8; margin-left: 10px"></span> 75-100
+            <span class="legend-cell" style="background: #FCE3A0; margin-left: 10px"></span> 100-130
+            <span class="legend-cell" style="background: #F9C580; margin-left: 10px"></span> 130-160
+            <span class="legend-cell" style="background: #F5A370; margin-left: 10px"></span> 160-200
+            <span class="legend-cell" style="background: #E88565; margin-left: 10px"></span> 200+
+          </span>
+        </div>
+        <div class="insights">${generateInsights(c)}</div>
+      </div>
+    `;
+  }).join("");
+
+  // Close buttons
+  container.querySelectorAll("[data-remove]").forEach(btn => {
+    btn.onclick = () => {
+      selectedIds = selectedIds.filter(x => x !== btn.dataset.remove);
+      renderHeatmaps();
+      refreshSelect();
+    };
+  });
+}
+
+function refreshSelect() {
+  const select = document.getElementById("clinic-select");
+  const remaining = CLINICS.filter(c => !selectedIds.includes(c.id));
+  select.innerHTML = '<option value="">-- 클리닉 추가 --</option>'
+    + remaining.map(c => `<option value="${c.id}">${c.name} (平均 ${c.avg_wait} 分)</option>`).join("");
+  document.getElementById("add-btn").disabled = selectedIds.length >= 3;
+}
+
+document.getElementById("add-btn").onclick = () => {
+  const select = document.getElementById("clinic-select");
+  if (!select.value) { alert("クリニックを 選んでください"); return; }
+  if (selectedIds.length >= 3) { alert("最大 3 クリニック まで 比較できます"); return; }
+  if (!selectedIds.includes(select.value)) {
+    selectedIds.push(select.value);
+    renderHeatmaps();
+    refreshSelect();
+  }
+};
+
+// 초기 状態: 2 클리닉 자동 비교 (江南 vs 弘大 — 차이 명확)
+selectedIds = ["c-001", "c-004"];
+refreshSelect();
+renderHeatmaps();
+</script>
+</body>
+</html>
