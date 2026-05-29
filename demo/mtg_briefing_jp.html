@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="認識合わせ MTG ブリーフィング — 韓国美容 本音レビュー Platform v1.3">
+<title>MTG ブリーフィング · 韓国美容 本音レビュー v1.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+  --shadow-lg: 0 20px 60px rgba(31, 42, 48, 0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-700);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === Header === */
+.brief-header {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
+  padding: 32px 32px 24px;
+  border-bottom: 2px solid var(--mint-100);
+}
+.brief-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-logo {
+  width: 54px;
+  height: 54px;
+  background: var(--mint-400);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.brand-logo svg { width: 26px; height: 26px; fill: white; }
+.brief-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  letter-spacing: -0.005em;
+}
+.brief-subtitle {
+  font-size: 13px;
+  color: var(--mint-800);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.mtg-meta {
+  text-align: right;
+  font-size: 12px;
+  color: var(--charcoal-500);
+}
+.mtg-meta strong { color: var(--charcoal-900); font-size: 14px; }
+
+/* === Nav === */
+.toc-nav {
+  position: sticky;
+  top: 0;
+  background: rgba(252, 252, 250, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--mint-100);
+  padding: 12px 32px;
+  z-index: 50;
+}
+.toc-nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.toc-link {
+  font-size: 11px;
+  padding: 6px 12px;
+  background: var(--warm-gray);
+  border-radius: 14px;
+  color: var(--charcoal-700);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.toc-link:hover {
+  background: var(--mint-200);
+  color: var(--mint-800);
+}
+
+/* === Main === */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+section {
+  margin-bottom: 48px;
+  scroll-margin-top: 60px;
+}
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--mint-100);
+}
+.section-num {
+  font-size: 14px;
+  font-weight: 900;
+  color: white;
+  background: var(--mint-600);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  letter-spacing: -0.02em;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  letter-spacing: -0.005em;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--charcoal-500);
+  margin-bottom: 18px;
+}
+
+/* === Agenda table === */
+.agenda-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.agenda-table th, .agenda-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--mint-100);
+}
+.agenda-table th {
+  background: var(--mint-50);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mint-800);
+  text-transform: uppercase;
+}
+.agenda-table td.time { color: var(--charcoal-900); font-weight: 700; white-space: nowrap; }
+.agenda-table td.focus { color: var(--mint-800); font-weight: 700; }
+.agenda-table tr:last-child td { border-bottom: none; }
+.agenda-table tr.total td { background: var(--mint-100); font-weight: 700; }
+
+/* === Feedback cards === */
+.feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.fb-card {
+  background: white;
+  border-left: 5px solid var(--mint-400);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.fb-icon { font-size: 26px; line-height: 1; margin-bottom: 6px; }
+.fb-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+  margin-bottom: 6px;
+}
+.fb-impl {
+  font-size: 11px;
+  color: var(--mint-800);
+  font-weight: 600;
+  background: var(--mint-50);
+  padding: 4px 10px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* === Diagram blocks === */
+.diagram-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.diagram-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.diagram-title .badge {
+  font-size: 10px;
+  background: var(--mint-100);
+  color: var(--mint-800);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.diagram-link {
+  font-size: 11px;
+  color: var(--mint-800);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: auto;
+}
+.diagram-link:hover { text-decoration: underline; }
+
+.mermaid-container {
+  background: var(--warm-white);
+  border-radius: 8px;
+  padding: 16px;
+  overflow: auto;
+  max-height: 600px;
+}
+.mermaid {
+  text-align: center;
+}
+
+/* === Demo iframes === */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.demo-iframe-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.demo-iframe-header {
+  padding: 10px 14px;
+  background: var(--mint-50);
+  border-bottom: 1px solid var(--mint-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.demo-iframe-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--charcoal-900);
+}
+.demo-iframe-link {
+  font-size: 11px;
+  color: var(--mint-800);
+  text-decoration: none;
+  font-weight: 600;
+}
+.demo-iframe-frame {
+  width: 100%;
+  height: 280px;
+  border: none;
+  background: var(--warm-white);
+}
+.demo-iframe-fallback {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 280px;
+  color: var(--charcoal-500);
+  font-size: 12px;
+  background: var(--warm-gray);
+  text-align: center;
+  padding: 20px;
+}
+
+/* === Storyboard === */
+.storyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.story-step {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 14px;
+  align-items: start;
+  background: white;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--mint-100);
+}
+.story-time {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--mint-800);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.story-content {
+  font-size: 13px;
+  color: var(--charcoal-700);
+  line-height: 1.7;
+}
+.story-content strong { color: var(--charcoal-900); }
+.story-content code {
+  background: var(--warm-gray);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--mint-800);
+}
+
+/* === Q&A cards === */
+.qna-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.qna-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.qna-q {
+  font-size: 12px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.qna-q strong { color: var(--charcoal-900); font-weight: 700; }
+.qna-a {
+  font-size: 12px;
+  color: var(--charcoal-700);
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--mint-50);
+  border-radius: 8px;
+  line-height: 1.7;
+}
+
+/* === Resources grid === */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.resource-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.15s;
+}
+.resource-card:hover {
+  border-color: var(--mint-400);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.resource-cat {
+  font-size: 9px;
+  color: var(--mint-800);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.resource-name {
+  font-size: 12px;
+  color: var(--charcoal-900);
+  font-weight: 700;
+}
+.resource-desc {
+  font-size: 11px;
+  color: var(--charcoal-500);
+}
+
+/* === Action list === */
+.action-list {
+  background: white;
+  border-radius: 12px;
+  border: 1.5px solid var(--mint-100);
+  padding: 16px 18px;
+}
+.action-row {
+  display: grid;
+  grid-template-columns: 40px 100px 1fr 80px;
+  gap: 14px;
+  padding: 10px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--mint-100);
+  align-items: center;
+}
+.action-row:last-child { border-bottom: none; }
+.action-num {
+  font-size: 13px;
+  font-weight: 900;
+  color: white;
+  background: var(--mint-600);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.action-when {
+  font-size: 11px;
+  color: var(--mint-800);
+  font-weight: 700;
+}
+.action-deadline {
+  font-size: 11px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* === Highlight === */
+.highlight-box {
+  background: linear-gradient(135deg, var(--mint-50), var(--warm-white));
+  border-left: 4px solid var(--mint-600);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.highlight-box strong { color: var(--mint-800); font-weight: 700; }
+
+.warn-box {
+  background: linear-gradient(135deg, var(--gold-light), var(--warm-white));
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.warn-box strong { color: #B8881A; }
+
+footer {
+  background: var(--warm-gray);
+  padding: 28px 32px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--charcoal-500);
+  border-top: 1px solid var(--mint-100);
+}
+footer strong { color: var(--charcoal-900); }
+footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
+
+@media print {
+  .toc-nav { display: none; }
+  section { page-break-inside: avoid; }
+  .demo-iframe-frame { display: none; }
+}
+
+@media (max-width: 800px) {
+  .feedback-grid, .demo-grid, .qna-grid { grid-template-columns: 1fr; }
+  .action-row { grid-template-columns: 30px 1fr; gap: 8px; }
+  .action-row .action-when, .action-row .action-deadline { grid-column: 2; font-size: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="brief-header">
+  <div class="brief-header-inner">
+    <div class="brand-block">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.39 7.36H22l-6.18 4.49L18.21 21 12 16.45 5.79 21l2.39-7.15L2 9.36h7.61z"/></svg>
+      </div>
+      <div>
+        <div class="brief-title">認識合わせ MTG ブリーフィング</div>
+        <div class="brief-subtitle">韓国美容 本音レビュー Platform v1.3 · MTG 進行用 単一ページ資料</div>
+      </div>
+    </div>
+    <div class="mtg-meta">
+      <div><strong>担当者</strong>: Yi Natsumi CEO</div>
+      <div><strong>発表</strong>: シン・ブホン (クラスメソッドコリア)</div>
+      <div><strong>候補日</strong>: 2026-06-09 〜 6-13</div>
+      <div><strong>所要</strong>: 60 分</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-nav">
+  <div class="toc-nav-inner">
+    <a class="toc-link" href="#agenda">①アジェンダ</a>
+    <a class="toc-link" href="#feedback">②フィードバック反映</a>
+    <a class="toc-link" href="#erd">③ ERD</a>
+    <a class="toc-link" href="#workflow">④ワークフロー</a>
+    <a class="toc-link" href="#demos">⑤デモ 8 種類</a>
+    <a class="toc-link" href="#storyboard">⑥ 3-5 分 시연 시나리오</a>
+    <a class="toc-link" href="#qna">⑦想定 Q&A</a>
+    <a class="toc-link" href="#resources">⑧資料 인덱스</a>
+    <a class="toc-link" href="#actions">⑨次のアクション</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- === 1. AGENDA === -->
+  <section id="agenda">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">アジェンダ (60 分)</div>
+    </div>
+    <div class="section-desc">LINE 4 パターン代理店戦略 (社内資料 2026-02) の形式を本 MTG 用に変換.</div>
+
+    <table class="agenda-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>アジェンダ</th>
+          <th>目的</th>
+          <th>時間</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td class="focus">現状確認 (Phase 0 完了)</td>
+          <td>v1.3 反映 + デモ 8 種類 共有</td>
+          <td class="time">5 分</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td class="focus">4 つのフィードバック反映報告</td>
+          <td>11 項目 + 待機場所質 + 訪問日時 + はしご 詳細</td>
+          <td class="time">10 分</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td class="focus">全体ロードマップ + 7 月デモ会プラン</td>
+          <td>Phase 0 → 4 視覚化 + 7 週間プラン</td>
+          <td class="time">10 分</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td class="focus">残課題 5 件 協議 (Q2/Q6/Q7/Q9/Q10)</td>
+          <td>各 5 分 = 25 分</td>
+          <td class="time">25 分</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td class="focus">次のアクション + Phase 1 W1 着手判断</td>
+          <td>GO サイン + 次回 MTG</td>
+          <td class="time">5 分</td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td>その他·質疑応答</td>
+          <td>担当者からの自由 質問</td>
+          <td class="time">5 分</td>
+        </tr>
+        <tr class="total">
+          <td colspan="3">合計</td>
+          <td class="time">60 分</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- === 2. FEEDBACK === -->
+  <section id="feedback">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">4 つのフィードバック反映報告</div>
+    </div>
+    <div class="section-desc">「Yi さんの 4 つのご意見が 設計と コード両方に 100% 반영되었습니다」 という メッセージ を 4 枚カードで.</div>
+
+    <div class="feedback-grid">
+      <div class="fb-card">
+        <div class="fb-icon">⏱️</div>
+        <div class="fb-title">「待機場所の苦痛さ」 (5/29)</div>
+        <div style="font-size: 12px; color: var(--charcoal-500);">同じ 1 時間でも 個室·大部屋·ロビーで体感時間に差が出る</div>
+        <span class="fb-impl">→ 11 項目目 (L1/L2/L3) 追加</span>
+      </div>
+      <div class="fb-card">
+        <div class="fb-icon">📅</div>
+        <div class="fb-title">「訪問日時·曜日 比較」 (5/29)</div>
+        <div style="font-size: 12px; color: var(--charcoal-500);">同じクリニックでも 訪問時間や曜日で 待機時間が変わる</div>
+        <span class="fb-impl">→ visited_at + heatmap_jp.html</span>
+      </div>
+      <div class="fb-card">
+        <div class="fb-icon">✈️</div>
+        <div class="fb-title">「旅行者の はしご」 (5/29)</div>
+        <div style="font-size: 12px; color: var(--charcoal-500);">1 日 2-3 件 皮膚科をハシゴ + 遅延 で 後続 ズレる</div>
+        <span class="fb-impl">→ hashigo_sessions + planner_jp.html</span>
+      </div>
+      <div class="fb-card">
+        <div class="fb-icon">💰</div>
+        <div class="fb-title">「価格 + 待ち時間 に敏感」 (5/29)</div>
+        <div style="font-size: 12px; color: var(--charcoal-500);">旅行者 特有, 時間限られている</div>
+        <span class="fb-impl">→ 苦痛総合 신지표 + クリニック 並び替え</span>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>✅ 確認 を お願いしたい 1 件のみ</strong>: 「待機場所の質」 の 3 段階分類 (L1 個室 / L2 大部屋 / L3 ロビー) で 意図に合っているか? UX は 写真ではなく テキスト 説明 + enum で OK か?
+    </div>
+  </section>
+
+  <!-- === 3. ERD === -->
+  <section id="erd">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">データモデル ERD (10 テーブル)</div>
+    </div>
+    <div class="section-desc">v1.3 反映 ERD. 신규 2 테이블 (wait_environments / hashigo_sessions) + reviews 확장.</div>
+
+    <div class="diagram-card">
+      <div class="diagram-title">
+        🗂️ ERD 10 テーブル
+        <span class="badge">v1.3</span>
+        <a href="https://mermaid.live/" target="_blank" class="diagram-link">↗ mermaid.live で 拡大</a>
+      </div>
+      <div class="mermaid-container">
+        <pre class="mermaid">
+erDiagram
+    CLINICS ||--o{ PROCEDURES : "提供する"
+    CLINICS ||--o{ REVIEWS : "受ける"
+    CLINICS ||--o{ WAIT_ENVIRONMENTS : "持つ"
+    PROCEDURES ||--o{ REVIEWS : "対象"
+    AUTHORS ||--o{ REVIEWS : "書く"
+    AUTHORS ||--o{ HASHIGO_SESSIONS : "計画する"
+    HASHIGO_SESSIONS ||--o{ REVIEWS : "含む"
+    REVIEWS ||--o| RECEIPTS : "持つ"
+    REVIEWS ||--o{ LABELING_RECORDS : "判定される"
+    CURATORS ||--o{ LABELING_RECORDS : "作成する"
+    REVIEWS }o--|| WAIT_ENVIRONMENTS : "体験"
+
+    CLINICS {
+        uuid id PK
+        text name_ja
+        text name_ko
+        text neighborhood
+        text japanese_support
+    }
+    REVIEWS {
+        uuid id PK
+        uuid clinic_id FK
+        uuid author_id FK
+        uuid wait_environment_id "v1.3 NEW"
+        uuid hashigo_session_id "v1.3 NEW"
+        timestamptz visited_at "v1.3 NEW"
+        int grade
+        jsonb items_jsonb
+        int filled_count "0-11"
+    }
+    WAIT_ENVIRONMENTS {
+        uuid id PK
+        uuid clinic_id FK
+        text quality_level "L1|L2|L3"
+        text description
+    }
+    HASHIGO_SESSIONS {
+        uuid id PK
+        uuid author_id FK
+        date session_date
+        int planned_clinic_count
+        jsonb clinic_visits
+        text outcome
+    }
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- === 4. WORKFLOW === -->
+  <section id="workflow">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">메인 ワークフロー</div>
+    </div>
+    <div class="section-desc">レビュアー オンボーディング → AI 判定 → キュレーター → 公開 流れ.</div>
+
+    <div class="diagram-card">
+      <div class="diagram-title">
+        🔄 投稿 → AI → 公開 フロー
+        <span class="badge">v1.3</span>
+      </div>
+      <div class="mermaid-container">
+        <pre class="mermaid">
+flowchart TD
+    Start([レビュアー登録]) --> W1[11 項目 入力]
+    W1 --> W2{3 行以上?}
+    W2 -->|No| Reject[登録拒絶]
+    W2 -->|Yes| W3[取引証明 + 待機場所質 選択]
+    W3 --> AI1[P1-2: 11 項目抽出]
+    AI1 --> AI2[P1-1: 真偽判定 5 段階]
+    AI2 --> Grade{Grade}
+    Grade -->|⭐⭐⭐⭐⭐| Pub[即時公開]
+    Grade -->|⭐⭐⭐⭐| Pub
+    Grade -->|⭐⭐⭐| CR[キュレーター キュー]
+    Grade -->|⭐⭐| CR
+    Grade -->|⭐| Hide[非表示 + 큐레이터 확인]
+    CR --> Final{一致率 ≥ 80%?}
+    Final -->|Yes| Pub
+    Final -->|No| Cur3[第 3 キュレーター]
+    Cur3 --> Pub
+    Pub --> End([公開完了])
+
+    style Start fill:#7FCFB1,color:#fff
+    style End fill:#3D8B72,color:#fff
+    style Reject fill:#FCEFED,color:#C44536
+    style Hide fill:#FCEFED,color:#C44536
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- === 5. DEMOS === -->
+  <section id="demos">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">デモ 8 種類 (cost-free)</div>
+    </div>
+    <div class="section-desc">公開 URL: <a href="https://korea-beauty-honne-review.pages.dev/" target="_blank" style="color: var(--mint-800); font-weight: 700;">korea-beauty-honne-review.pages.dev</a></div>
+
+    <div class="demo-grid">
+      <div class="demo-iframe-card">
+        <div class="demo-iframe-header">
+          <span class="demo-iframe-name">📋 メインデモ JP</span>
+          <a class="demo-iframe-link" href="https://korea-beauty-honne-review.pages.dev/v1_jp.html" target="_blank">↗ 開く</a>
+        </div>
+        <iframe class="demo-iframe-frame" src="https://korea-beauty-honne-review.pages.dev/v1_jp.html" loading="lazy" title="メインデモ JP"></iframe>
+      </div>
+      <div class="demo-iframe-card">
+        <div class="demo-iframe-header">
+          <span class="demo-iframe-name">🏥 クリニックマスター (v1.3)</span>
+          <a class="demo-iframe-link" href="https://korea-beauty-honne-review.pages.dev/clinics_jp.html" target="_blank">↗ 開く</a>
+        </div>
+        <iframe class="demo-iframe-frame" src="https://korea-beauty-honne-review.pages.dev/clinics_jp.html" loading="lazy" title="クリニックマスター"></iframe>
+      </div>
+      <div class="demo-iframe-card">
+        <div class="demo-iframe-header">
+          <span class="demo-iframe-name">🌡️ ヒートマップ (v1.3 NEW)</span>
+          <a class="demo-iframe-link" href="https://korea-beauty-honne-review.pages.dev/heatmap_jp.html" target="_blank">↗ 開く</a>
+        </div>
+        <iframe class="demo-iframe-frame" src="https://korea-beauty-honne-review.pages.dev/heatmap_jp.html" loading="lazy" title="ヒートマップ"></iframe>
+      </div>
+      <div class="demo-iframe-card">
+        <div class="demo-iframe-header">
+          <span class="demo-iframe-name">✈️ 1 日プランナー (v1.3 NEW)</span>
+          <a class="demo-iframe-link" href="https://korea-beauty-honne-review.pages.dev/planner_jp.html" target="_blank">↗ 開く</a>
+        </div>
+        <iframe class="demo-iframe-frame" src="https://korea-beauty-honne-review.pages.dev/planner_jp.html" loading="lazy" title="1 日プランナー"></iframe>
+      </div>
+    </div>
+
+    <div style="margin-top: 14px; font-size: 12px; color: var(--charcoal-500); text-align: center;">
+      残り 4 デモ: 領収書認証 / キュレーター / 募集ページ / 英語版 — 必要 시 直接 URL 접속
+    </div>
+  </section>
+
+  <!-- === 6. STORYBOARD === -->
+  <section id="storyboard">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">3-5 分 시연 시나리오</div>
+    </div>
+    <div class="section-desc">MTG Agenda 1-2 의 핵심 demo. 8 데모 中 3 종 만 선택.</div>
+
+    <div class="storyboard">
+      <div class="story-step">
+        <span class="story-time">0:00</span>
+        <div class="story-content">
+          <strong>① エントリー</strong> (<code>index.html</code>): 「v1.3 + 8 デモ 公開. 全部 cost-free で 動きます」 → 6 카드 그리드 시각화.
+        </div>
+      </div>
+      <div class="story-step">
+        <span class="story-time">0:30</span>
+        <div class="story-content">
+          <strong>② メインデモ</strong> (<code>v1_jp.html</code>): 10 件サンプル の 5 段階 분류. 클릭 → 詳細モーダル. 「Yi さんの 待ち時間 フィードバックを 4 月時点 で반영」 を簡単に確認.
+        </div>
+      </div>
+      <div class="story-step">
+        <span class="story-time">1:30</span>
+        <div class="story-content">
+          <strong>③ クリニックマスター</strong> (<code>clinics_jp.html</code>): 정렬 「苦痛総合 低い順」 클릭 → c-007 (45) vs c-004 (525) <strong>10 倍 차이</strong> 강조. 「待機場所 L1 のみ」 필터로 c-007 / c-002 / c-001 만 표시 → <strong>「Yi さんの ご指摘 そのまま 반영」</strong>.
+        </div>
+      </div>
+      <div class="story-step">
+        <span class="story-time">2:30</span>
+        <div class="story-content">
+          <strong>④ ヒートマップ</strong> (<code>heatmap_jp.html</code>): 江南 vs 弘大 비교 → 弘大 의 일요일 19-21 시 = <strong>245 分</strong> 가장 길음. 「訪問日時 比較 すれば こういう インサイトが 自動 생성됩니다」.
+        </div>
+      </div>
+      <div class="story-step">
+        <span class="story-time">3:30</span>
+        <div class="story-content">
+          <strong>⑤ 1 日プランナー</strong> (<code>planner_jp.html</code>): 江南 → 清潭洞 → 弘大 3 件 はしご 시뮬. 결과 <strong>「終了 23:30, 高リスク」</strong> 자동 표시 + 추천 메시지. 「Yi さんの 友人이 'いつも文句' 言う 状況 を 事前に 예측」.
+        </div>
+      </div>
+      <div class="story-step">
+        <span class="story-time">4:30</span>
+        <div class="story-content">
+          <strong>⑥ 결론</strong>: 「Yi さんの 4 つの フィードバック が 動くもの として 5 月 30 日に 完成. 7 月 デモ会 まで 残り 6 週間, このまま リアル レビュー 50 件 まで持っていきます」.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === 7. QNA === -->
+  <section id="qna">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">想定 Q&A</div>
+    </div>
+    <div class="section-desc">담당자 자주 묻는 5 質問 + 사전 준비된 답안.</div>
+
+    <div class="qna-grid">
+      <div class="qna-card">
+        <div class="qna-q"><strong>Q1.</strong> 11 항목인데, 작성자가 다 채울 수 있을까?</div>
+        <div class="qna-a">3 行 룰 (100 자 이상) + 待機場所 「unknown」 OK + 24 시간 補充 재평가. 「気軽に 始めて 後で 충실化」 흐름이라 부담 적음.</div>
+      </div>
+      <div class="qna-card">
+        <div class="qna-q"><strong>Q2.</strong> ⭐⭐⭐ (중립) UI 라벨은?</div>
+        <div class="qna-a"><strong>残課題 Q2 — MTG 시 협의</strong>. 후보: 「中立」「判断保留」「もう少し情報を」「データ不足」. 担당자 의견 priority.</div>
+      </div>
+      <div class="qna-card">
+        <div class="qna-q"><strong>Q3.</strong> 7 月 デモ会 에 누가 초대?</div>
+        <div class="qna-a">基本: 担당자 + 직접 관계자 2-3 명. 「上司 を招きたい」 OK + 「他の 美容 関係者 を 連れて来ていい?」 OK + 英語 게스트 있으면 <code>v1_en.html</code> 활용.</div>
+      </div>
+      <div class="qna-card">
+        <div class="qna-q"><strong>Q4.</strong> 課金 月 500円 は いつから?</div>
+        <div class="qna-a"><strong>残課題 Q9</strong>. Phase 4 (12 ヶ月後) 想定. それまで完全無料. β レビュアー는 Phase 4 이후도 무료 영구.</div>
+      </div>
+      <div class="qna-card">
+        <div class="qna-q"><strong>Q5.</strong> クリニックとの 距離感 ルールは?</div>
+        <div class="qna-a"><strong>残課題 Q10</strong>. 基本: 完全 중립 (Phase 4 까지). 협찬 NG / 予約連携은 Phase 3 이후 검토.</div>
+      </div>
+      <div class="qna-card">
+        <div class="qna-q"><strong>Q6.</strong> Phase 1 W1 (6 月) 부터 정확히 무엇?</div>
+        <div class="qna-a">W1: 真偽判定 AI v2 동작확인 + SNS 3 アカウント 개설 준비 + レビュアー候補リスト. W4 (6/18): SNS 募集 開始. W11-12: 인터뷰 5 명.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === 8. RESOURCES === -->
+  <section id="resources">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <div class="section-title">資料 인덱스</div>
+    </div>
+    <div class="section-desc">전체 산출물 인덱스 + 카테고리 분류.</div>
+
+    <h4 style="font-size: 13px; font-weight: 700; color: var(--mint-800); margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase;">📄 設計 ドキュメント</h4>
+    <div class="resource-grid" style="margin-bottom: 16px;">
+      <a class="resource-card" href="../framework_v1.md" target="_blank">
+        <span class="resource-cat">framework v1.3</span>
+        <span class="resource-name">本音 5 段階 + 11 項目</span>
+        <span class="resource-desc">L1/L2/L3 + 訪問日時 + はしご</span>
+      </a>
+      <a class="resource-card" href="../設計案_v1.3_確定差分_JP.md" target="_blank">
+        <span class="resource-cat">確定差分 v1.3</span>
+        <span class="resource-name">担당자 송부용 차분 문서</span>
+        <span class="resource-desc">v1.1 → v1.2 → v1.3 진화 표</span>
+      </a>
+      <a class="resource-card" href="../erd_v1.md" target="_blank">
+        <span class="resource-cat">ERD</span>
+        <span class="resource-name">데이터 모델 10 テーブル</span>
+        <span class="resource-desc">Mermaid + SQL 예</span>
+      </a>
+      <a class="resource-card" href="../workflow_v1.md" target="_blank">
+        <span class="resource-cat">워크플로우</span>
+        <span class="resource-name">5 Mermaid 도식</span>
+        <span class="resource-desc">オンボーディング / 큐레이터 / はしご / AI / 통계</span>
+      </a>
+    </div>
+
+    <h4 style="font-size: 13px; font-weight: 700; color: var(--mint-800); margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase;">🤖 AI プロンプト (v2)</h4>
+    <div class="resource-grid" style="margin-bottom: 16px;">
+      <a class="resource-card" href="../prompts/p1-1_truth_classifier_v1.md" target="_blank">
+        <span class="resource-cat">P1-1 v2</span>
+        <span class="resource-name">真偽判定 AI (11 項目)</span>
+      </a>
+      <a class="resource-card" href="../prompts/p1-2_ten_items_extractor_v1.md" target="_blank">
+        <span class="resource-cat">P1-2 v2</span>
+        <span class="resource-name">11 項目 + visited_at + はしご</span>
+      </a>
+      <a class="resource-card" href="../prompts/calibration_v1_2_additions.json" target="_blank">
+        <span class="resource-cat">캘리브레이션 v1.2</span>
+        <span class="resource-name">cal-011~015 신규 5 케이스</span>
+      </a>
+      <a class="resource-card" href="../prompts/p1-6_reviewer_4_patterns.md" target="_blank">
+        <span class="resource-cat">P1-6</span>
+        <span class="resource-name">레비유어 4 パターン 戦略</span>
+      </a>
+    </div>
+
+    <h4 style="font-size: 13px; font-weight: 700; color: var(--mint-800); margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase;">🚀 デモ 8 種類 (公開済)</h4>
+    <div class="resource-grid">
+      <a class="resource-card" href="https://korea-beauty-honne-review.pages.dev/" target="_blank">
+        <span class="resource-cat">entry</span>
+        <span class="resource-name">エントリーページ</span>
+        <span class="resource-desc">8 데모 카드 그리드</span>
+      </a>
+      <a class="resource-card" href="https://korea-beauty-honne-review.pages.dev/v1_jp.html" target="_blank">
+        <span class="resource-cat">main JP</span>
+        <span class="resource-name">メインデモ</span>
+        <span class="resource-desc">10 件 + 5 段階</span>
+      </a>
+      <a class="resource-card" href="https://korea-beauty-honne-review.pages.dev/clinics_jp.html" target="_blank">
+        <span class="resource-cat">v1.3</span>
+        <span class="resource-name">クリニックマスター</span>
+        <span class="resource-desc">待機場所 + 苦痛総合</span>
+      </a>
+      <a class="resource-card" href="https://korea-beauty-honne-review.pages.dev/heatmap_jp.html" target="_blank">
+        <span class="resource-cat">v1.3 NEW</span>
+        <span class="resource-name">ヒートマップ</span>
+        <span class="resource-desc">曜日 × 時間帯</span>
+      </a>
+      <a class="resource-card" href="https://korea-beauty-honne-review.pages.dev/planner_jp.html" target="_blank">
+        <span class="resource-cat">v1.3 NEW</span>
+        <span class="resource-name">1 日プランナー</span>
+        <span class="resource-desc">旅行者 はしご</span>
+      </a>
+      <a class="resource-card" href="https://korea-beauty-honne-review.pages.dev/receipt_proof_jp.html" target="_blank">
+        <span class="resource-cat">機能</span>
+        <span class="resource-name">領収書 認証</span>
+      </a>
+      <a class="resource-card" href="https://korea-beauty-honne-review.pages.dev/curator_jp.html" target="_blank">
+        <span class="resource-cat">キュレーター</span>
+        <span class="resource-name">キャリブレーション</span>
+      </a>
+      <a class="resource-card" href="https://korea-beauty-honne-review.pages.dev/recruit_jp.html" target="_blank">
+        <span class="resource-cat">레비유어</span>
+        <span class="resource-name">募集 ページ</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- === 9. ACTIONS === -->
+  <section id="actions">
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <div class="section-title">次のアクション</div>
+    </div>
+    <div class="section-desc">MTG 종료 24 시간 이내 + Phase 1 W1 着手 まで.</div>
+
+    <div class="action-list">
+      <div class="action-row">
+        <div class="action-num">1</div>
+        <div class="action-when">即時 (MTG 中)</div>
+        <div>議事録 リアルタイム入力 (Notion / Google Docs)</div>
+        <div class="action-deadline">MTG 内</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">2</div>
+        <div class="action-when">24h 以内</div>
+        <div>議事録 共有 (Notion 公開リンク + Slack)</div>
+        <div class="action-deadline">+1 日</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">3</div>
+        <div class="action-when">GO 後 即日</div>
+        <div>Phase 1 W1 タスク着手 (AI 動作確認 / SNS 開設準備 / レビュアー候補リスト)</div>
+        <div class="action-deadline">+1 日</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">4</div>
+        <div class="action-when">1 週 以内</div>
+        <div>Q2-Q10 担당자 意見を 関連 docs 에 反映 (4 つの prompts + interview_guide)</div>
+        <div class="action-deadline">+7 日</div>
+      </div>
+      <div class="action-row">
+        <div class="action-num">5</div>
+        <div class="action-when">2 週 以内</div>
+        <div>次回 MTG 日程 確定 (Phase 1 中間 7/3 무렵 또는 7 月 デモ会 7/15)</div>
+        <div class="action-deadline">+14 日</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>⚠ MTG 직전 체크리스트</strong>
+      <ul style="margin-top: 8px; padding-left: 20px;">
+        <li>Mermaid 다이어그램 렌더 확인 (이 페이지에서 §3, §4 가 그림으로 보이는지)</li>
+        <li>デモ 8 개 동작 확인 (https://korea-beauty-honne-review.pages.dev/)</li>
+        <li>議事録 템플릿 준비 (Notion 또는 Google Docs)</li>
+        <li>화면공유 도구 + 카메라 + 마이크 테스트</li>
+        <li>이 페이지를 1 페이지로 보여 줄 수 있는지 = MTG 자료 통합 완료</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  🌿 <strong>韓国美容 本音レビュー Platform v1.3</strong> · クラスメソッドコリア株式会社 · シン・ブホン<br>
+  <a href="mailto:shin.buheon@classmethod.kr">shin.buheon@classmethod.kr</a> ·
+  <a href="https://korea-beauty-honne-review.pages.dev/" target="_blank">korea-beauty-honne-review.pages.dev</a> ·
+  Built 2026-05-30 · MTG 進行用 単一ページ ブリーフィング
+</footer>
+
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'default',
+  themeVariables: {
+    primaryColor: '#7FCFB1',
+    primaryTextColor: '#1F2A30',
+    primaryBorderColor: '#5BB89A',
+    lineColor: '#5A6B75',
+    secondaryColor: '#FEF8E7',
+    tertiaryColor: '#FCFCFA'
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('.toc-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
