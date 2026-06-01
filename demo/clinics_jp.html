@@ -857,7 +857,7 @@ function openModal(id) {
   const maxBin = Math.max(...c.wait_distribution.map(b => b.count), 1);
   const modal = document.getElementById("modal");
   modal.innerHTML = `
-    <button class="close-btn" id="close-btn">×</button>
+    <button class="close-btn" id="close-btn" aria-label="閉じる">×</button>
     <div class="modal-header">
       <div class="modal-clinic-name">${c.name}</div>
       <div class="modal-area-spec">📍 ${c.area} · ${c.specialties.join(" / ")}</div>

@@ -283,11 +283,21 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
 
     <a href="curator_jp.html" class="demo-card">
       <div class="icon">🔬</div>
-      <h2>キュレーター キャリブレーション</h2>
+      <h2>キュレーター 練習</h2>
       <div class="desc">
-        N=10 で AI 判定 ↔ 人間判定の 一致率を 自動計算。Cohen's κ + Phase 1 通過ゲート (≥ 70%) 自動判定。
+        N=10 subset で 人間判定を練習。Cohen's κ + 参考ゲート (≥ 80%) を表示。正式判定は N=15 runner で実施。
       </div>
       <span class="cta">ラベリング 開始 →</span>
+    </a>
+
+    <a href="curator_n15_jp.html" class="demo-card">
+      <span class="badge">Formal</span>
+      <div class="icon">✅</div>
+      <h2>キュレーター 正式判定</h2>
+      <div class="desc">
+        framework v1.3 の正式 N=15 runner。15 件中 12 件以上 + weighted κ を確認し、IAA 集計用 JSON を出力。
+      </div>
+      <span class="cta">正式ラベリング 開始 →</span>
     </a>
 
     <a href="recruit_jp.html" class="demo-card">

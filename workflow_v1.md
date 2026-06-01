@@ -83,17 +83,17 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     actor C as キュレーター 候補
-    participant System as デモ サイト (curator_jp.html)
-    participant Cal as Calibration N=10
+    participant System as 正式 N15 サイト (curator_n15_jp.html)
+    participant Cal as Calibration N=15
     participant GT as Ground Truth
 
     Note over C,GT: Phase 1 W5: 큐레이터 후보 접촉
-    C->>System: curator_jp.html 접속
+    C->>System: curator_n15_jp.html 접속
     System->>C: framework v1.3 사전 학습 안내
 
     Note over C,GT: Phase 1 W6-W7: 캘리브레이션
-    C->>Cal: 10 件 ブラインド ラベリング 開始
-    loop 10 件 each
+    C->>Cal: 15 件 ブラインド ラベリング 開始
+    loop 15 件 each
         Cal->>C: cal-XXX 표시 (텍스트 + 메타)
         C->>C: 등급 + 시그널 + 11 항목 선택
         C->>Cal: 라벨 保存 (localStorage)
@@ -104,10 +104,10 @@ sequenceDiagram
     GT->>System: ・simple_agreement_rate<br>・Cohen's κ<br>・signal IoU
     System->>C: 一致率 + Phase 1 通過 게이트 判定
 
-    alt 一致率 ≥ 70%
+    alt 一致率 ≥ 80%
         System->>C: ✅ 通過 — 本格 N=50 ラベリング 進入 可能
         C->>System: JSON 결과 다운로드
-    else 一致率 < 70%
+    else 一致率 < 80%
         System->>C: ❌ 미달 — framework + p1-3 가이드 재학습 권장
         C-->>Cal: 24h 후 재시도 (최대 3 회)
     end
@@ -227,7 +227,7 @@ flowchart TD
     R[新 レビュー 公開] --> S[scheduled job<br>1 日 1 回 02:00 KST]
     S --> Q1[クリニック 単位 集計]
 
-    Q1 --> Q1A[平均 待ち時間<br>= AVG reviews.wait_minutes]
+    Q1 --> Q1A[平均 待ち時間<br>= AVG items_jsonb.items.wait_time.value.total_minutes]
     Q1 --> Q1B[待機場所質 分布<br>L1 : L2 : L3 比率]
     Q1 --> Q1C[平均 等級<br>= AVG reviews.grade WHERE grade ≥ 3]
     Q1 --> Q1D[曜日·時間帯 ヒートマップ<br>= COUNT GROUP BY EXTRACT day, hour]

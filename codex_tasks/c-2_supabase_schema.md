@@ -44,15 +44,15 @@ Supabase Postgres 에 본 플랫폼의 핵심 도메인 모델을 마이그레�
 4. TypeScript 타입 자동 생성 (`supabase gen types typescript`) 후 lib 에서 import 가능
 5. ERD 다이어그램 (Markdown table 또는 Mermaid) 작성
 6. 모든 텍스트 컬럼 UTF-8 (`TEXT` / `VARCHAR`) — 일본어/한국어 무손실 저장 검증
-7. `reviews.items_jsonb` 와 `reviews.signals_jsonb` 가 framework v1.1 의 P1-1/P1-2 출력 포맷과 정확히 일치
+7. `reviews.items_jsonb` 와 `reviews.signals_jsonb` 가 framework v1.3 의 P1-1/P1-2 출력 포맷과 정확히 일치
 
 ---
 
 ## 4. 필수 참고 문서
 
-- [framework_v1.md](../framework_v1.md) v1.1 — 본음 5단계 + 10항목 + 시그널 ID
+- [framework_v1.md](../framework_v1.md) v1.3 — 본음 5단계 + 11항목 + 시그널 ID
 - [prompts/p1-1_truth_classifier_v1.md](../prompts/p1-1_truth_classifier_v1.md) — 진위 판별 출력 JSON 스키마
-- [prompts/p1-2_ten_items_extractor_v1.md](../prompts/p1-2_ten_items_extractor_v1.md) — 10 항목 추출 JSON 스키마
+- [prompts/p1-2_ten_items_extractor_v1.md](../prompts/p1-2_ten_items_extractor_v1.md) — 11 항목 추출 JSON 스키마
 - [prompts/p1-3_labeling_guide.md](../prompts/p1-3_labeling_guide.md) — 큐레이터 라벨링 기록 포맷
 
 ---
@@ -110,7 +110,7 @@ Supabase Postgres 에 본 플랫폼의 핵심 도메인 모델을 마이그레�
 | grade_label | text | CHECK IN (5라벨) | |
 | items_jsonb | jsonb | NOT NULL | P1-2 출력 |
 | signals_jsonb | jsonb | NOT NULL | P1-1 signals_applied + evidence |
-| filled_count | int | CHECK 0<=count<=10 | |
+| filled_count | int | CHECK 0<=count<=11 | v1.3 patch 적용 후 |
 | confidence | numeric | CHECK 0<=c<=1 | |
 | needs_curator_review | boolean | default false | |
 | curator_finalized_grade | int | nullable | 큐레이터 최종 (AI 보다 우선) |
@@ -138,7 +138,7 @@ Supabase Postgres 에 본 플랫폼의 핵심 도메인 모델을 마이그레�
 | name | text | NOT NULL | |
 | email | text | UNIQUE | |
 | agreement_signed_at | timestamptz | | 행동 강령 서명일 |
-| calibration_passed | boolean | default false | 캘리브레이션 N=10 80% 통과 |
+| calibration_passed | boolean | default false | 캘리브레이션 N=15 80% 통과 |
 | is_active | boolean | default true | |
 | created_at | timestamptz | default now() | |
 

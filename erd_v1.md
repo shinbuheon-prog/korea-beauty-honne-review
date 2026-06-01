@@ -21,7 +21,7 @@ erDiagram
     REVIEWS ||--o| RECEIPTS : "may have"
     REVIEWS ||--o{ LABELING_RECORDS : "判定される"
     CURATORS ||--o{ LABELING_RECORDS : "作成する"
-    REVIEWS }o--|| WAIT_ENVIRONMENTS : "体験場所"
+    REVIEWS }o--o| WAIT_ENVIRONMENTS : "体験場所"
 
     CLINICS {
         uuid id PK
@@ -120,7 +120,7 @@ erDiagram
         text name
         text email
         timestamptz agreement_signed_at
-        bool calibration_passed "N=10 80%通過"
+        bool calibration_passed "N=15 80%通過"
         bool is_active
         timestamptz created_at
     }
@@ -135,6 +135,16 @@ erDiagram
         jsonb signals_jsonb
         int filled_count "0-11 (v1.3)"
         text comment
+        timestamptz created_at
+    }
+
+    AUDIT_LOGS {
+        int8 id PK
+        text table_name
+        uuid row_id
+        text action
+        uuid actor_id
+        jsonb payload_jsonb
         timestamptz created_at
     }
 ```

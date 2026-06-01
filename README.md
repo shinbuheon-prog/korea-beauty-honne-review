@@ -9,7 +9,7 @@
 | Phase | 期間 | アウトプット |
 |---|---|---|
 | Phase 0 | 1 週間 | 設計案 v1.2 確定 / リポジトリ初期化 / 担当者送付 |
-| Phase 1 | 3 ヶ月 | 真偽判別 AI v1 + 10 項目抽出 AI v1 + 初期レビュー 50-100 件 |
+| Phase 1 | 3 ヶ月 | 真偽判別 AI v1 + 11 項目抽出 AI v1 + 初期レビュー 50-100 件 |
 | Phase 2 | 3 ヶ月 | MVP Web (Next.js + Supabase + Bedrock) + 5 AI 機能統合 + 300 件 |
 | Phase 3 | 3 ヶ月 | 公開 + 100-500 ユーザー獲得 + 5 段階精度測定 (N=200) |
 | Phase 4 | 3 ヶ月 | 月 500 円課金テスト + デモ動画 + 累計 1,000 件 |
@@ -17,7 +17,7 @@
 ## コア概念
 
 - **本音 5 段階** — ⭐⭐⭐⭐⭐ 検証本音 / ⭐⭐⭐⭐ 本音可能性高 / ⭐⭐⭐ 中立 / ⭐⭐ PR 疑い / ⭐ PR 確定
-- **検証 10 項目** — 施術名・価格・痛み・相談・日本語対応・雰囲気・回復・再訪・注意点・**待ち時間** (v1.2 で追加)
+- **検証 11 項目** — 施術名・価格・痛み・相談・日本語対応・雰囲気・回復・再訪・注意点・**待ち時間**・**待機場所の質**
 - **AI 5 役割** — 真偽判別 / 日本語キュレーション / 安全情報抽出 / 比較表生成 / 1 日コース診断
 
 ## ドキュメント
@@ -64,7 +64,8 @@
 | [demo/heatmap_jp.html](demo/heatmap_jp.html) v1.3 | 担当者/関係者 | **曜日×時間帯 ヒートマップ** (担당자 ① 반영) |
 | [demo/planner_jp.html](demo/planner_jp.html) v1.3 | 担当者/関係者 | **1 日プランナー** 旅行者 はしご (담당자 ② 반영) |
 | [demo/receipt_proof_jp.html](demo/receipt_proof_jp.html) | 機能検証 | 領収書 認証 モックアップ (3 パターン + 加点) |
-| [demo/curator_jp.html](demo/curator_jp.html) | キュレーター | N=10 ラベリング + Cohen's κ + 自動判定 |
+| [demo/curator_jp.html](demo/curator_jp.html) | キュレーター | N=10 subset 練習 + Cohen's κ / 正式判定は N=15 runner |
+| [demo/curator_n15_jp.html](demo/curator_n15_jp.html) | キュレーター | framework v1.3 正式 N=15 判定 + IAA 集計用 JSON export |
 | [demo/recruit_jp.html](demo/recruit_jp.html) | レビュアー | 在住者 + 旅行者 並行募集 + mailto |
 | [demo/HOSTING.md](demo/HOSTING.md) | — | Cloudflare Pages / Netlify / Vercel 比較 |
 
@@ -78,8 +79,8 @@
 | [codex_tasks/c-1_nextjs_app_router_boilerplate.md](codex_tasks/c-1_nextjs_app_router_boilerplate.md) | P2-1 | Next.js 14 App Router + TS strict + Tailwind + Supabase + Bedrock |
 | [codex_tasks/c-2_supabase_schema.md](codex_tasks/c-2_supabase_schema.md) | P2-2 | Supabase 8 テーブル + RLS + Mermaid ERD |
 | [codex_tasks/c-2_v1_3_patch_wait_environments_hashigo.md](codex_tasks/c-2_v1_3_patch_wait_environments_hashigo.md) | P2-2.1 | **v1.3 패치 마이그레이션** — wait_environments + hashigo_sessions + reviews 확장 |
-| [codex_tasks/c-3_receipt_ocr_validator.md](codex_tasks/c-3_receipt_ocr_validator.md) | P2-6 | 領収書/予約メール/SNS スクショ OCR + 一致検証 + 領収書加点 |
-| [codex_tasks/c-4_auth_flow.md](codex_tasks/c-4_auth_flow.md) | P2-3 | OAuth 3 (Google/Apple/LINE) + SMS OTP + 本人認証で S5-1 自動通過 |
+| [codex_tasks/c-3_receipt_ocr_validator.md](codex_tasks/c-3_receipt_ocr_validator.md) | P2-6 | Tier 3: 証憑 upload + 手動確認 / 自動 OCR は予算承認後 |
+| [codex_tasks/c-4_auth_flow.md](codex_tasks/c-4_auth_flow.md) | P2-3 | Tier 3: OAuth 3 + 居住国登録 / SMS OTP は有料 provider 承認後 |
 
 ### 設計ドキュメント (v1.3)
 

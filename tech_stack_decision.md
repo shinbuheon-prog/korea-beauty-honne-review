@@ -22,23 +22,23 @@
 
 ## 1. 결정 가설
 
-> **Next.js 16 (App Router) + Vercel + Supabase (Postgres + Auth + Storage) + Bedrock (Claude Haiku) + GitHub Actions**
+> **Next.js 14 (App Router) + Vercel + Supabase (Postgres + Auth + Storage) + Bedrock (Claude Haiku) + GitHub Actions**
 
 ---
 
 ## 2. 컴포넌트별 결정과 근거
 
-### 2.1 프론트엔드: Next.js 16 (App Router) — 채택
+### 2.1 프론트엔드: Next.js 14 (App Router) — 채택
 
 | 대안 | 채택? | 근거 |
 |---|---|---|
-| **Next.js 16 App Router** | ✓ | Claude Code 학습 데이터 최대 / Vercel 1-click 배포 / winner⑦ 동일 |
+| **Next.js 14 App Router** | ✓ | App Router 안정성 / Vercel 1-click 배포 / C-1 명세와 일치 |
 | SvelteKit | ✗ | Claude Code 호환성 △ / 보일러플레이트 적으나 학습 데이터 부족 |
 | Astro | ✗ | 정적 사이트 中心 / 인터랙티브 부족 |
 | Remix | ✗ | Vercel 친화도 △ |
 
 **결정 근거**:
-- winner⑦ Members Helpdesk 도 Next.js 16 (정답 패턴 모방)
+- C-1 구현 명세와 동일한 Next.js 14.x 로 버전 고정
 - Server Components 로 Bedrock 호출의 키 노출 위험 0
 - App Router 의 layout / loading / error 컴포넌트가 個人 개발에 친화
 
@@ -82,6 +82,8 @@
 - 무료 티어 500MB 초과 시 → Pro $25/月 으로 8GB. 12개월 후 활성화 시 받아들임.
 
 ### 2.4 AI: Bedrock (Claude Haiku) — 우선 / 필요 시 Anthropic 직접
+
+> **Tier 3 무비용 단계**: 실제 Bedrock / Anthropic API 호출은 비활성. 아래 선택은 예산 승인 후 Phase 2 운영 기준.
 
 | 대안 | 채택? | 근거 |
 |---|---|---|
@@ -130,7 +132,7 @@
          │
          ▼
 ┌─────────────────────────────┐
-│ Vercel (Next.js 16)         │
+│ Vercel (Next.js 14)         │
 │  ├─ Middleware: Basic 인증   │ ← 평가자 모드
 │  ├─ App Router 페이지        │
 │  └─ Server Actions           │ ← Bedrock 호출 (키 보호)

@@ -196,7 +196,7 @@
       "visited_timeslot_truth": null,
       "visited_season_truth": null,
       "hashigo_context_truth": {
-        "has_hashigo": true,
+        "has_hashigo": false,
         "planned_clinic_count": null,
         "visit_order": null,
         "other_clinics_mentioned": ["明洞", "江南", "清潭", "弘大"],

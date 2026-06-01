@@ -53,7 +53,7 @@
 
 ## 4. 필수 참고 문서
 
-- [framework_v1.md](../framework_v1.md) v1.1 — 본음 5단계 + 10항목 정의 (UI 사상 이해용)
+- [framework_v1.md](../framework_v1.md) v1.3 — 본음 5단계 + 11항목 정의 (UI 사상 이해용)
 - [tech_stack_decision.md](../tech_stack_decision.md) — 인프라/SDK 결정
 - [README.md](../README.md) — 프로젝트 컨텍스트
 
@@ -130,7 +130,7 @@ SUPABASE_SERVICE_ROLE_KEY=         # 서버 전용, 클라이언트 노출 금�
 AWS_REGION=ap-northeast-1
 AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
-BEDROCK_MODEL_ID=apac.anthropic.claude-sonnet-4-6  # 추후 결정
+BEDROCK_MODEL_ID=jp.anthropic.claude-sonnet-4-6  # Tokyo/Osaka geo inference
 
 # App
 NEXT_PUBLIC_APP_URL=http://localhost:3000

@@ -1,10 +1,10 @@
-"""W2 (6/4-6/10) AI test runner — P1-1 + P1-2 prompts against calibration N=10.
+"""W2 (6/4-6/10) AI test runner — P1-1 + P1-2 prompts against calibration N=15.
 
-Phase 1 Week 2 의 첫 작업: framework v1.1 의 시그널 표가 임베드된 P1-1/P1-2 프롬프트를
-실제 Anthropic API 로 호출해 calibration_set_n10.json 의 10건을 판정 → ground_truth 와 일치율 측정.
+Phase 1 Week 2 의 첫 작업: framework v1.3 의 시그널 표가 임베드된 P1-1/P1-2 프롬프트를
+실제 Anthropic API 로 호출해 v1.3 calibration 15건을 판정 → ground_truth 와 일치율 측정.
 
 Phase 1 통과 게이트 (framework §8):
-- AI v1 ↔ ground_truth 일치율 ≥ 70% (10건 중 7건 이상)
+- AI v1 ↔ ground_truth 일치율 ≥ 70% (15건 중 11건 이상)
 
 실행:
     export ANTHROPIC_API_KEY=sk-ant-...
@@ -17,7 +17,7 @@ Phase 1 통과 게이트 (framework §8):
     scripts/_results/w2_ai_test_<timestamp>.md    (sumary report)
 
 요구 사항 (pip install):
-    anthropic >= 0.40.0
+    anthropic >= 0.40.0  # 실제 API 실행 시에만 필요
 """
 
 from __future__ import annotations
@@ -33,18 +33,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from calibration import CalibrationCase, load_calibration_set, validate_calibration_set
+
 try:
     import anthropic
 except ImportError:
-    print("ERROR: 'anthropic' 패키지가 필요합니다. 'pip install anthropic' 실행 후 재시도하세요.")
-    sys.exit(1)
+    anthropic = None
 
 
 # ---------- Constants ----------
 
 WORKSPACE = Path(__file__).resolve().parent.parent
 PROMPTS_DIR = WORKSPACE / "prompts"
-CAL_PATH = PROMPTS_DIR / "calibration_set_n10.json"
 P1_1_PATH = PROMPTS_DIR / "p1-1_truth_classifier_v1.md"
 P1_2_PATH = PROMPTS_DIR / "p1-2_ten_items_extractor_v1.md"
 RESULTS_DIR = Path(__file__).resolve().parent / "_results"
@@ -59,16 +59,6 @@ PROMPT_CACHE_THRESHOLD = 1024
 
 
 # ---------- Data structures ----------
-
-@dataclass
-class CalibrationCase:
-    review_id: str
-    review_text: str
-    language: str
-    metadata: dict[str, Any]
-    context: dict[str, Any]
-    ground_truth: dict[str, Any]
-
 
 @dataclass
 class TestResult:
@@ -117,23 +107,6 @@ def extract_system_prompt(prompt_md_path: Path) -> str:
     return after_section_1[fence_open_end:fence_close].strip()
 
 
-def load_calibration_set() -> list[CalibrationCase]:
-    raw = json.loads(CAL_PATH.read_text(encoding="utf-8"))
-    cases = []
-    for item in raw["items"]:
-        cases.append(
-            CalibrationCase(
-                review_id=item["review_id"],
-                review_text=item["review_text"],
-                language=item["language"],
-                metadata=item["metadata"],
-                context=item["context"],
-                ground_truth=item["ground_truth"],
-            )
-        )
-    return cases
-
-
 def build_user_message_p1_1(case: CalibrationCase) -> str:
     payload = {
         "review_id": case.review_id,
@@ -150,6 +123,9 @@ def build_user_message_p1_2(case: CalibrationCase) -> str:
         "review_id": case.review_id,
         "review_text": case.review_text,
         "language": case.language,
+        "metadata": {
+            "reference_datetime": case.metadata.get("posted_at"),
+        },
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
@@ -185,10 +161,10 @@ def evaluate_p1_1(parsed: dict[str, Any], ground_truth: dict[str, Any]) -> tuple
     if iou < 0.6:
         mismatches.append(f"signals IoU 부족: {iou:.2f} (AI={ai_signals} vs GT={gt_signals})")
 
-    ai_count = parsed.get("ten_items_filled", {}).get("count")
-    gt_count = ground_truth["ten_items_filled_count"]
+    ai_count = parsed.get("eleven_items_filled", {}).get("count")
+    gt_count = ground_truth["eleven_items_filled_count"]
     if ai_count is None or abs(ai_count - gt_count) > 1:
-        mismatches.append(f"ten_items count 차이 > 1: AI={ai_count} vs GT={gt_count}")
+        mismatches.append(f"eleven_items count 차이 > 1: AI={ai_count} vs GT={gt_count}")
 
     return len(mismatches) == 0, mismatches
 
@@ -198,7 +174,7 @@ def evaluate_p1_2(parsed: dict[str, Any], ground_truth: dict[str, Any]) -> tuple
     mismatches: list[str] = []
 
     ai_count = parsed.get("filled_count")
-    gt_count = ground_truth["ten_items_filled_count"]
+    gt_count = ground_truth["eleven_items_filled_count"]
     if ai_count is None or abs(ai_count - gt_count) > 1:
         mismatches.append(f"filled_count 차이 > 1: AI={ai_count} vs GT={gt_count}")
 
@@ -208,7 +184,7 @@ def evaluate_p1_2(parsed: dict[str, Any], ground_truth: dict[str, Any]) -> tuple
 # ---------- Anthropic API call ----------
 
 def call_anthropic(
-    client: anthropic.Anthropic,
+    client: Any,
     system_prompt: str,
     user_message: str,
 ) -> tuple[str, dict[str, int], float]:
@@ -247,7 +223,7 @@ def run_tests(
     cases: list[CalibrationCase],
     p1_1_system: str | None,
     p1_2_system: str | None,
-    client: anthropic.Anthropic,
+    client: Any,
 ) -> list[TestResult]:
     results: list[TestResult] = []
     for case in cases:
@@ -422,14 +398,20 @@ def main() -> int:
         print(f"P1-2 system prompt: {len(p1_2_system):,} chars (cache eligible: {len(p1_2_system) >= PROMPT_CACHE_THRESHOLD})")
 
     cases = load_calibration_set()
+    validate_calibration_set(cases)
     if args.cases:
         wanted = set(args.cases.split(","))
         cases = [c for c in cases if c.review_id in wanted]
     print(f"Cases loaded: {len(cases)}  ({[c.review_id for c in cases]})")
 
     if args.dry_run:
-        print("Dry run — exit.")
+        print("Dry run: v1.3 N=15 prompt load + calibration validation OK. API call skipped.")
         return 0
+
+    if anthropic is None:
+        print("ERROR: 실제 API 실행에는 'anthropic' 패키지가 필요합니다.")
+        print("    pip install anthropic")
+        return 2
 
     client = anthropic.Anthropic(api_key=api_key)
     results = run_tests(cases, p1_1_system, p1_2_system, client)

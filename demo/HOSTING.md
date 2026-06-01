@@ -61,6 +61,7 @@
 - `https://<projectname>.pages.dev/v1_jp.html` — メインデモ
 - `https://<projectname>.pages.dev/recruit_jp.html` — レビュアー募集 (A 作成後)
 - `https://<projectname>.pages.dev/curator_jp.html` — キュレーターキャリブレーション (B 作成後)
+- `https://<projectname>.pages.dev/curator_n15_jp.html` — キュレーター正式 N=15 判定
 - `https://<projectname>.pages.dev/index.html` — エントリーページ (作成後)
 
 ### Step 4: カスタムドメイン (オプション)
@@ -167,6 +168,7 @@ Slack/メール送付時の文言 (HOSTING 設定後):
 - メインデモ: https://kbeauty-honne.pages.dev/v1_jp.html
 - レビュアー募集: https://kbeauty-honne.pages.dev/recruit_jp.html
 - キュレーター キャリブレーション: https://kbeauty-honne.pages.dev/curator_jp.html
+- キュレーター 正式 N=15 判定: https://kbeauty-honne.pages.dev/curator_n15_jp.html
 
 (以下、本日の連絡内容...)
 ```

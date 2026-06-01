@@ -9,7 +9,7 @@
 
 ## 1. Goal
 
-레비유어가 ① OAuth (Google / Apple / LINE) 로 로그인하고 ② 휴대전화 인증으로 거주 국가를 증명한 뒤 ③ 본인 인증 상태가 `authors.phone_verified = true` 로 영구 저장되어 framework v1.1 §2 의 **S5-1 (작성자 본인 확인) 시그널 자동 통과 게이트** 가 동작하는 認証フロー를 구현한다.
+레비유어가 ① OAuth (Google / Apple / LINE) 로 로그인하고 ② 거주 국가를 등록한 뒤 ③ Tier 3 에서는 OAuth 본인 확인 상태를 저장한다. SMS 기반 `authors.phone_verified = true` 는 유료 provider 예산 승인 후 활성화하며, framework v1.3 §2 의 **S5-1 (작성자 본인 확인) 시그널** 은 활성 인증 수단에 따라 판정한다.
 
 ---
 
@@ -18,7 +18,7 @@
 ### 2.1 IN SCOPE
 - Supabase Auth 통합 (next/server-side 모두)
 - OAuth 3 providers: **Google · Apple · LINE**
-- SMS OTP (휴대전화 인증) — Twilio Verify 또는 Supabase phone provider
+- Tier 3: SMS OTP 비활성화. 유료 provider 승인 후 Supabase phone login 또는 Twilio Verify 활성화
 - 거주 국가 등록 (JP / KR / other) + 검증 룰
 - `authors` 테이블에 OAuth 정보 + phone_verified + residence_country 매핑
 - 로그인 / 로그아웃 / 세션 관리 (서버 컴포넌트 + 미들웨어)
@@ -37,11 +37,11 @@
 
 1. `/login` 페이지에서 Google / Apple / LINE 로그인 버튼 모두 동작
 2. OAuth 콜백 후 자동으로 `authors` row 생성 + `auth_user_id` 매핑
-3. 신규 사용자는 첫 로그인 시 휴대전화 인증 + 거주 국가 등록 강제 (`/onboarding` 페이지)
-4. SMS OTP 코드 입력 정확시 `phone_verified = true` + `residence_country` 저장
+3. 신규 사용자는 첫 로그인 시 거주 국가 등록 강제 (`/onboarding` 페이지)
+4. SMS OTP 활성화 환경에서만 코드 입력 정확시 `phone_verified = true` 저장
 5. `/review/new` 등 protected route 가 미로그인 시 `/login` 으로 redirect
-6. `/review/new` 가 로그인은 OK 지만 `phone_verified = false` 일 때 `/onboarding` 으로 redirect
-7. **본인 인증 완료 사용자가 리뷰 작성 시 자동으로 framework S5-1 시그널 통과**
+6. `/review/new` 가 로그인은 OK 지만 거주 국가 미등록일 때 `/onboarding` 으로 redirect
+7. **환경별 활성 본인 인증 조건을 충족한 사용자가 리뷰 작성 시 framework S5-1 시그널 통과**
 8. 로그아웃 후 세션 완전 삭제 (서버 + 클라이언트)
 9. 한일 양 locale (`/ja/login`, `/ko/login`) 정상 동작
 10. RLS 정책에 따라 본인이 아닌 사용자의 `authors` 데이터 직접 조회 차단
@@ -63,11 +63,11 @@
 
 | 후보 | 장점 | 단점 | 권장 |
 |---|---|---|---|
-| **Supabase phone provider** (Twilio 백엔드) | Supabase Auth 와 통합 / 코드 적게 | 한국 번호 제약 가능성 (+82 지원 확인) | **기본 권장** |
+| **Supabase phone login** (외부 SMS provider 필요) | Supabase Auth 와 통합 / 코드 적게 | SMS 비용 발생 | 예산 승인 후 |
 | Twilio Verify (직접) | 검증된 API / 비용 명확 | Supabase 와 별도 통합 필요 | 한국 번호 미지원 시 대안 |
 | Aligo (KR 전용) | 한국 비즈니스 SMS 표준 | 일본 번호 미지원 | NG (이중 채널 부담) |
 
-→ Codex 가 Supabase phone provider 의 한국 (+82) / 일본 (+81) 양 지원 여부를 먼저 검증 후 결정. 양 지원 = Supabase 채택 / 한쪽 미지원 = Twilio.
+→ Tier 3 에서는 SMS OTP 를 사용하지 않음. 예산 승인 후 provider 의 한국 (+82) / 일본 (+81) 지원 여부와 비용을 검증하여 결정.
 
 ### 5.2 OAuth Provider 등록 절차
 
@@ -91,7 +91,7 @@ app/
 │   ├── login/
 │   │   └── page.tsx                  # OAuth 3 버튼 + 안내
 │   ├── onboarding/
-│   │   └── page.tsx                  # 휴대전화 입력 → OTP → 거주국가 선택
+│   │   └── page.tsx                  # Tier 3: 거주국가 선택 / 유료 승인 후 OTP 추가
 │   ├── profile/
 │   │   └── page.tsx                  # 본인 정보 조회 / 로그아웃
 │   └── review/
@@ -123,7 +123,7 @@ lib/
 components/
 ├── auth/
 │   ├── OAuthButtons.tsx              # 3 provider 버튼
-│   ├── OtpForm.tsx                   # 휴대전화 입력 + OTP 입력 단계 UI
+│   ├── OtpForm.tsx                   # 유료 SMS provider 승인 후 활성화
 │   └── ResidenceSelector.tsx         # JP / KR / other
 ```
 
@@ -139,11 +139,9 @@ components/
 3. Google OAuth 동의 화면
 4. /api/auth/callback 콜백 → authors row upsert (auth_user_id, oauth_provider="google")
 5. /onboarding 으로 redirect
-6. 휴대전화 번호 입력 (+81 / +82 자동 추천)
-7. SMS OTP 6자리 수신
-8. 코드 입력 → 검증 OK → phone_verified = true
-9. 거주 국가 선택 (JP / KR / other)
-10. /review/new 으로 redirect (or 홈)
+6. 거주 국가 선택 (JP / KR / other)
+7. Tier 3: 저장 후 /review/new 으로 redirect (or 홈)
+8. 유료 SMS provider 승인 후: 휴대전화 번호 입력 → OTP 검증 → phone_verified = true
 ```
 
 ### 7.2 기존 사용자 (재로그인)
@@ -152,8 +150,8 @@ components/
 1. /login 접근
 2. OAuth 로그인
 3. 콜백 → authors row 이미 존재 → 그대로
-4. phone_verified == true → 홈 redirect
-5. (phone_verified == false 면 onboarding 으로)
+4. residence_country 등록 완료 → 홈 redirect
+5. (residence_country 미등록이면 onboarding 으로)
 ```
 
 ### 7.3 protected route 가드
@@ -162,8 +160,8 @@ components/
 [middleware.ts]
 - /review/new, /profile, /admin/* 접근
 - session 검사 → 미로그인 → /login?next=<path>
-- session OK + phone_verified==false → /onboarding?next=<path>
-- session OK + phone_verified==true → pass
+- session OK + residence_country 미등록 → /onboarding?next=<path>
+- session OK + residence_country 등록 완료 → pass
 ```
 
 ---
@@ -268,16 +266,17 @@ UPSTASH_REDIS_REST_TOKEN=
 ## 11. PR 체크리스트
 
 - [ ] 3 OAuth provider 로그인 동작 (E2E 테스트 OK)
-- [ ] OTP 전송 → 수신 → 검증 동작 (Twilio sandbox 권장)
-- [ ] phone_verified=true 후 `/review/new` 접근 가능
-- [ ] phone_verified=false 시 `/onboarding` 강제 리다이렉트
+- [ ] Tier 3: SMS OTP 비활성 상태에서 OAuth + 거주 국가 등록 동작
+- [ ] 유료 provider 승인 후에만 OTP 전송 → 수신 → 검증 동작
+- [ ] residence_country 등록 후 `/review/new` 접근 가능
+- [ ] residence_country 미등록 시 `/onboarding` 강제 리다이렉트
 - [ ] 미로그인 protected route → `/login` 리다이렉트
 - [ ] 로그아웃 후 세션 + 쿠키 완전 삭제
 - [ ] 한일 양 locale 로그인 UI
 - [ ] `authors` 테이블의 RLS 정책 준수 (본인만 수정)
 - [ ] 시크릿 평문 0 (`git grep -i "sk_\|password\|secret\|sid" -- ':!.env.example'`)
-- [ ] 폰 번호 정규식 (E.164) + 한일 자동 추천 동작
-- [ ] OTP rate limit (3회 / 5분) 동작
+- [ ] 유료 SMS provider 승인 후: 폰 번호 정규식 (E.164) + 한일 자동 추천 동작
+- [ ] 유료 SMS provider 승인 후: OTP rate limit (3회 / 5분) 동작
 - [ ] OAuth state 검증 (CSRF 방지)
 
 ---
@@ -290,7 +289,7 @@ UPSTASH_REDIS_REST_TOKEN=
 - 머지 후 tag `v0.4.0-auth`
 - 머지 후 사람 측 작업:
   - Supabase Dashboard 에 3 provider OAuth 등록
-  - Twilio Verify Service 설정
+  - 유료 SMS provider 승인 시에만 provider 설정
   - 로컬 .env 작성
 
 ---

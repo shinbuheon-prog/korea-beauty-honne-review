@@ -666,7 +666,7 @@ function openModal(id) {
   if (!r) return;
   const modal = document.getElementById("modal");
   modal.innerHTML = `
-    <button class="close-btn" id="close-btn">×</button>
+    <button class="close-btn" id="close-btn" aria-label="Close">×</button>
     <div class="modal-header">
       <div class="modal-title-block">
         <div class="modal-clinic">${r.clinic}</div>

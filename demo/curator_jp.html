@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="キュレーター キャリブレーション (N=10) — 본음 5段階 + 10項目 + シグナル ラベリング + 一致率自動計算">
+<meta name="description" content="キュレーター キャリブレーション (N=10) — 본음 5段階 + 11項目 + シグナル ラベリング + 一致率自動計算">
 <title>キュレーター キャリブレーション · 韓国美容 本音レビュー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -493,7 +493,7 @@ textarea:focus {
   <div class="header-inner">
     <div>
       <div class="header-title">🔬 キュレーター キャリブレーション</div>
-      <div class="header-sub">framework v1.1 §8 通過基準: AI ↔ GT 一致率 ≥ 70%</div>
+      <div class="header-sub">framework v1.3 デモ subset N=10 · 正式判定は N=15 runner で実施</div>
     </div>
     <div class="header-actions">
       <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
@@ -543,7 +543,7 @@ textarea:focus {
     </div>
 
     <div class="label-section">
-      <div class="label-section-title">③ 10 項目 充実 (チェック)</div>
+      <div class="label-section-title">③ 11 項目 充実 (チェック)</div>
       <div class="items-grid" id="items-area"></div>
     </div>
 
@@ -566,7 +566,7 @@ textarea:focus {
     <div class="score-label">単純一致率 (Simple Agreement)</div>
     <div class="gate-badge" id="gate-badge">—</div>
     <div style="margin-top: 12px; font-size: 12px; color: var(--charcoal-500);">
-      framework v1.1 §8 通過基準: <strong>≥ 70%</strong>
+      デモ subset N=10 参考基準: <strong>≥ 80%</strong> · 正式判定: N=15 中 12 件以上
     </div>
   </div>
 
@@ -605,7 +605,7 @@ const CASES = [
     text: "江南区の◯◯クリニックでウルセラ 300 ショットを受けてきました。総額 150 万ウォン (約 16.5 万円)、追加で麻酔クリーム代 5,000 ウォン。15 分間ピリピリした痛みで、痛みレベル 4 くらい。マイルド麻酔だけだと正直キツかったです。カウンセリングは金先生が 30 分対応してくれて、押し売りは一切なし、リフトアップ以外の追加施術提案もありませんでした。日本語通訳スタッフが常駐していて、麻酔中もずっと付き添ってくれて安心。院内は清潔で静かでした。待ち時間は受付から会計まで合計 90 分、カウンセリング後の麻酔クリーム塗布までの待機が 1 時間長く感じました。回復は 3 日で赤みが引きました。次回も同じクリニックでリピート予定。注意点としては、旅行日程と回復期間が重ならないように事前に余裕を持つことです。",
     meta: { verified: true, proof: "receipt", chars: 287 },
     ctx: { sim_3gram: 0.12, cross_domain_pr: false, same_day_5star: 1 },
-    gt: { grade: 5, signals: ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"], items: 10 } },
+    gt: { grade: 5, signals: ["S5-1", "S5-2", "S5-3", "S4-1", "S4-2", "S4-3", "S4-4", "S4-5"], items: 11 } },
   { id: "cal-002", lang: "ja",
     text: "友人推薦で清潭洞の△△クリニック行きました。ボトックス額 + 眉間で 40 万ウォン (約 4.4 万円)。痛みは注射の刺すような痛みが 2 秒×8 回くらい、トータル痛みレベル 2 でした。朴医師がカウンセリング 20 分、私の希望をしっかり聞いてくれて、無理に他施術を勧めることもなく安心。日本人スタッフが受付に 1 名いて、施術中の医師との会話は通訳が必要でしたが対応 OK。室内は明るくて清潔。待ち時間は受付からトータル 60 分で、施術自体は 10 分ですが施術前の準備で 30 分くらい待ちました。効果は 1 週間後から実感、2 週間で目尻のシワがほぼ消えました。注意点としては、施術後 6 時間は横になれないので予定調整が必要だった点。リピート予定。",
     meta: { verified: true, proof: "reservation_email", chars: 246 },
@@ -630,7 +630,7 @@ const CASES = [
     text: "강남에 ◇◇피부과에서 보톡스 받았는데 효과는 좋은 것 같아요. 가격은 다른 곳보다 비쌌지만 추천받아서 갔어요. 의사 선생님은 친절했지만 시간이 너무 짧아서 좀 아쉬웠어요. 일본어 통역이 있다고 했는데 실제로는 다른 환자를 보고 있어서 거의 도움이 안 됐어요. 대기실은 깔끔했지만 사람이 많아서 시끄러웠어요. 시술 자체는 5 분 정도, 통증은 별거 아니었어요.",
     meta: { verified: false, proof: null, chars: 168 },
     ctx: { sim_3gram: 0.22, cross_domain_pr: false, same_day_5star: 0 },
-    gt: { grade: 3, signals: ["N3-2", "S4-4"], items: 6 } },
+    gt: { grade: 3, signals: ["N3-2", "S4-4"], items: 7 } },
   { id: "cal-007", lang: "ja",
     text: "◯◯クリニックは本当に素晴らしいです! 先生も看護師さんもみんな優しくて、施術もとても丁寧でした。日本語対応も完璧で、まるで日本にいるみたいでした。痛みも全くなく、効果も抜群! 院内も超清潔で、待ち時間も全然なし。価格も納得の値段で、追加料金も一切なし。本当におすすめのクリニックです。絶対みんな行くべき! 私は何度もリピートしてます! 友達にも紹介したいです!",
     meta: { verified: false, proof: null, chars: 188 },
@@ -685,10 +685,10 @@ const SIGNALS = {
   ]
 };
 
-const ITEMS = ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "再訪", "注意点", "待ち時間"];
+const ITEMS = ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "再訪", "注意点", "待ち時間", "待機場所の質"];
 const GRADE_LABELS = { 5: "検証本音", 4: "本音可能性高", 3: "中立", 2: "PR可能性", 1: "PR確定" };
 const PROOF_LABELS = { receipt: "📃 領収書", reservation_email: "📧 予約メール", sns_screenshot: "📱 SNS スクショ" };
-const STORAGE_KEY = "curator_labels_v1";
+const STORAGE_KEY = "curator_labels_v1_3";
 
 // =========================================================================
 // State
@@ -910,11 +910,11 @@ function renderResults() {
   else score.className = "big-score fail";
 
   const gate = document.getElementById("gate-badge");
-  if (pct >= 70) {
-    gate.textContent = "✅ Phase 1 通過ゲート PASS · 本格ラベリング (N=50) 進入可";
+  if (pct >= 80) {
+    gate.textContent = "✅ デモ subset 参考 PASS · 正式 N=15 runner 判定が必要";
     gate.className = "gate-badge pass";
   } else {
-    gate.textContent = "❌ ゲート未達 · framework + p1-3 ガイド再学習推奨";
+    gate.textContent = "❌ デモ subset 参考 未達 · framework + p1-3 ガイド再学習推奨";
     gate.className = "gate-badge fail";
   }
 
@@ -969,14 +969,14 @@ document.getElementById("btn-export").onclick = () => {
   const r = computeResults();
   const payload = {
     timestamp: new Date().toISOString(),
-    framework_version: "v1.1",
-    calibration_version: "N10-v1.0",
+    framework_version: "v1.3",
+    calibration_version: "N10-subset-v1.3",
     summary: {
       simple_agreement_rate: r.rate,
       cohens_kappa_weighted: r.kappa,
       grade_exact_count: r.gradeExact,
       signal_iou_avg: r.sigIouAvg,
-      phase1_gate_pass: r.rate >= 0.7
+      curator_reference_gate_pass: r.rate >= 0.8
     },
     case_details: r.details,
     raw_labels: labels

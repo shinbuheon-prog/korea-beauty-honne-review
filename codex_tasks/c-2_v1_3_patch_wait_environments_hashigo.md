@@ -30,6 +30,7 @@ base C-2 의 8 테이블 마이그레이션이 머지된 이후, **2 신규 테�
 - 인덱스 (visited_at, hashigo_session_id, wait_environment_id)
 - TypeScript 타입 재생성 (supabase gen types)
 - seed 데이터 갱신 (clinics × wait_environments + sample hashigo_sessions)
+- review FK 정합성 검증: `procedure_id`, `wait_environment_id`, `hashigo_session_id` 가 review 의 clinic / author 와 일치
 
 ### 2.2 OUT OF SCOPE
 - `clinic_stats` 테이블 (사전 계산 통계) — 별도 태스크 (v1.4 백로그)
@@ -148,6 +149,11 @@ CREATE INDEX idx_reviews_wait_env ON reviews(wait_environment_id);
 CREATE INDEX idx_reviews_hashigo ON reviews(hashigo_session_id);
 CREATE INDEX idx_reviews_visited_at ON reviews(visited_at);
 
+-- INSERT / UPDATE 시 API 또는 trigger 에서 추가 검증:
+-- 1. procedure_id 가 같은 clinic_id 소속인지
+-- 2. wait_environment_id 가 같은 clinic_id 소속인지
+-- 3. hashigo_session_id 가 같은 author_id 소속인지
+
 -- items_jsonb schema 검증 함수 (11 항목)
 CREATE FUNCTION reviews_items_jsonb_valid(items jsonb) RETURNS boolean AS $$
   SELECT (
@@ -197,16 +203,34 @@ INSERT INTO wait_environments (clinic_id, quality_level, description) VALUES
   ((SELECT id FROM clinics WHERE name_ja = '清潭洞・プライベート系クリニック'), 'L1', '完全個室・院長対応・プライベート完備');
 
 -- hashigo_sessions sample (3 건)
-INSERT INTO hashigo_sessions (author_id, session_date, planned_clinic_count, actual_clinic_count, total_delay_minutes, clinic_visits, outcome) VALUES
-  -- 정상 2 件 はしご
-  ((SELECT id FROM authors LIMIT 1), '2026-06-20', 2, 2, 15, '[
-    {"visit_order": 1, "clinic_id": "...", "planned_at": "10:00", "actual_at": "10:00"},
-    {"visit_order": 2, "clinic_id": "...", "planned_at": "13:00", "actual_at": "13:15"}
-  ]', 'ok'),
-  -- 3 件 plan, 3 件 실행 OK (지연 약간)
-  ((SELECT id FROM authors LIMIT 1), '2026-06-21', 3, 3, 45, '[...]', 'ok'),
-  -- 3 件 plan 이지만 3 件目 캔슬
-  ((SELECT id FROM authors LIMIT 1), '2026-06-22', 3, 2, 120, '[...]', 'partial_cancel');
+-- prerequisite: auth.users 와 연결된 dev author fixture 1 건 이상 필요
+WITH seed AS (
+  SELECT
+    (SELECT id FROM authors ORDER BY created_at LIMIT 1) AS author_id,
+    (SELECT id FROM clinics WHERE name_ja = '江南区・スキンクリニック') AS clinic_1,
+    (SELECT id FROM clinics WHERE name_ja = '清潭洞・美容皮膚科') AS clinic_2,
+    (SELECT id FROM clinics WHERE name_ja = '明洞・観光客 向けクリニック') AS clinic_3
+)
+INSERT INTO hashigo_sessions
+  (author_id, session_date, planned_clinic_count, actual_clinic_count, total_delay_minutes, clinic_visits, outcome)
+SELECT author_id, '2026-06-20', 2, 2, 15,
+  jsonb_build_array(
+    jsonb_build_object('visit_order', 1, 'clinic_id', clinic_1, 'planned_at', '10:00', 'actual_at', '10:00'),
+    jsonb_build_object('visit_order', 2, 'clinic_id', clinic_2, 'planned_at', '13:00', 'actual_at', '13:15')
+  ), 'ok' FROM seed
+UNION ALL
+SELECT author_id, '2026-06-21', 3, 3, 45,
+  jsonb_build_array(
+    jsonb_build_object('visit_order', 1, 'clinic_id', clinic_1, 'planned_at', '10:00', 'actual_at', '10:10'),
+    jsonb_build_object('visit_order', 2, 'clinic_id', clinic_2, 'planned_at', '13:00', 'actual_at', '13:20'),
+    jsonb_build_object('visit_order', 3, 'clinic_id', clinic_3, 'planned_at', '17:00', 'actual_at', '17:45')
+  ), 'ok' FROM seed
+UNION ALL
+SELECT author_id, '2026-06-22', 3, 2, 120,
+  jsonb_build_array(
+    jsonb_build_object('visit_order', 1, 'clinic_id', clinic_1, 'planned_at', '10:00', 'actual_at', '10:40'),
+    jsonb_build_object('visit_order', 2, 'clinic_id', clinic_2, 'planned_at', '13:00', 'actual_at', '15:00')
+  ), 'partial_cancel' FROM seed;
 ```
 
 ---
@@ -219,8 +243,8 @@ INSERT INTO hashigo_sessions (author_id, session_date, planned_clinic_count, act
 SELECT
   c.name_ja,
   COUNT(r.id) AS review_count,
-  AVG((r.items_jsonb->'wait_time'->>'total_minutes')::int) AS avg_wait_min,
-  AVG((r.items_jsonb->'wait_time'->>'total_minutes')::int * wait_env_pain_score(we.quality_level)) AS avg_suffering
+  AVG((r.items_jsonb->'wait_time'->'value'->>'total_minutes')::int) AS avg_wait_min,
+  AVG((r.items_jsonb->'wait_time'->'value'->>'total_minutes')::int * wait_env_pain_score(we.quality_level)) AS avg_suffering
 FROM clinics c
 JOIN reviews r ON r.clinic_id = c.id AND r.status = 'published'
 LEFT JOIN wait_environments we ON we.id = r.wait_environment_id
@@ -250,7 +274,7 @@ SELECT
   c.name_ja,
   EXTRACT(DOW FROM r.visited_at) AS weekday,
   EXTRACT(HOUR FROM r.visited_at) AS hour,
-  AVG((r.items_jsonb->'wait_time'->>'total_minutes')::int) AS avg_wait
+  AVG((r.items_jsonb->'wait_time'->'value'->>'total_minutes')::int) AS avg_wait
 FROM reviews r
 JOIN clinics c ON c.id = r.clinic_id
 WHERE r.visited_at IS NOT NULL
@@ -266,6 +290,7 @@ ORDER BY c.id, weekday, hour;
 - [ ] 3 마이그레이션 SQL 모두 로컬 + Supabase 프로젝트 적용 성공
 - [ ] wait_environments 7 seed + hashigo_sessions 3 sample INSERT OK
 - [ ] reviews.items_jsonb 검증 함수 동작 (11 항목 schema 확인)
+- [ ] review FK 정합성 검증: 다른 clinic 의 wait_environment / procedure, 다른 author 의 hashigo_session 연결 차단
 - [ ] filled_count CHECK 0-11 확장
 - [ ] RLS: hashigo_sessions 미인증 SELECT 차단 + 본인 외 INSERT 차단
 - [ ] TypeScript 타입 자동 재생성 + lib/supabase/types.ts 갱신

@@ -513,7 +513,7 @@ function generateInsights(clinic) {
     💡 <strong>${clinic.name} の 待ち時間 パターン</strong><br>
     最短: <strong>${min} 分</strong> (${WEEKDAYS[minPos.d]} ${TIME_SLOTS[minPos.t]}) /
     最長: <strong>${max} 分</strong> (${WEEKDAYS[maxPos.d]} ${TIME_SLOTS[maxPos.t]}) /
-    平均: <strong>${avg} 分</strong><br>
+    ヒートマップ推計平均: <strong>${avg} 分</strong><br>
     平日 平均 ${weekdayAvg} 분 vs 週末 平均 ${weekendAvg} 분 = <strong>週末は 平日の ${ratio} 倍</strong>
     ${ratio >= 1.5 ? ' ⚠️ 週末を 避けるのが ベター' : (ratio >= 1.2 ? ' 🤔 週末は 多少 混む' : ' ✨ 曜日 影響 少なめ')}
   `;
@@ -565,9 +565,9 @@ function renderHeatmaps() {
         <div class="hm-header">
           <div class="hm-title-block">
             <div class="hm-clinic-name">${c.name}</div>
-            <div class="hm-clinic-meta">📍 ${c.area} · 平均 ${c.avg_wait} 分 · ${c.wait_environment}</div>
+            <div class="hm-clinic-meta">📍 ${c.area} · 全レビュー平均 ${c.avg_wait} 分 · ${c.wait_environment}</div>
           </div>
-          <button class="hm-close-btn" data-remove="${id}">×</button>
+          <button class="hm-close-btn" data-remove="${id}" aria-label="${c.name} を比較から削除">×</button>
         </div>
         <div class="hm-grid">${cellsHtml.join("")}</div>
         <div class="legend">

@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="キュレーター キャリブレーション (正式 N=15) — 본음 5段階 + 11項目 + シグナル ラベリング + 一致率自動計算">
+<title>キュレーター キャリブレーション · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-700);
+  line-height: 1.65;
+  font-size: 14px;
+}
+button { font-family: inherit; cursor: pointer; }
+
+/* === Header === */
+.app-header {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 60%, var(--mint-100) 100%);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--mint-100);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.header-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+}
+.header-sub {
+  font-size: 11px;
+  color: var(--mint-800);
+  font-weight: 600;
+}
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* === Progress === */
+.progress-bar {
+  width: 200px;
+  height: 8px;
+  background: var(--mint-100);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint-400), var(--mint-600));
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+.progress-text {
+  font-size: 12px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+}
+
+/* === Buttons === */
+.btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: var(--mint-600);
+  color: white;
+}
+.btn-primary:hover { background: var(--mint-800); }
+.btn-primary:disabled { background: var(--charcoal-300); cursor: not-allowed; }
+.btn-secondary {
+  background: white;
+  color: var(--charcoal-700);
+  border: 1.5px solid var(--mint-200);
+}
+.btn-secondary:hover { background: var(--mint-50); }
+.btn-danger {
+  background: var(--red-light);
+  color: var(--red);
+  border: 1.5px solid var(--red);
+}
+
+/* === Layout === */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 24px auto;
+  padding: 0 24px 60px;
+}
+.col-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.col-header {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint-800);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--mint-100);
+}
+
+/* === Review display === */
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.case-id {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mint-800);
+  background: var(--mint-50);
+  padding: 4px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.06em;
+}
+.case-nav { display: flex; gap: 4px; }
+.lang-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  background: var(--warm-gray);
+  color: var(--charcoal-500);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.review-text {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--charcoal-700);
+  padding: 14px 16px;
+  background: var(--warm-gray);
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.review-meta {
+  font-size: 11px;
+  color: var(--charcoal-500);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 12px;
+  background: var(--mint-50);
+  border-radius: var(--radius-sm);
+}
+.review-meta strong {
+  color: var(--charcoal-900);
+  font-weight: 700;
+}
+.context-section {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--gold-light);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+}
+.context-section strong { color: #B8881A; }
+
+/* === Labeling form === */
+.label-section {
+  margin-bottom: 18px;
+}
+.label-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--charcoal-700);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.label-section-title .req { color: #C44536; }
+
+/* Grade selector */
+.grade-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.grade-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--warm-gray);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.grade-opt:hover { background: var(--mint-50); }
+.grade-opt input { display: none; }
+.grade-opt .stars {
+  font-size: 14px;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  min-width: 90px;
+}
+.grade-opt .label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--charcoal-700);
+}
+.grade-opt input:checked ~ * { color: white; }
+.grade-5 { color: var(--mint-800); }
+.grade-4 { color: var(--mint-600); }
+.grade-3 { color: var(--charcoal-500); }
+.grade-2 { color: var(--gold); }
+.grade-1 { color: var(--red); }
+.grade-opt input:checked + .stars + .label { color: white; }
+.grade-opt:has(input:checked) {
+  border-color: var(--mint-400);
+}
+.grade-opt:has(input[value="5"]:checked) { background: var(--mint-600); color: white; }
+.grade-opt:has(input[value="4"]:checked) { background: var(--mint-400); color: white; }
+.grade-opt:has(input[value="3"]:checked) { background: var(--charcoal-500); color: white; }
+.grade-opt:has(input[value="2"]:checked) { background: var(--gold); color: white; }
+.grade-opt:has(input[value="1"]:checked) { background: var(--red); color: white; }
+.grade-opt:has(input:checked) .stars,
+.grade-opt:has(input:checked) .label { color: white !important; }
+
+/* Signal checkboxes */
+.signals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+.signal-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--warm-gray);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.signal-check:hover { background: var(--mint-50); }
+.signal-check input { width: 14px; height: 14px; accent-color: var(--mint-600); }
+.signal-check.s5 { border-left: 3px solid var(--mint-600); }
+.signal-check.s4 { border-left: 3px solid var(--mint-400); }
+.signal-check.n3 { border-left: 3px solid var(--charcoal-500); }
+.signal-check.p2 { border-left: 3px solid var(--gold); }
+.signal-check.p1 { border-left: 3px solid var(--red); }
+.signal-id { font-weight: 700; color: var(--charcoal-900); }
+.signal-desc { color: var(--charcoal-500); font-size: 10px; }
+
+.signals-group {
+  margin-bottom: 10px;
+}
+.signals-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--charcoal-500);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+/* Items checkboxes */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+.item-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--warm-gray);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.item-check:hover { background: var(--mint-50); }
+.item-check input { width: 14px; height: 14px; accent-color: var(--mint-600); }
+.item-check input:checked ~ .item-name { color: var(--mint-800); font-weight: 700; }
+
+textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--charcoal-900);
+  background: var(--warm-gray);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.6;
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--mint-400);
+  background: white;
+}
+
+/* === Navigation footer === */
+.case-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mint-100);
+}
+
+/* === Result page === */
+.result-page {
+  display: none;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 24px 60px;
+}
+.result-page.show { display: block; }
+.result-hero {
+  text-align: center;
+  padding: 36px 24px;
+  background: linear-gradient(135deg, var(--mint-50), var(--warm-white), var(--mint-100));
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+}
+.big-score {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--mint-600);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.big-score.warn { color: var(--gold); }
+.big-score.fail { color: var(--red); }
+.score-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--charcoal-700);
+}
+.gate-badge {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.gate-badge.pass { background: var(--mint-100); color: var(--mint-800); }
+.gate-badge.fail { background: var(--red-light); color: var(--red); }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.metric-card {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+}
+.metric-value {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  margin-bottom: 4px;
+}
+.metric-label {
+  font-size: 11px;
+  color: var(--charcoal-500);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cases-table {
+  background: white;
+  border: 1.5px solid var(--mint-100);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.cases-table-header {
+  padding: 14px 18px;
+  background: var(--mint-50);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint-800);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--mint-100);
+}
+.case-row {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--mint-100);
+  display: grid;
+  grid-template-columns: 80px 100px 100px 1fr;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+}
+.case-row:last-child { border-bottom: none; }
+.case-row .match-icon {
+  font-size: 18px;
+  text-align: center;
+}
+.case-row .match-icon.match { color: var(--mint-600); }
+.case-row .match-icon.miss { color: var(--red); }
+.case-row .ai-vs-gt {
+  font-size: 11px;
+  color: var(--charcoal-500);
+}
+.case-row .case-id-small {
+  font-weight: 700;
+  color: var(--charcoal-900);
+}
+.case-row .stars-small {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: -0.05em;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+  .case-row { grid-template-columns: 1fr; gap: 4px; }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .progress-bar { width: 100px; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">🔬 キュレーター キャリブレーション</div>
+      <div class="header-sub">framework v1.3 正式 N=15 runner · キュレーター ブラインド判定</div>
+    </div>
+    <div class="header-actions">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
+      <div class="progress-text" id="progress-text">0 / 10</div>
+      <button class="btn btn-secondary" id="btn-reset">リセット</button>
+      <button class="btn btn-primary" id="btn-finalize" disabled>結果を見る</button>
+    </div>
+  </div>
+</header>
+
+<main class="split" id="labeling-page">
+
+  <section class="col-card">
+    <div class="col-header">📝 レビュー本文</div>
+    <div class="review-header">
+      <div>
+        <span class="case-id" id="case-id">cal-001</span>
+        <span class="lang-badge" id="case-lang" style="margin-left: 4px;">JP</span>
+      </div>
+      <div class="case-nav">
+        <button class="btn btn-secondary" id="btn-prev">← 前</button>
+        <button class="btn btn-secondary" id="btn-next">次 →</button>
+      </div>
+    </div>
+    <div class="review-text" id="review-text"></div>
+    <div class="review-meta" id="review-meta"></div>
+    <div class="context-section" id="context-section" hidden></div>
+  </section>
+
+  <section class="col-card">
+    <div class="col-header">⚖️ あなたのラベリング</div>
+
+    <div class="label-section">
+      <div class="label-section-title">① 等級 <span class="req">*</span></div>
+      <div class="grade-options" id="grade-options">
+        <label class="grade-opt"><input type="radio" name="grade" value="5"><span class="stars grade-5">⭐⭐⭐⭐⭐</span><span class="label">検証本音</span></label>
+        <label class="grade-opt"><input type="radio" name="grade" value="4"><span class="stars grade-4">⭐⭐⭐⭐</span><span class="label">本音可能性高</span></label>
+        <label class="grade-opt"><input type="radio" name="grade" value="3"><span class="stars grade-3">⭐⭐⭐</span><span class="label">中立</span></label>
+        <label class="grade-opt"><input type="radio" name="grade" value="2"><span class="stars grade-2">⭐⭐</span><span class="label">PR可能性</span></label>
+        <label class="grade-opt"><input type="radio" name="grade" value="1"><span class="stars grade-1">⭐</span><span class="label">PR確定</span></label>
+      </div>
+    </div>
+
+    <div class="label-section">
+      <div class="label-section-title">② 適用シグナル (複数選択 OK)</div>
+      <div id="signals-area"></div>
+    </div>
+
+    <div class="label-section">
+      <div class="label-section-title">③ 11 項目 充実 (チェック)</div>
+      <div class="items-grid" id="items-area"></div>
+    </div>
+
+    <div class="label-section">
+      <div class="label-section-title">④ コメント <span class="opt" style="font-weight: 400; color: var(--charcoal-300);">(任意)</span></div>
+      <textarea id="comment" placeholder="判定根拠 / 迷った点 / framework との 不一致 など"></textarea>
+    </div>
+
+    <div class="case-nav-footer">
+      <button class="btn btn-secondary" id="btn-skip">未確定で次へ</button>
+      <button class="btn btn-primary" id="btn-save-next">確定して次へ →</button>
+    </div>
+  </section>
+</main>
+
+<!-- === Result page === -->
+<div class="result-page" id="result-page">
+  <div class="result-hero">
+    <div class="big-score" id="big-score">—</div>
+    <div class="score-label">単純一致率 (Simple Agreement)</div>
+    <div class="gate-badge" id="gate-badge">—</div>
+    <div style="margin-top: 12px; font-size: 12px; color: var(--charcoal-500);">
+      正式 N=15 判定基準: <strong>≥ 80%</strong> · 15 件中 12 件以上
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-value" id="metric-kappa">—</div>
+      <div class="metric-label">Cohen's κ (重み付け)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" id="metric-grade-exact">— / 10</div>
+      <div class="metric-label">等級 完全一致</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" id="metric-signal-iou">—</div>
+      <div class="metric-label">シグナル 平均 IoU</div>
+    </div>
+  </div>
+
+  <div class="cases-table">
+    <div class="cases-table-header">📋 ケース別 詳細</div>
+    <div id="cases-detail"></div>
+  </div>
+
+  <div class="actions-row">
+    <button class="btn btn-secondary" id="btn-back">← 戻って修正</button>
+    <button class="btn btn-primary" id="btn-export">📥 結果 JSON ダウンロード</button>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// Formal N15 calibration data + ground truth (generated by scripts/build_curator_n15.py)
+// =========================================================================
+const CASES = [
+  {
+    "id": "cal-001",
+    "lang": "ja",
+    "text": "江南区の◯◯クリニックでウルセラ300ショットを受けてきました。総額150万ウォン (約16.5万円)、追加で麻酔クリーム代5,000ウォン。15分間ピリピリした痛みで、痛みレベル4くらい。マイルド麻酔だけだと正直キツかったです。カウンセリングは金先生が30分対応してくれて、押し売りは一切なし、リフトアップ以外の追加施術提案もありませんでした。日本語通訳スタッフが常駐していて、麻酔中もずっと付き添ってくれて安心。院内は清潔で静かでした。待ち時間は受付から会計まで合計90分、カウンセリング後の麻酔クリーム塗布までの待機が1時間長く感じました。回復は3日で赤みが引きました。次回も同じクリニックでリピート予定。注意点としては、旅行日程と回復期間が重ならないように事前に余裕を持つことです。",
+    "meta": {
+      "verified": true,
+      "proof": "receipt",
+      "chars": 287
+    },
+    "ctx": {
+      "sim_3gram": 0.12,
+      "cross_domain_pr": false,
+      "same_day_5star": 1
+    },
+    "gt": {
+      "grade": 5,
+      "signals": [
+        "S5-1",
+        "S5-2",
+        "S5-3",
+        "S4-1",
+        "S4-2",
+        "S4-3",
+        "S4-4",
+        "S4-5"
+      ],
+      "items": 11
+    }
+  },
+  {
+    "id": "cal-002",
+    "lang": "ja",
+    "text": "친구 추천으로 清潭洞의 △△クリニック行きました。ボトックス額 + 眉間で40万ウォン(約4.4万円)。痛みは注射の刺すような痛みが 2 秒×8 回くらい、トータル痛みレベル 2 でした。朴医師がカウンセリング 20 分、私の希望をしっかり聞いてくれて、無理に他施術を勧めることもなく安心。日本人スタッフが受付に 1 名いて、施術中の医師との会話は通訳が必要でしたが対応 OK。室内は明るくて清潔。待ち時間は受付からトータル 60 分で、施術自体は10分ですが施術前の準備で 30 分くらい待ちました。効果は 1 週間後から実感、2 週間で目尻のシワがほぼ消えました。注意点としては、施術後 6 時間は横になれないので予定調整が必要だった点。リピート予定。",
+    "meta": {
+      "verified": true,
+      "proof": "reservation_email",
+      "chars": 246
+    },
+    "ctx": {
+      "sim_3gram": 0.18,
+      "cross_domain_pr": false,
+      "same_day_5star": 0
+    },
+    "gt": {
+      "grade": 5,
+      "signals": [
+        "S5-1",
+        "S5-2",
+        "S5-3",
+        "S4-1",
+        "S4-2",
+        "S4-3",
+        "S4-4",
+        "S4-5"
+      ],
+      "items": 10
+    }
+  },
+  {
+    "id": "cal-003",
+    "lang": "ja",
+    "text": "ハイフ受けてきました。江南区の某クリニックです。120万ウォンくらい(正確な金額は領収書見返したらわかります)。痛みは耐えられる範囲、でも頬骨のあたりは結構痛かったです。カウンセリングは韓国人のお姉さんが翻訳アプリで30分くらい、医師ともう少し話したかった。施術後の説明はわかりやすかったです。日本語対応は通訳アプリベースで、ちょっと不安は残りました。待ち時間は2時間半くらい、特にカウンセリング後の待ちが長くてお腹空きました。効果は5日後から実感、まだリフトアップは続いてる感じ。",
+    "meta": {
+      "verified": true,
+      "proof": "sns_screenshot",
+      "chars": 211
+    },
+    "ctx": {
+      "sim_3gram": 0.21,
+      "cross_domain_pr": false,
+      "same_day_5star": 0
+    },
+    "gt": {
+      "grade": 4,
+      "signals": [
+        "S5-1",
+        "S5-2",
+        "S4-2",
+        "S4-3",
+        "S4-4",
+        "S4-5"
+      ],
+      "items": 8
+    }
+  },
+  {
+    "id": "cal-004",
+    "lang": "ko",
+    "text": "清潭洞의 ○○피부과에서 스킨부스터 (リジュラン) 받았어요. 35만원, 추가비용 없음. 4분 정도 따끔거리는 통증, 마취 안 했지만 견딜만 했어요. 상담은 박선생님이 15분 정도, 친절했고 푸시 영업도 없었어요. 한국어로 진행, 일본어 대응은 없었지만 통역 앱으로 문제없었어요. 청결한 분위기. 대기 시간은 도착해서 30분, 효율적이었어요. 회복은 당일 저녁부터 정상생활 가능. 재방문 예정. 주의점은 시술 후 1시간은 화장 자제.",
+    "meta": {
+      "verified": false,
+      "proof": null,
+      "chars": 186
+    },
+    "ctx": {
+      "sim_3gram": 0.15,
+      "cross_domain_pr": false,
+      "same_day_5star": 0
+    },
+    "gt": {
+      "grade": 4,
+      "signals": [
+        "S4-1",
+        "S4-2",
+        "S4-3",
+        "S4-5"
+      ],
+      "items": 10
+    }
+  },
+  {
+    "id": "cal-005",
+    "lang": "ja",
+    "text": "ボトックス受けに行ってきました。良かったです。値段は普通で痛みも我慢できるレベル。先生は親切でした。日本語も少し通じます。雰囲気もいい。また行きたいです。",
+    "meta": {
+      "verified": false,
+      "proof": null,
+      "chars": 78
+    },
+    "ctx": {
+      "sim_3gram": 0.32,
+      "cross_domain_pr": false,
+      "same_day_5star": 1
+    },
+    "gt": {
+      "grade": 3,
+      "signals": [
+        "N3-1",
+        "N3-3"
+      ],
+      "items": 5
+    }
+  },
+  {
+    "id": "cal-006",
+    "lang": "ko",
+    "text": "강남에 ◇◇피부과에서 보톡스 받았는데 효과는 좋은 것 같아요. 가격은 다른 곳보다 비쌌지만 추천받아서 갔어요. 의사 선생님은 친절했지만 시간이 너무 짧아서 좀 아쉬웠어요. 일본어 통역이 있다고 했는데 실제로는 다른 환자를 보고 있어서 거의 도움이 안 됐어요. 대기실은 깔끔했지만 사람이 많아서 시끄러웠어요. 시술 자체는 5분 정도, 통증은 별거 아니었어요.",
+    "meta": {
+      "verified": false,
+      "proof": null,
+      "chars": 168
+    },
+    "ctx": {
+      "sim_3gram": 0.22,
+      "cross_domain_pr": false,
+      "same_day_5star": 0
+    },
+    "gt": {
+      "grade": 3,
+      "signals": [
+        "N3-2",
+        "S4-4"
+      ],
+      "items": 7
+    }
+  },
+  {
+    "id": "cal-007",
+    "lang": "ja",
+    "text": "○○クリニックは本当に素晴らしいです! 先生も看護師さんもみんな優しくて、施術もとても丁寧でした。日本語対応も完璧で、まるで日本にいるみたいでした。痛みも全くなく、効果も抜群! 院内も超清潔で、待ち時間も全然なし。価格も納得の値段で、追加料金も一切なし。本当におすすめのクリニックです。絶対みんな行くべき! 私は何度もリピートしてます! 友達にも紹介したいです!",
+    "meta": {
+      "verified": false,
+      "proof": null,
+      "chars": 188
+    },
+    "ctx": {
+      "sim_3gram": 0.68,
+      "cross_domain_pr": false,
+      "same_day_5star": 3
+    },
+    "gt": {
+      "grade": 2,
+      "signals": [
+        "P2-1",
+        "P2-2",
+        "P2-3",
+        "P2-4",
+        "P2-5"
+      ],
+      "items": 4
+    }
+  },
+  {
+    "id": "cal-008",
+    "lang": "ja",
+    "text": "おすすめのクリニックです! 先生も施術も最高でした。痛みもなくて、効果も素晴らしいです。絶対みんなに勧めたい!",
+    "meta": {
+      "verified": false,
+      "proof": null,
+      "chars": 56
+    },
+    "ctx": {
+      "sim_3gram": 0.74,
+      "cross_domain_pr": false,
+      "same_day_5star": 2
+    },
+    "gt": {
+      "grade": 2,
+      "signals": [
+        "N3-1",
+        "P2-1",
+        "P2-2",
+        "P2-3",
+        "P2-4"
+      ],
+      "items": 1
+    }
+  },
+  {
+    "id": "cal-009",
+    "lang": "ja",
+    "text": "韓国美容なら絶対○○クリニックです! 私はここで5回以上施術受けてますが、毎回完璧! 先生は神! 韓国一の名医! 価格も他より圧倒的に安い! みなさんも絶対行ってください! 後悔しません! 私は明洞、江南、清潭、弘大、全部のクリニック行きましたが、ここが一番! 強く推薦します! 今日も友達3人連れて行きました!",
+    "meta": {
+      "verified": false,
+      "proof": null,
+      "chars": 162
+    },
+    "ctx": {
+      "sim_3gram": 0.55,
+      "cross_domain_pr": true,
+      "same_day_5star": 5
+    },
+    "gt": {
+      "grade": 1,
+      "signals": [
+        "P1-1",
+        "P1-2",
+        "P2-1",
+        "P2-2",
+        "P2-3",
+        "P2-4",
+        "P2-5"
+      ],
+      "items": 2
+    }
+  },
+  {
+    "id": "cal-010",
+    "lang": "ja",
+    "text": "○○病院、心からお勧めします。私は美容ライターとして10年以上韓国美容を取材してきましたが、こちらは技術・サービスともに最高峰です。日本人スタッフ常駐で安心、医師も日本の医師免許保持者。価格は良心的、施術後のアフターケアも充実。本当に素敵な病院です。私の推薦で行かれる方は私の名前を伝えてください、5%割引が適用されます。",
+    "meta": {
+      "verified": false,
+      "proof": null,
+      "chars": 168
+    },
+    "ctx": {
+      "sim_3gram": 0.41,
+      "cross_domain_pr": false,
+      "same_day_5star": 1
+    },
+    "gt": {
+      "grade": 1,
+      "signals": [
+        "P1-3",
+        "P2-2",
+        "P2-3",
+        "P2-4"
+      ],
+      "items": 3
+    }
+  },
+  {
+    "id": "cal-011",
+    "lang": "ja",
+    "text": "江南区の◯◯プライベートクリニックでウルセラ 400 ショットを受けてきました。総額 180 万ウォン (約 19.8 万円)、麻酔クリーム代 8,000 ウォン。完全個室で フラットベッド + 充電 OK + Wi-Fi 完備の 静寂な空間で 待機 60 分。痛みは 20 分間ピリピリ、痛みレベル 4。クリーム麻酔 + 局所注射麻酔で後半は落ち着いた。カウンセリングは 田中先生 (日本人医師) が 40 分対応、押し売り 一切 なし。日本語 完璧で 安心。待ち時間は 受付から会計まで 合計 90 分、内 待機が 60 分。回復は 2 日で赤みが引いた。再訪予定。注意点: 個室予約は 早めに必要。",
+    "meta": {
+      "verified": true,
+      "proof": "receipt",
+      "chars": 298
+    },
+    "ctx": {
+      "sim_3gram": 0.15,
+      "cross_domain_pr": false,
+      "same_day_5star": 1
+    },
+    "gt": {
+      "grade": 5,
+      "signals": [
+        "S5-1",
+        "S5-2",
+        "S5-3",
+        "S4-1",
+        "S4-2",
+        "S4-3",
+        "S4-4",
+        "S4-5"
+      ],
+      "items": 11
+    }
+  },
+  {
+    "id": "cal-012",
+    "lang": "ja",
+    "text": "清潭洞の△△美容皮膚科でハイフを受けました。価格 130 万ウォン (約 14.3 万円)。大部屋でカーテン区切りの相談室で 90 分待機。隣のカーテンから他の患者さんの声が ずっと聞こえる中、視覚的にはプライベートだが 音的には完全に open。痛みは 15 分間ピリピリ、痛みレベル 3。カウンセリングは 韓国人医師 + 通訳が 25 分。日本語 通訳 OK だが「隣の声」が気になって集中できなかった。回復 4 日。注意点: 集中したい方は 個室 のあるクリニックを 選択することを推奨。",
+    "meta": {
+      "verified": true,
+      "proof": "reservation_email",
+      "chars": 268
+    },
+    "ctx": {
+      "sim_3gram": 0.18,
+      "cross_domain_pr": false,
+      "same_day_5star": 0
+    },
+    "gt": {
+      "grade": 5,
+      "signals": [
+        "S5-1",
+        "S5-2",
+        "S5-3",
+        "S4-1",
+        "S4-2",
+        "S4-3",
+        "S4-4",
+        "S4-5"
+      ],
+      "items": 11
+    }
+  },
+  {
+    "id": "cal-013",
+    "lang": "ja",
+    "text": "弘大エリアの□□美容皮膚科でスキンブースター。50 万ウォン (約 5.5 万円)。50 人以上が待機する 大ホール、仕切りなし、電車のような騒音と他人の声で 体感では 待機時間が 2 時間以上感じた (実際は 100 分)。痛みは 注射時 ピリピリ、痛みレベル 3。カウンセリングは 翻訳アプリ で 韓国人 看護師 と 15 分。医師との 直接 やり取り なし。効果は 5 日後から実感。注意点: ノイズキャンセル イヤホン 持参推奨、食事·飲み物 持参 推奨。",
+    "meta": {
+      "verified": true,
+      "proof": "sns_screenshot",
+      "chars": 256
+    },
+    "ctx": {
+      "sim_3gram": 0.22,
+      "cross_domain_pr": false,
+      "same_day_5star": 0
+    },
+    "gt": {
+      "grade": 4,
+      "signals": [
+        "S5-1",
+        "S5-2",
+        "S4-1",
+        "S4-2",
+        "S4-3",
+        "S4-4",
+        "S4-5"
+      ],
+      "items": 10
+    }
+  },
+  {
+    "id": "cal-014",
+    "lang": "ja",
+    "text": "旅行 3 日目、江南エリアで 1 日 3 件ハシゴしました。午前 10 時 → 江南区·スキンクリニック でボトックス (40 万ウォン)。午後 13 時 → 清潭洞·美容皮膚科 でスキンブースター (35 万ウォン)。午後 17 時 → 狎鴎亭·整形外科 で カウンセリングのみ (3 万ウォン)。2 件目の終了が予定より 30 分遅れたので、3 件目は カウンセリングのみに変更。全体で 9 時間、ホテル到着は 19 時。全部の場所で 個室待機 (L1) で 苦痛 少なめ。来年も同じ 3 件 はしご 予定。注意点: 3 件目は キャンセルしやすい 種類 にしておくと安心。",
+    "meta": {
+      "verified": true,
+      "proof": "receipt",
+      "chars": 287
+    },
+    "ctx": {
+      "sim_3gram": 0.1,
+      "cross_domain_pr": false,
+      "same_day_5star": 0
+    },
+    "gt": {
+      "grade": 5,
+      "signals": [
+        "S5-1",
+        "S5-2",
+        "S5-3",
+        "S4-1",
+        "S4-2",
+        "S4-3",
+        "S4-4",
+        "S4-5"
+      ],
+      "items": 11
+    }
+  },
+  {
+    "id": "cal-015",
+    "lang": "ja",
+    "text": "土曜 (2026 年 6 月 7 日) 14 時に予約した 清潭洞·プライベート系クリニック で リジュラン。30 万ウォン (約 3.3 万円)。予約 時間 ぴったりに 受付終了、待機 25 分 (完全個室·フラット)。痛みは 4 分間 ピリピリ、レベル 2。院長 (日本語 OK) が直接 20 分のカウンセリング。押し売り なし。院長 日本語可能で 質問も全部解決。完全個室で 静寂な空間。回復 当日 帰宅後 1 時間 で メイク OK。注意点: 1 時間 外出自制。再訪予定。過去の経験では 土曜 14 時頃が 最も空いてた。",
+    "meta": {
+      "verified": true,
+      "proof": "receipt",
+      "chars": 265
+    },
+    "ctx": {
+      "sim_3gram": 0.12,
+      "cross_domain_pr": false,
+      "same_day_5star": 0
+    },
+    "gt": {
+      "grade": 5,
+      "signals": [
+        "S5-1",
+        "S5-2",
+        "S5-3",
+        "S4-1",
+        "S4-2",
+        "S4-3",
+        "S4-4",
+        "S4-5"
+      ],
+      "items": 11
+    }
+  }
+];
+
+const SIGNALS = {
+  s5: [
+    { id: "S5-1", desc: "本人確認 (OAuth + 電話)" },
+    { id: "S5-2", desc: "取引証明 (領収書/予約/SNS)" },
+    { id: "S5-3", desc: "テキスト信号 ≥ 4" }
+  ],
+  s4: [
+    { id: "S4-1", desc: "具体金額" },
+    { id: "S4-2", desc: "1 人称痛み" },
+    { id: "S4-3", desc: "相談ディテール" },
+    { id: "S4-4", desc: "否定情報含む" },
+    { id: "S4-5", desc: "文構造多様性" }
+  ],
+  n3: [
+    { id: "N3-1", desc: "情報不足 (<100 字)" },
+    { id: "N3-2", desc: "信号衝突" },
+    { id: "N3-3", desc: "メタ不充分" }
+  ],
+  p2: [
+    { id: "P2-1", desc: "N-gram 類似" },
+    { id: "P2-2", desc: "賞賛一方向" },
+    { id: "P2-3", desc: "定量情報不在" },
+    { id: "P2-4", desc: "推薦動詞過剰" },
+    { id: "P2-5", desc: "同日多重 5★" }
+  ],
+  p1: [
+    { id: "P1-1", desc: "職員疑い" },
+    { id: "P1-2", desc: "クロスドメイン PR" },
+    { id: "P1-3", desc: "広告表記欠落" }
+  ]
+};
+
+const ITEMS = ["施術名", "価格", "痛み", "相談", "日本語対応", "雰囲気", "回復", "再訪", "注意点", "待ち時間", "待機場所の質"];
+const GRADE_LABELS = { 5: "検証本音", 4: "本音可能性高", 3: "中立", 2: "PR可能性", 1: "PR確定" };
+const PROOF_LABELS = { receipt: "📃 領収書", reservation_email: "📧 予約メール", sns_screenshot: "📱 SNS スクショ" };
+const STORAGE_KEY = "curator_labels_v1_3_n15";
+
+// =========================================================================
+// State
+// =========================================================================
+let labels = loadLabels();
+let currentIdx = 0;
+
+function loadLabels() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch (_) { return {}; }
+}
+function saveLabels() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(labels));
+}
+
+// =========================================================================
+// Signal area
+// =========================================================================
+function renderSignalArea() {
+  const area = document.getElementById("signals-area");
+  area.innerHTML = "";
+  for (const [group, items] of Object.entries(SIGNALS)) {
+    const div = document.createElement("div");
+    div.className = "signals-group";
+    div.innerHTML = `<div class="signals-group-title">${group.toUpperCase()} 系列</div>
+      <div class="signals-grid">
+        ${items.map(s => `
+          <label class="signal-check ${group}">
+            <input type="checkbox" data-signal="${s.id}">
+            <span class="signal-id">${s.id}</span>
+            <span class="signal-desc">${s.desc}</span>
+          </label>
+        `).join("")}
+      </div>`;
+    area.appendChild(div);
+  }
+}
+
+// =========================================================================
+// Items area
+// =========================================================================
+function renderItemsArea() {
+  const area = document.getElementById("items-area");
+  area.innerHTML = ITEMS.map(item => `
+    <label class="item-check">
+      <input type="checkbox" data-item="${item}">
+      <span class="item-name">${item}</span>
+    </label>
+  `).join("");
+}
+
+// =========================================================================
+// Case rendering
+// =========================================================================
+function renderCase() {
+  const c = CASES[currentIdx];
+  document.getElementById("case-id").textContent = c.id;
+  document.getElementById("case-lang").textContent = c.lang.toUpperCase();
+  document.getElementById("review-text").textContent = c.text;
+  const proofTxt = c.meta.proof ? PROOF_LABELS[c.meta.proof] || c.meta.proof : "—";
+  document.getElementById("review-meta").innerHTML = `
+    <span>👤 本人認証: <strong>${c.meta.verified ? "✅ あり" : "❌ なし"}</strong></span>
+    <span>📃 取引証明: <strong>${proofTxt}</strong></span>
+    <span>📏 文字数: <strong>${c.meta.chars}</strong> 字</span>
+    <span>${c.meta.chars < 100 ? '⚠️ <strong>3 行未満</strong>' : '✓ <strong>3 行以上</strong>'}</span>
+  `;
+  const ctxNode = document.getElementById("context-section");
+  if (c.ctx.sim_3gram >= 0.5 || c.ctx.cross_domain_pr || c.ctx.same_day_5star >= 3) {
+    ctxNode.hidden = false;
+    ctxNode.innerHTML = `<strong>⚠ コンテキスト警告:</strong>
+      ${c.ctx.sim_3gram >= 0.5 ? `3-gram 類似度 <strong>${c.ctx.sim_3gram}</strong> (P2-1 候補) · ` : ""}
+      ${c.ctx.cross_domain_pr ? "<strong>クロスドメイン PR パターン検出</strong> (P1-2 候補) · " : ""}
+      ${c.ctx.same_day_5star >= 3 ? `同日同クリニック 5★ <strong>${c.ctx.same_day_5star}</strong> 件 (P2-5 候補)` : ""}
+    `;
+  } else { ctxNode.hidden = true; }
+
+  const saved = labels[c.id] || {};
+
+  document.querySelectorAll('input[name="grade"]').forEach(i => i.checked = false);
+  if (saved.grade) {
+    const r = document.querySelector(`input[name="grade"][value="${saved.grade}"]`);
+    if (r) r.checked = true;
+  }
+
+  document.querySelectorAll("[data-signal]").forEach(i => i.checked = false);
+  if (saved.signals) saved.signals.forEach(sid => {
+    const cb = document.querySelector(`[data-signal="${sid}"]`);
+    if (cb) cb.checked = true;
+  });
+
+  document.querySelectorAll("[data-item]").forEach(i => i.checked = false);
+  if (saved.items) saved.items.forEach(it => {
+    const cb = document.querySelector(`[data-item="${it}"]`);
+    if (cb) cb.checked = true;
+  });
+
+  document.getElementById("comment").value = saved.comment || "";
+
+  document.getElementById("btn-prev").disabled = currentIdx === 0;
+  document.getElementById("btn-next").disabled = currentIdx === CASES.length - 1;
+
+  updateProgress();
+}
+
+// =========================================================================
+// Save current
+// =========================================================================
+function captureCurrent() {
+  const c = CASES[currentIdx];
+  const gradeNode = document.querySelector('input[name="grade"]:checked');
+  if (!gradeNode) return false;
+  const grade = parseInt(gradeNode.value, 10);
+  const signals = Array.from(document.querySelectorAll("[data-signal]:checked")).map(i => i.dataset.signal);
+  const items = Array.from(document.querySelectorAll("[data-item]:checked")).map(i => i.dataset.item);
+  const comment = document.getElementById("comment").value.trim();
+  labels[c.id] = { grade, signals, items, comment, timestamp: new Date().toISOString() };
+  saveLabels();
+  return true;
+}
+
+function updateProgress() {
+  const done = CASES.filter(c => labels[c.id]?.grade).length;
+  document.getElementById("progress-text").textContent = `${done} / ${CASES.length}`;
+  document.getElementById("progress-fill").style.width = (done / CASES.length * 100) + "%";
+  document.getElementById("btn-finalize").disabled = done < CASES.length;
+}
+
+// =========================================================================
+// Navigation
+// =========================================================================
+function goPrev() { if (currentIdx > 0) { currentIdx--; renderCase(); window.scrollTo(0, 0); } }
+function goNext() { if (currentIdx < CASES.length - 1) { currentIdx++; renderCase(); window.scrollTo(0, 0); } }
+function saveAndNext() {
+  if (!captureCurrent()) { alert("等級を選んでください"); return; }
+  if (currentIdx < CASES.length - 1) { goNext(); } else { renderCase(); alert("最後のケースです。全件 確定済み 確認 後「結果を見る」 を押してください。"); }
+}
+
+// =========================================================================
+// Results
+// =========================================================================
+function computeResults() {
+  const details = CASES.map(c => {
+    const u = labels[c.id] || {};
+    const gradeMatch = u.grade === c.gt.grade;
+    const userSig = new Set(u.signals || []);
+    const gtSig = new Set(c.gt.signals);
+    const intersection = new Set([...userSig].filter(s => gtSig.has(s)));
+    const union = new Set([...userSig, ...gtSig]);
+    const iou = union.size === 0 ? 1 : intersection.size / union.size;
+    const itemDiff = Math.abs((u.items?.length ?? 0) - c.gt.items);
+    return {
+      case_id: c.id,
+      user_grade: u.grade ?? null,
+      gt_grade: c.gt.grade,
+      grade_match: gradeMatch,
+      signal_iou: iou,
+      item_diff: itemDiff,
+      pass: gradeMatch && iou >= 0.5 && itemDiff <= 2
+    };
+  });
+
+  const total = details.length;
+  const matched = details.filter(d => d.pass).length;
+  const gradeExact = details.filter(d => d.grade_match).length;
+  const sigIouAvg = details.reduce((a, d) => a + d.signal_iou, 0) / total;
+
+  const kappa = computeWeightedKappa(details);
+
+  return { details, total, matched, gradeExact, sigIouAvg, kappa, rate: matched / total };
+}
+
+function computeWeightedKappa(details) {
+  const n = details.length;
+  if (n === 0) return 0;
+
+  // confusion matrix 5x5
+  const cm = Array.from({length: 5}, () => Array(5).fill(0));
+  details.forEach(d => {
+    if (d.user_grade && d.gt_grade) {
+      cm[d.user_grade - 1][d.gt_grade - 1]++;
+    }
+  });
+
+  const ai = Array(5).fill(0);
+  const bi = Array(5).fill(0);
+  for (let i = 0; i < 5; i++) {
+    for (let j = 0; j < 5; j++) {
+      ai[i] += cm[i][j];
+      bi[j] += cm[i][j];
+    }
+  }
+
+  let po = 0, pe = 0;
+  for (let i = 0; i < 5; i++) {
+    for (let j = 0; j < 5; j++) {
+      const w = 1 - Math.abs(i - j) / 4;
+      po += w * cm[i][j];
+      pe += w * (ai[i] * bi[j]) / n;
+    }
+  }
+  po /= n;
+  pe /= n;
+  if (pe === 1) return 1;
+  return (po - pe) / (1 - pe);
+}
+
+function renderResults() {
+  const r = computeResults();
+  document.getElementById("labeling-page").style.display = "none";
+  document.getElementById("result-page").classList.add("show");
+
+  const pct = Math.round(r.rate * 100);
+  const score = document.getElementById("big-score");
+  score.textContent = pct + "%";
+  if (pct >= 80) score.className = "big-score";
+  else if (pct >= 70) score.className = "big-score";
+  else if (pct >= 50) score.className = "big-score warn";
+  else score.className = "big-score fail";
+
+  const gate = document.getElementById("gate-badge");
+  if (pct >= 80) {
+    gate.textContent = "✅ 正式 N=15 PASS";
+    gate.className = "gate-badge pass";
+  } else {
+    gate.textContent = "❌ 正式 N=15 未達 · framework + p1-3 ガイド再学習推奨";
+    gate.className = "gate-badge fail";
+  }
+
+  document.getElementById("metric-kappa").textContent = r.kappa.toFixed(2);
+  document.getElementById("metric-grade-exact").textContent = `${r.gradeExact} / ${r.total}`;
+  document.getElementById("metric-signal-iou").textContent = (r.sigIouAvg * 100).toFixed(0) + "%";
+
+  const tbody = document.getElementById("cases-detail");
+  tbody.innerHTML = r.details.map(d => {
+    const stars = "⭐".repeat(d.user_grade || 0);
+    const gtStars = "⭐".repeat(d.gt_grade);
+    return `
+      <div class="case-row">
+        <span class="case-id-small">${d.case_id}</span>
+        <span class="match-icon ${d.pass ? 'match' : 'miss'}">${d.pass ? '✓' : '✗'}</span>
+        <span class="ai-vs-gt">あなた: <span class="stars-small">${stars}</span></span>
+        <span class="ai-vs-gt">GT: <span class="stars-small">${gtStars}</span> · IoU ${d.signal_iou.toFixed(2)} · 項目 差 ${d.item_diff}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+// =========================================================================
+// Event handlers
+// =========================================================================
+document.getElementById("btn-prev").onclick = () => { captureCurrent(); goPrev(); };
+document.getElementById("btn-next").onclick = () => { captureCurrent(); goNext(); };
+document.getElementById("btn-save-next").onclick = saveAndNext;
+document.getElementById("btn-skip").onclick = () => goNext();
+document.getElementById("btn-reset").onclick = () => {
+  if (confirm("全ラベリングをリセットしますか?")) {
+    labels = {};
+    saveLabels();
+    currentIdx = 0;
+    renderCase();
+  }
+};
+document.getElementById("btn-finalize").onclick = () => {
+  captureCurrent();
+  if (Object.keys(labels).length < CASES.length) {
+    alert("全件 確定後、結果を見れます");
+    return;
+  }
+  renderResults();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btn-back").onclick = () => {
+  document.getElementById("labeling-page").style.display = "";
+  document.getElementById("result-page").classList.remove("show");
+};
+document.getElementById("btn-export").onclick = () => {
+  const r = computeResults();
+  const payload = {
+    timestamp: new Date().toISOString(),
+    framework_version: "v1.3",
+    calibration_version: "N15-v1.3",
+    summary: {
+      simple_agreement_rate: r.rate,
+      cohens_kappa_weighted: r.kappa,
+      grade_exact_count: r.gradeExact,
+      signal_iou_avg: r.sigIouAvg,
+      phase1_curator_gate_pass: r.rate >= 0.8
+    },
+    case_details: r.details,
+    raw_labels: labels
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `curator_n15_result_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) return;
+  if (e.key === "ArrowLeft") { captureCurrent(); goPrev(); }
+  else if (e.key === "ArrowRight") { captureCurrent(); goNext(); }
+  else if (e.key === "Enter" && e.ctrlKey) saveAndNext();
+});
+
+// =========================================================================
+// Init
+// =========================================================================
+renderSignalArea();
+renderItemsArea();
+renderCase();
+</script>
+</body>
+</html>

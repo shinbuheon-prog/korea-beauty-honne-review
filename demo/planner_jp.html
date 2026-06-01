@@ -414,7 +414,7 @@ const CLINICS = [
   { id: "c-002", name: "清潭洞・美容皮膚科", area: "清潭洞", avg_wait: 47, env: { level: "L1", short: "静寂室", pain: 1 }, procedure_minutes: 20 },
   { id: "c-003", name: "狎鴎亭・整形外科クリニック", area: "狎鴎亭", avg_wait: 110, env: { level: "L2", short: "大部屋", pain: 2 }, procedure_minutes: 45 },
   { id: "c-004", name: "弘大エリア・美容皮膚科", area: "弘大", avg_wait: 175, env: { level: "L3", short: "ロビー", pain: 3 }, procedure_minutes: 30 },
-  { id: "c-005", name: "明洞・観光客向けクリニック", area: "明洞", avg_wait: 65, env: { level: "L2", short: "観光客多", pain: 2 }, procedure_minutes: 25 },
+  { id: "c-005", name: "明洞・観光客 向けクリニック", area: "明洞", avg_wait: 65, env: { level: "L2", short: "観光客多", pain: 2 }, procedure_minutes: 25 },
   { id: "c-006", name: "江南区・大型工場系クリニック", area: "江南", avg_wait: 145, env: { level: "L3", short: "大型ロビー", pain: 3 }, procedure_minutes: 35 },
   { id: "c-007", name: "清潭洞・プライベート系クリニック", area: "清潭洞", avg_wait: 45, env: { level: "L1", short: "完全個室", pain: 1 }, procedure_minutes: 30 }
 ];
@@ -438,7 +438,7 @@ function renderVisits() {
   container.innerHTML = visitIds.map((id, i) => `
     <div class="visit-card">
       <div class="visit-num">クリニック ${i + 1}</div>
-      ${visitIds.length > 1 ? `<button class="remove-btn" data-remove="${i}">×</button>` : ""}
+      ${visitIds.length > 1 ? `<button class="remove-btn" data-remove="${i}" aria-label="クリニック ${i + 1} を削除">×</button>` : ""}
       <div class="form-row" style="margin-bottom: 6px;">
         <label>選択</label>
         <select data-visit="${i}">
