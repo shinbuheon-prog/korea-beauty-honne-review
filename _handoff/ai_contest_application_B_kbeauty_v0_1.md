@@ -465,7 +465,7 @@
 
 ### デモ URL ・ アクセス
 
-- **URL (base)**: `https://[honne-kbeauty.pages.dev]` (応募 7 日前のカスタムドメイン確定時に更新)
+- **URL (base)**: `https://korea-beauty-honne-review.pages.dev/` (Cloudflare Pages + GitHub 連動 自動デプロイ / 応募 7 日前にカスタムドメイン `honne-kbeauty.dev` 取得予定)
 - **公開ページ** (Basic 認証なし): 上記 #1-7, α (計 8 ページ)
 - **キュレーター専用** (Basic 認証): #8-10 (計 3 ページ) — ID `kbeauty-curator` / PW `honne-review-2026`
 - **GitHub repo** (応募 7 日前に public 化): 32 ファイル / 約 21,110 行
