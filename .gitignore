@@ -43,3 +43,6 @@ scratch/
 
 # Test outputs (not for external sharing)
 scripts/_results/
+
+# Cloudflare Pages deployment artifacts (rebuilt locally each time)
+demo/*.zip

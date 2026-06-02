@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,initial-scale=1">
+<title>別添 ① 6 ヶ月 PoC ビジネスケース — 本音レビュー Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --mint:#0fb697;--mint-dark:#089174;--mint-bg:#e8faf5;--mint-soft:#c8eee2;
+    --charcoal:#1a2a33;--charcoal-soft:#3d4f5c;--charcoal-light:#5d6e7c;
+    --gold:#c8941a;--gold-bg:#fdf5dc;--gold-soft:#f4e2a5;
+    --red:#c83838;--red-bg:#fceaea;--red-soft:#f5c5c5;
+    --blue:#1976d2;--blue-bg:#e3f2fd;--blue-soft:#bbdefb;
+    --gray-50:#f8fafb;--gray-100:#eef1f3;--gray-200:#d8dee2;--gray-300:#b8c2c8;--gray-500:#5d6e7c;--gray-700:#2a3a44;
+    --shadow:0 4px 16px rgba(26,42,51,.1);
+    --shadow-hover:0 8px 24px rgba(26,42,51,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  html,body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",-apple-system,sans-serif;color:var(--charcoal);line-height:1.65;background:#e9ecef;font-feature-settings:"palt"}
+  .slide{width:1280px;height:720px;margin:32px auto;background:#fff;box-shadow:var(--shadow);padding:56px 64px;page-break-after:always;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:8px}
+  .slide-num{position:absolute;bottom:20px;right:32px;color:var(--gray-300);font-size:12px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.5px}
+  .slide-footer{position:absolute;bottom:20px;left:32px;color:var(--gray-300);font-size:11px;font-weight:500}
+  h1.title{font-size:48px;font-weight:700;line-height:1.25;margin-bottom:12px;color:var(--charcoal);letter-spacing:-.5px}
+  h1.title span.sub{display:block;font-size:20px;font-weight:500;color:var(--mint-dark);margin-top:14px;line-height:1.5;letter-spacing:0}
+  h2.slide-title{font-size:32px;font-weight:700;color:var(--charcoal);padding-bottom:16px;border-bottom:4px solid var(--mint);margin-bottom:28px;display:flex;align-items:center;gap:16px;letter-spacing:-.3px}
+  h2.slide-title .num{background:linear-gradient(135deg,var(--mint),var(--mint-dark));color:#fff;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;box-shadow:0 2px 8px rgba(15,182,151,.3)}
+  h2.slide-title .badge{margin-left:auto;font-size:13px;background:var(--gold-bg);color:var(--gold);padding:8px 16px;border-radius:20px;font-weight:700;letter-spacing:.3px}
+  h3{font-size:17px;color:var(--charcoal);margin:20px 0 10px;font-weight:700;letter-spacing:-.2px}
+  .lead{font-size:15px;color:var(--charcoal-soft);margin-bottom:24px;line-height:1.75}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--gray-100);vertical-align:middle}
+  th{background:var(--mint-bg);color:var(--mint-dark);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--mint-soft)}
+  tr:nth-child(even) td{background:var(--gray-50)}
+  tr.highlight td{background:var(--gold-bg);font-weight:700;color:var(--charcoal)}
+  tr.total td{background:var(--mint-bg);font-weight:700;color:var(--mint-dark);border-top:2px solid var(--mint)}
+  td.num-cell{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--charcoal)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--gray-50);border-radius:12px;padding:20px;border-left:5px solid var(--mint);transition:transform .2s,box-shadow .2s}
+  .card.gold{border-left-color:var(--gold);background:var(--gold-bg)}
+  .card.red{border-left-color:var(--red);background:var(--red-bg)}
+  .card.blue{border-left-color:var(--blue);background:var(--blue-bg)}
+  .card h4{font-size:13px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;font-weight:700}
+  .card .big{font-size:32px;font-weight:700;color:var(--charcoal);margin:8px 0;line-height:1.2;letter-spacing:-.5px}
+  .card .desc{font-size:13px;color:var(--charcoal-soft);line-height:1.65}
+  .cover-bg{background:linear-gradient(135deg,#0a1418 0%,var(--charcoal) 30%,var(--mint-dark) 80%,var(--mint) 100%);color:#fff}
+  .cover-bg h1.title,.cover-bg h1.title span.sub{color:#fff}
+  .cover-bg .meta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+  .cover-bg .meta-item{background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+  .cover-bg .meta-item strong{display:block;font-size:26px;font-weight:700;margin-bottom:6px;letter-spacing:-.5px}
+  .cover-bg .meta-item span{font-size:12px;opacity:.85}
+  .chart-wrap{position:relative;height:300px;margin-top:12px}
+  .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
+  .kpi-row .kpi{background:#fff;border:2px solid var(--mint-soft);border-radius:12px;padding:18px 12px;text-align:center;transition:transform .2s}
+  .kpi-row .kpi .label{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;font-weight:700}
+  .kpi-row .kpi .val{font-size:24px;font-weight:700;color:var(--mint-dark);line-height:1.2;letter-spacing:-.3px}
+  .kpi-row .kpi .desc{font-size:11px;color:var(--charcoal-soft);margin-top:8px;line-height:1.4}
+  .summary-box{background:linear-gradient(135deg,var(--mint-bg),var(--gold-bg));border:3px solid var(--mint);border-radius:16px;padding:32px;margin-top:24px;box-shadow:0 4px 16px rgba(15,182,151,.15)}
+  .summary-box .formula{font-size:30px;font-weight:700;color:var(--charcoal);text-align:center;line-height:1.6;letter-spacing:-.5px}
+  .summary-box .formula span.invest{color:var(--red);padding:0 8px}
+  .summary-box .formula span.return{color:var(--mint-dark);padding:0 8px}
+  .summary-box .formula span.roi{color:var(--gold);font-size:38px;padding:0 12px}
+  .summary-box .formula span.arrow{color:var(--gray-300);padding:0 8px}
+  .summary-note{text-align:center;font-size:14px;color:var(--charcoal-soft);margin-top:12px;line-height:1.6}
+  @media print{
+    body{background:#fff}
+    .slide{margin:0;box-shadow:none;border-radius:0;page-break-after:always;width:100%;min-height:720px}
+    @page{size:1280px 720px;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<section class="slide cover-bg">
+  <div style="margin:auto 0">
+    <div style="font-size:14px;letter-spacing:4px;opacity:.85;margin-bottom:20px;font-weight:600">別添 ① / 9 巻セット内 A カテゴリ (BM 核)</div>
+    <h1 class="title">6 ヶ月 PoC ビジネスケース<span class="sub">本音レビュー Platform — 会社投資 ¥47 万 (人件費除く) → 売上 ¥200 万 / ROI 4 倍 (中間シナリオ)</span></h1>
+    <div class="meta">
+      <div class="meta-item"><strong>¥47 万</strong><span>会社投資 (人件費除く)</span></div>
+      <div class="meta-item"><strong>¥200 万</strong><span>W26 時点累計売上 (中間)</span></div>
+      <div class="meta-item"><strong>4 倍</strong><span>ROI (中間シナリオ)</span></div>
+      <div class="meta-item"><strong>5 KPI</strong><span>合格基準 → Phase 2 トリガー</span></div>
+      <div class="meta-item"><strong>韓国美容</strong><span>領域内 L1-L5 段階拡張</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;left:64px;font-size:12px;opacity:.7;font-weight:500">
+    応募者: シン・ブホン (クラスメソッドコリア株式会社) ・ 作成日: 2026-06-02 v1.0
+  </div>
+</section>
+
+<!-- Slide 2: PoC Executive Summary -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">1</span>PoC 投資概要 (Executive Summary)<span class="badge">3 文要約</span></h2>
+  <p class="lead">本 PoC は、新規事業の PMF (Product Market Fit) を 6 ヶ月で検証する会社投資判断の定量オプションである。</p>
+
+  <div class="grid-3">
+    <div class="card blue">
+      <h4>① 事業領域</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--charcoal);margin:8px 0;line-height:1.4">日本人訪韓美容客<br>12 万名/年</div>
+      <div class="desc">¥120-180 億市場の「PR/本音判別困難」 による後悔課題 (22-28% 再訪後悔率) を AI で解決する。</div>
+    </div>
+    <div class="card">
+      <h4>② 検証目標</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--mint-dark);margin:8px 0;line-height:1.4">ファン 1,000 名<br>+ CVR 4.3%</div>
+      <div class="desc">6 ヶ月で Free 会員 1,000 名確保 + 月額 ¥500 の Free → Paid 転換検証 + AI ↔ GT 一致率 ≥ 70% を達成する。</div>
+    </div>
+    <div class="card gold">
+      <h4>③ Phase 2 トリガー</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--gold);margin:8px 0;line-height:1.4">韓国美容領域内<br>L2-L5 段階拡張</div>
+      <div class="desc">5 KPI 達成時 = Phase 2 (FY27) の美容医療深堀 (整形 + 韓医 + 歯科) + 訪韓ジャーニー + 在住者向け + B2B への投資判断のトリガー。</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <div class="formula">
+      <span class="invest">投資 ¥47 万</span><span class="arrow">→</span><span class="return">売上 ¥200 万</span><span class="arrow">=</span><span class="roi">ROI 4 倍</span>
+    </div>
+    <div class="summary-note">
+      (6 ヶ月累計 = Cloudcode Max + マーケティング + キュレーター報酬, 人件費は社内リソース活用) → (課金 + 広告 + シェア + ライセンス + パートナー)<br>
+      <strong style="color:var(--charcoal-soft)">保守シナリオ ¥100 万 (ROI 2 倍) / 中間シナリオ ¥200 万 (ROI 4 倍, 推奨) / 積極シナリオ ¥300 万 (ROI 6 倍)</strong>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.0</div>
+  <div class="slide-num">2 / 12</div>
+</section>
+
+<!-- Slide 3: Investment / Return Detail -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">2</span>投資 ・ 回収表 (会社判断の核心)<span class="badge">定量軸</span></h2>
+
+  <div class="grid-2">
+    <div>
+      <h3 style="color:var(--red);font-size:18px">【投資】 累計 ¥47 万 (6 ヶ月, 人件費除く)</h3>
+      <table>
+        <tr><th>項目</th><th>金額</th><th>備考</th></tr>
+        <tr><td>Cloudcode Max ($100/月)</td><td class="num-cell">¥9 万</td><td>約 ¥15,000/月 × 6 ヶ月の AI 開発自動化</td></tr>
+        <tr><td>マーケ広告 (8 チャネル)</td><td class="num-cell">¥30 万</td><td>Phase 2A ¥20 + Phase 2B ¥10</td></tr>
+        <tr><td>キュレーター報酬</td><td class="num-cell">¥8 万</td><td>30 名 × ¥500/件 × 平均 5 件</td></tr>
+        <tr style="opacity:.55"><td>人件費 (シン・ブホン)</td><td class="num-cell">—</td><td>社内リソース活用 (投資外)</td></tr>
+        <tr class="total"><td>合計</td><td class="num-cell">¥47 万</td><td>インフラ + マーケ中心の保守投資</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3 style="color:var(--mint-dark);font-size:18px">【回収】 W26 時点累計 ¥200 万 (中間シナリオ)</h3>
+      <table>
+        <tr><th>売上源</th><th>金額</th><th>備考</th></tr>
+        <tr><td>① 月額 ¥500 × 30 名 × 2 ヶ月</td><td class="num-cell">¥3 万</td><td>課金検証 (CVR 中間 3%)</td></tr>
+        <tr><td>② クリニック広告 (3-5 件 × ¥20 万)</td><td class="num-cell">¥60 万</td><td>本音認証 ⭐⭐⭐⭐⭐ クリニック</td></tr>
+        <tr><td>③ キュレーターシェア (30%)</td><td class="num-cell">¥10 万</td><td>30 名規模</td></tr>
+        <tr><td>④ データライセンス (API trial, 任意)</td><td class="num-cell">¥3 万</td><td>Phase 2 オプション</td></tr>
+        <tr><td>⑤ パートナーメディア連携 (任意)</td><td class="num-cell">¥4 万</td><td>Phase 2 オプション</td></tr>
+        <tr><td>+ Phase 2B 累計 (W19-W26 推移)</td><td class="num-cell">¥120 万</td><td>中間シナリオ加算</td></tr>
+        <tr class="highlight"><td>合計 (中間シナリオ)</td><td class="num-cell">¥200 万</td><td>ROI 4 倍 (推奨)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.0</div>
+  <div class="slide-num">3 / 12</div>
+</section>
+
+<!-- Slide 4: Monthly Sim -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">3</span>月別売上 ・ 投資シミュレーション<span class="badge">6 ヶ月推移</span></h2>
+  <p class="lead">7-10 月 = 投資期間 (累計 −¥22 万)。11 月の課金 + 広告開始後、12 月の上昇で ROI 4 倍 (中間) を達成する。</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="chart-wrap"><canvas id="chart3"></canvas></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>月</th><th>Phase</th><th>累計投資</th><th>累計売上</th><th>純損益</th></tr>
+        <tr><td>7 月</td><td>Phase 1</td><td class="num-cell">¥3 万</td><td class="num-cell">¥0</td><td class="num-cell" style="color:var(--red)">−¥3 万</td></tr>
+        <tr><td>8 月</td><td>Phase 1 終</td><td class="num-cell">¥5 万</td><td class="num-cell">¥0</td><td class="num-cell" style="color:var(--red)">−¥5 万</td></tr>
+        <tr><td>9 月</td><td>Phase 2A 開始</td><td class="num-cell">¥15 万</td><td class="num-cell">¥0</td><td class="num-cell" style="color:var(--red)">−¥15 万</td></tr>
+        <tr><td>10 月</td><td>Phase 2A 中</td><td class="num-cell">¥22 万</td><td class="num-cell">¥0</td><td class="num-cell" style="color:var(--red)">−¥22 万</td></tr>
+        <tr><td>11 月</td><td>Phase 2B 開始</td><td class="num-cell">¥37 万</td><td class="num-cell">¥30 万</td><td class="num-cell" style="color:var(--red)">−¥7 万</td></tr>
+        <tr class="highlight"><td>12 月</td><td>PoC 終了</td><td class="num-cell">¥47 万</td><td class="num-cell">¥200 万</td><td class="num-cell" style="color:var(--mint-dark)">+¥153 万</td></tr>
+      </table>
+
+      <div style="margin-top:18px;padding:16px;background:var(--gray-50);border-radius:10px;font-size:13px;border-left:4px solid var(--mint)">
+        <strong style="color:var(--charcoal);display:block;margin-bottom:6px">3 シナリオ比較</strong>
+        保守 (CVR 2%): 累計 ¥100 万 = <strong>ROI 2 倍</strong><br>
+        中間 (CVR 3%, 推奨): 累計 ¥200 万 = <strong style="color:var(--mint-dark)">ROI 4 倍</strong><br>
+        積極 (CVR 4.3% + 広告 5 件): 累計 ¥300 万 = <strong style="color:var(--gold)">ROI 6 倍</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.0</div>
+  <div class="slide-num">4 / 12</div>
+</section>
+
+<!-- Slide 5: 5 KPI -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">4</span>PoC 5 KPI 合格基準と測定方法<span class="badge">Phase 2 Trigger</span></h2>
+  <p class="lead">W26 時点での 5 KPI 達成は、Phase 2 (FY27) の投資判断のトリガーとなる。</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="label">① ファン確保</div><div class="val">1,000 名</div><div class="desc">メール + SNS + 会員</div></div>
+    <div class="kpi"><div class="label">② CVR Free→Paid</div><div class="val">3%</div><div class="desc">30 名の課金 (中間)</div></div>
+    <div class="kpi"><div class="label">③ LTV (12 ヶ月)</div><div class="val">¥6,000</div><div class="desc">LTV/CAC 6.7 倍</div></div>
+    <div class="kpi"><div class="label">④ AI ↔ GT 一致率</div><div class="val">≥ 70%</div><div class="desc">キュレーター IAA 4 条件</div></div>
+    <div class="kpi"><div class="label">⑤ 累計レビュー</div><div class="val">500-1,000 件</div><div class="desc">データ資産化</div></div>
+  </div>
+
+  <h3 style="margin-top:24px">測定方法</h3>
+  <table>
+    <tr><th>KPI</th><th>測定ツール</th><th>合格時点</th><th>参考</th></tr>
+    <tr><td>① ファン 1,000 名</td><td>Resend メールリスト + SNS 5 チャネル合計 + Supabase Auth</td><td>W18 (10/31)</td><td>Unique 計算</td></tr>
+    <tr><td>② CVR 3%</td><td>Stripe Connect の自動カウント</td><td>W26 (12/31)</td><td>日本 SaaS 平均 = 2-5% (中間水準)</td></tr>
+    <tr><td>③ LTV ¥6,000</td><td>月別継続率の追跡 (Phase 2 で精密測定)</td><td>W26 推定</td><td>CAC ¥900 → LTV/CAC = 6.7 倍</td></tr>
+    <tr><td>④ AI ↔ GT 70%</td><td>w9_curator_iaa.py の自動測定</td><td>W7 (7/22)</td><td>キュレーター IAA 4 条件 AND</td></tr>
+    <tr><td>⑤ レビュー 500-1,000 件</td><td>Supabase カウント + IAA 合格件数</td><td>W26 (12/31)</td><td>キュレーター 30 名 × 月 5 件</td></tr>
+  </table>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.0</div>
+  <div class="slide-num">5 / 12</div>
+</section>
+
+<!-- Slide 6: 5 売上源 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">5</span>5 売上源の多角化 (W26 時点)<span class="badge">¥80 万 累計 (中間)</span></h2>
+  <p class="lead">課金以外の 4 売上源で多角化し、単一売上源依存リスクを回避 + Phase 2 への拡張基盤を構築する。中間シナリオを推奨。</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="chart-wrap"><canvas id="chart5"></canvas></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>売上源</th><th>W26 単月</th><th>持続性</th></tr>
+        <tr><td>① 月額 ¥500 × 30 名</td><td class="num-cell">¥1.5 万</td><td>LTV ¥6,000 永続</td></tr>
+        <tr><td>② クリニック広告</td><td class="num-cell">¥60 万</td><td>月 1-2 件永続</td></tr>
+        <tr><td>③ キュレーターシェア (30%)</td><td class="num-cell">¥10 万</td><td>30 名 × 月 5 件</td></tr>
+        <tr><td>④ データライセンス API (任意)</td><td class="num-cell">¥3 万</td><td>Phase 2 オプション</td></tr>
+        <tr><td>⑤ パートナーメディア (任意)</td><td class="num-cell">¥4 万</td><td>Phase 2 オプション</td></tr>
+        <tr class="highlight"><td>合計 (月平均)</td><td class="num-cell">約 ¥10 万</td><td>累計 ¥80 万 (W19-W26)</td></tr>
+      </table>
+
+      <div style="margin-top:18px;padding:16px;background:var(--gold-bg);border-radius:10px;font-size:13px;border-left:4px solid var(--gold)">
+        <strong>意義</strong>: PoC 累計 ¥200 万 (中間) = Phase 2 (FY27) の ¥1,500-3,000 万売上の直前段階の検証 = <strong>Phase 2 投資判断の定量根拠</strong>。
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.0</div>
+  <div class="slide-num">6 / 12</div>
+</section>
+
+<!-- Slide 7: 4 リスク -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">6</span>4 リスクと対策<span class="badge">対応トリガー明示</span></h2>
+
+  <div class="grid-2">
+    <div class="card red">
+      <h4>R1: ファン 1,000 名未達成 (確率 30-40%)</h4>
+      <div style="font-size:13px;color:var(--charcoal);margin:8px 0;font-weight:600">影響: 累計売上 ¥150-300 万 (保守 〜 中間シナリオ)</div>
+      <div class="desc"><strong>対策</strong>: ① 高 ROI チャネル (X + Instagram) の広告費を ¥10 万追加 / ② インフルエンサー ¥5 万追加 / ③ Phase 2A 期間 1 ヶ月延長</div>
+    </div>
+
+    <div class="card gold">
+      <h4>R2: AI ↔ GT 70% 未達 (確率 20-30%)</h4>
+      <div style="font-size:13px;color:var(--charcoal);margin:8px 0;font-weight:600">影響: Phase 2 公開スケジュール 1-2 ヶ月延期</div>
+      <div class="desc"><strong>対策</strong>: ① P1-1 / P1-2 プロンプトのチューニング / ② N=15 → N=20 拡張 / ③ キュレーター 2 → 3 名へ拡張</div>
+    </div>
+
+    <div class="card red">
+      <h4>R3: 月額 ¥500 拒否 (CVR < 2%, 確率 25-35%)</h4>
+      <div style="font-size:13px;color:var(--charcoal);margin:8px 0;font-weight:600">影響: ¥4 万 → ¥2 万への課金売上減 (Payback 2 倍)</div>
+      <div class="desc"><strong>対策</strong>: ① 価格 A/B テスト (¥500 → ¥300) / ② Free 価値強化 (10 件 → 20 件) / ③ Annual オプション (¥5,400/年 = 10% 割引)</div>
+    </div>
+
+    <div class="card gold">
+      <h4>R4: キュレーター経済の持続性 (確率 30-40%)</h4>
+      <div style="font-size:13px;color:var(--charcoal);margin:8px 0;font-weight:600">影響: データ資産化累計件数の減少 (500-700 件)</div>
+      <div class="desc"><strong>対策</strong>: ① 報酬 ¥500 → ¥700/件 / ② 4 ランク導入 (シルバー +30%) / ③ 募集チャネル拡大 (Yi Natsumi さん以外)</div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.0</div>
+  <div class="slide-num">7 / 12</div>
+</section>
+
+<!-- Slide NEW: コアターゲット顧客 デモグラフィック -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">7</span>コアターゲット顧客 デモグラフィック<span class="badge">★★★ セグメント 7-11 万名/年</span></h2>
+  <p class="lead"><strong>訪韓検討中 + 訪韓経験者</strong> (合計 約 7-11 万名/年) の主要属性。データ源 = N=15 ground_truth + JNTO/韓国観光公社 訪韓客統計 + 国民生活基礎調査。</p>
+
+  <div class="grid-2" style="margin-top:8px">
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="chart-wrap" style="height:170px;padding:10px"><canvas id="demoGender"></canvas></div>
+        <div class="chart-wrap" style="height:170px;padding:10px"><canvas id="demoAge"></canvas></div>
+        <div class="chart-wrap" style="height:170px;padding:10px"><canvas id="demoRegion"></canvas></div>
+        <div class="chart-wrap" style="height:170px;padding:10px"><canvas id="demoIncome"></canvas></div>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--charcoal-soft);line-height:1.6;text-align:center"><strong>性別 / 年齢 / 居住地 / 世帯年収</strong> の 4 軸構成比 (推定)</div>
+    </div>
+
+    <div>
+      <table style="margin-top:0">
+        <tr><th style="width:35%">軸</th><th>内訳 (推定)</th></tr>
+        <tr><td><strong>美容関心度</strong></td><td>高 60% / 中 30% / 低 10%</td></tr>
+        <tr><td><strong>訪韓頻度</strong></td><td>初訪韓 35% / 2-3 回目 40% / 4 回+ 25%</td></tr>
+        <tr><td><strong>訪韓動機</strong></td><td>美容医療 80% / 美容購入 65% / 観光 50%</td></tr>
+        <tr><td><strong>情報源</strong></td><td>Instagram 92% / Q&A 65% / YouTube 58%</td></tr>
+        <tr><td><strong>事前検索時間</strong></td><td><strong style="color:var(--red)">平均 3.5 時間</strong> (訪韓 1-3 ヶ月前)</td></tr>
+        <tr><td><strong>訪韓予算</strong></td><td>¥30-50 万 (美容 ¥15-30 万 + 滞在 ¥15-20 万)</td></tr>
+      </table>
+
+      <div class="card" style="margin-top:14px;border-left:5px solid var(--mint-dark);background:linear-gradient(135deg,var(--mint-bg),#fff)">
+        <div style="font-size:12px;color:var(--mint-dark);font-weight:700;text-transform:uppercase;letter-spacing:.5px">コア顧客像 (1 文)</div>
+        <div style="font-size:13.5px;color:var(--charcoal);margin-top:8px;line-height:1.7"><strong>関東圏在住 30 代女性 / 世帯年収 600-1,000 万円 / 美容関心度高 / 2-3 回目訪韓 / Instagram + Q&A で 3.5 時間検索しても本音識別できない層</strong></div>
+        <div style="font-size:11.5px;color:var(--charcoal-soft);margin-top:8px;line-height:1.6">→ ★★★ 訪韓検討中セグメント (約 4-6 万名/年) の中核プロファイル = Phase 1 W5-W7 キュレーター N=15 募集 AIDM と一致</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.1</div>
+  <div class="slide-num">8 / 12</div>
+</section>
+
+<!-- Slide 8: Phase 2 韓国美容領域内拡張 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">9</span>Phase 2 拡張 — 韓国美容領域内 5 階層深堀<span class="badge">段階拡張</span></h2>
+  <p class="lead">PoC 検証成功後、コア BM 「日本人向け 韓国美容 本音レビュー Platform」 を軸に、深さ + 周辺 + B2B の 3 方向へ段階的に拡張する (他業界分散なし)。</p>
+
+  <div class="grid-2" style="gap:18px">
+    <div class="card mint" style="grid-column:1/-1;border-left-width:6px">
+      <h4 style="color:var(--mint-dark)">L1 (本 PoC) — 美容皮膚科</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--charcoal);margin:6px 0">ボトックス / フィラー / レーザー / リフティング 等</div>
+      <div class="desc">5 段階シグナル + 11 項目 framework のコア検証 / 推定市場 <strong>¥120-180 億/年</strong> (現状)</div>
+    </div>
+
+    <div class="card blue">
+      <h4>L2 — 美容医療全領域への深堀</h4>
+      <div style="font-size:15px;font-weight:700;color:var(--charcoal);margin:6px 0">整形外科 + 韓医院 + 歯科美容</div>
+      <div class="desc">二重 / リフト / ライン / 韓方美容 / ラミネート 等。framework を領域別にカスタマイズ。<br><strong style="color:var(--blue)">韓国美容深堀</strong> / Phase 2 (2027)</div>
+    </div>
+
+    <div class="card gold">
+      <h4>L3 — 訪韓美容ジャーニー全体</h4>
+      <div style="font-size:15px;font-weight:700;color:var(--charcoal);margin:6px 0">回復期ホテル + 美容食 + 動線</div>
+      <div class="desc">24h ケア環境 / 静養 / 回復期食事 / 移動最適化。本音認証ノウハウのライフスタイル拡張。<br><strong style="color:var(--gold)">ジャーニー拡張</strong> / Phase 2 後半</div>
+    </div>
+
+    <div class="card">
+      <h4>L4 — 在住日本人の韓国美容情報</h4>
+      <div style="font-size:15px;font-weight:700;color:var(--charcoal);margin:6px 0">定期メンテ + 韓方 ・ 薬局 + ルーティン</div>
+      <div class="desc">在住者向けの長期メンテナンス情報 + 韓方 / 韓国薬局 + 美容ルーティン。キュレーター拡大。<br><strong style="color:var(--purple,#6a3eb8)">在住者向け拡張</strong> / Phase 3 (2028)</div>
+    </div>
+
+    <div class="card red">
+      <h4>L5 — B2B データ ・ インテリジェンス</h4>
+      <div style="font-size:15px;font-weight:700;color:var(--charcoal);margin:6px 0">ベンチマーク + コンテンツ供給 + 分析</div>
+      <div class="desc">クリニック向けベンチマーク + 美容メディアコンテンツ + インフルエンサーシグナル分析。API + データライセンス。<br><strong style="color:var(--red)">B2B 拡張</strong> / Phase 3-4</div>
+    </div>
+  </div>
+
+  <div style="margin-top:18px;padding:14px 18px;background:var(--mint-bg);border-radius:10px;font-size:13px;border-left:4px solid var(--mint-dark)">
+    <strong>拡張軸の一貫性</strong>: 全 5 階層が「韓国美容 + 日本人視点 + 5 段階シグナル + 11 項目」 を共通 framework として利用 = ブランド分散リスク極小 + 既存ファン ・ キュレーターの 再活用 が容易。
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.0</div>
+  <div class="slide-num">9 / 12</div>
+</section>
+
+<!-- Slide NEW: ROI フレームワーク (Phase 別 ROI 段階改善 + 4 象限 + PoC 成功 → 到達可能市場) -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">8</span>ROI 測定フレームワーク (Phase 別段階改善構造)<span class="badge">PoC → 10 倍</span></h2>
+  <p class="lead"><strong>PoC 6 ヶ月の成功検証 → Phase 別 ROI 段階改善の構造的拡張</strong>を提示。¥47 万投資が ¥30-50 億規模市場への段階的アクセスとなる長期投資ストーリー。</p>
+
+  <div class="grid-2" style="margin-top:8px">
+    <div>
+      <h3 style="color:var(--mint-dark);font-size:17px">🎯 PoC 成功時の到達可能市場 (TAR)</h3>
+      <div class="card" style="border-left:5px solid var(--mint-dark);background:linear-gradient(135deg,var(--mint-bg),#fff)">
+        <div style="font-size:14px;color:var(--charcoal);margin-bottom:10px"><strong>¥47 万 PoC 成功 → 段階拡張時の到達可能市場</strong>:</div>
+        <div style="font-size:24px;font-weight:700;color:var(--mint-dark);margin:8px 0">¥30-50 億 / 年</div>
+        <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.6">8-12 万名 × ¥30-50 万 × 後悔率 5-10% = 救済可能市場規模。<strong>Phase 別 ROI 4 → 6 → 8 → 10 倍</strong>は、この市場への浸透率上昇曲線。</div>
+        <div style="font-size:12px;color:var(--mint-dark);margin-top:10px;font-weight:600">投資判断軸 =「いつ ・ どの規模で段階拡張するか」 (5 KPI 達成後の意思決定)</div>
+      </div>
+
+      <h3 style="margin-top:18px;color:var(--mint-dark);font-size:17px">📊 有形/無形 AI 投資 4 象限 (PwC)</h3>
+      <table>
+        <tr><th>区分</th><th>有形 (Tangible)</th><th>無形 (Intangible)</th></tr>
+        <tr><td><strong>収益</strong></td><td>時間削減 + 課金売上 + 広告</td><td>NPS + ブランド + EVP</td></tr>
+        <tr><td><strong>投資</strong></td><td>Cloudcode + マーケ + 報酬</td><td>N=15 GT + framework + ノウハウ</td></tr>
+      </table>
+      <div style="margin-top:8px;font-size:12px;color:var(--charcoal-soft)">無形収益 + 無形投資 = Phase 2 以降の累積活用資産 = ROI 段階改善の主動力</div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--gold);font-size:17px">📈 Phase 別 ROI 段階改善 (4 → 6 → 8 → 10 倍)</h3>
+      <div class="chart-wrap" style="height:240px"><canvas id="chartROI"></canvas></div>
+
+      <h3 style="margin-top:14px;font-size:15px">ROI 改善 5 軸 (累積効果メカニズム)</h3>
+      <ul style="font-size:12px;color:var(--charcoal-soft);padding-left:20px;line-height:1.8;margin:0">
+        <li><strong>① データ資産累積</strong>: 500→5,000→50,000 件 → API ライセンス売上化</li>
+        <li><strong>② AI 精度累積</strong>: 一致率 70%→80%→90%→95% → 運用工数削減</li>
+        <li><strong>③ キュレーター経済</strong>: 4 ランク定着 → 離脱率削減 + 報酬上昇</li>
+        <li><strong>④ ブランド一貫性</strong>: ファン累積 → CAC 半減 → LTV/CAC 12 倍へ</li>
+        <li><strong>⑤ インフラ自動化</strong>: Cloudflare → Bedrock 自動化 → 単価削減</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.1</div>
+  <div class="slide-num">8 / 12</div>
+</section>
+
+<!-- Slide 9: 社会価値 + 資源 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">10</span>社会価値 + 使用資源 + 協力者<span class="badge">定性軸</span></h2>
+
+  <div class="grid-2">
+    <div>
+      <h3>社会価値 (救済可能な機会損失)</h3>
+      <div class="card blue">
+        <div style="font-size:13.5px;color:var(--charcoal);margin-bottom:10px"><strong>現状の機会損失</strong>: ¥30-50 億/年 (8-12 万名 × ¥30-50 万 × 後悔率 5-10%)</div>
+        <div style="font-size:13.5px;color:var(--charcoal);margin-bottom:10px"><strong>PoC W26 救済推定</strong>: ¥30-150 万/年 (直接)</div>
+        <div style="font-size:14px;color:var(--mint-dark);font-weight:700"><strong>Phase 2 救済 (FY27 累計)</strong>: ¥10-20 億/年</div>
+      </div>
+
+      <h3 style="margin-top:20px">本音民主化の社会効果</h3>
+      <div class="card">
+        <div class="desc"><strong>現状</strong>: 本音識別ノウハウ = 個別美容客の暗黙知 (経験値)</div>
+        <div class="desc" style="margin-top:8px"><strong>PoC 後</strong>: framework v1.3 シグナル ID + 11 項目 + L1/L2/L3 = 形式知化 = 誰でもキュレーターになれる</div>
+        <div class="desc" style="margin-top:8px"><strong>Phase 2 後</strong>: API 公開 + メディア連携 = 社会標準化 (韓国美容業界の信頼形成)</div>
+      </div>
+    </div>
+
+    <div>
+      <h3>使用資源 (1 名 + AI + インフラ)</h3>
+      <table>
+        <tr><th>区分</th><th>内訳</th></tr>
+        <tr><td>人的</td><td>シン・ブホン 1 名 (月 16h) + Yi Natsumi さん (月 30 分)</td></tr>
+        <tr><td>AI</td><td>Cloudcode ¥3,000/月 + Codex CLI Free + Bedrock (Phase 2)</td></tr>
+        <tr><td>インフラ</td><td>Cloudflare + GitHub (Free) + Supabase (Phase 2 = ¥3,000/月)</td></tr>
+        <tr><td>データ</td><td>N=15 ground_truth (自社制作) + キュレーター IAA</td></tr>
+      </table>
+
+      <h3 style="margin-top:20px">協力者 (5 種)</h3>
+      <table>
+        <tr><th>協力者</th><th>役割</th></tr>
+        <tr><td>Yi Natsumi さん (アイデア提供者)</td><td>事業アイデアの提供 + 検討 + キュレーター紹介</td></tr>
+        <tr><td>クラスメソッドコリア</td><td>本 PoC 検討 + Phase 2 事業検討</td></tr>
+        <tr><td>AWS サポート TF</td><td>Phase 2 インフラ + AWS Credit 検討</td></tr>
+        <tr><td>キュレーター 2 → 30 名</td><td>Phase 1 (2) → Phase 2 (30) への段階的拡大</td></tr>
+        <tr><td>Cloudcode + Codex</td><td>応募パッケージ 95% AI 自動化</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ① 6 ヶ月 PoC ビジネスケース v1.0</div>
+  <div class="slide-num">10 / 12</div>
+</section>
+
+<!-- Slide 10: Conclusion -->
+<section class="slide cover-bg">
+  <div style="margin:auto 0">
+    <div style="font-size:14px;letter-spacing:4px;opacity:.85;margin-bottom:20px;font-weight:600">会社投資判断の軸</div>
+    <h1 class="title" style="font-size:38px;line-height:1.35">
+      6 ヶ月 PoC ¥47 万 (人件費除く) → ¥200 万 = ROI 4 倍 の 5 KPI 達成検証 →<br>
+      Phase 2 (FY27) ¥1,500-3,000 万売上投資判断のトリガー
+    </h1>
+    <div style="font-size:16px;opacity:.92;margin-top:28px;line-height:1.8">
+      = 「日本人向け 韓国美容 本音レビュー Platform」 をコア BM とした、ブランド一貫性を維持しつつ段階的に拡張可能な新規事業ポートフォリオの定量オプション。PMF 検証後の韓国美容領域内 5 階層拡張 (L2 美容医療深堀 + L3 訪韓ジャーニー + L4 在住者向け + L5 B2B インテリジェンス) で段階的に拡大。
+    </div>
+
+    <div style="margin-top:48px;display:flex;gap:20px;flex-wrap:wrap">
+      <div style="background:rgba(255,255,255,.12);padding:24px 32px;border-radius:14px;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)">
+        <div style="font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:1.2px;font-weight:700">PoC 期間</div>
+        <div style="font-size:26px;font-weight:700;margin-top:8px;letter-spacing:-.5px">2026-07 〜 2026-12</div>
+        <div style="font-size:13px;opacity:.85;margin-top:6px">W2 〜 W26 (25 週)</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);padding:24px 32px;border-radius:14px;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)">
+        <div style="font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:1.2px;font-weight:700">Phase 2 トリガー</div>
+        <div style="font-size:26px;font-weight:700;margin-top:8px;letter-spacing:-.5px">5 KPI 中 3+ 達成</div>
+        <div style="font-size:13px;opacity:.85;margin-top:6px">2026-12-31 評価</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);padding:24px 32px;border-radius:14px;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)">
+        <div style="font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:1.2px;font-weight:700">Phase 2 投資</div>
+        <div style="font-size:26px;font-weight:700;margin-top:8px;letter-spacing:-.5px">¥500-1,000 万</div>
+        <div style="font-size:13px;opacity:.85;margin-top:6px">FY27 韓国美容 L2 深堀</div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;left:64px;font-size:12px;opacity:.7;font-weight:500">
+    別添 ① 6 ヶ月 PoC ビジネスケース v1.0 (2026-06-02) ・ シン・ブホン
+  </div>
+  <div class="slide-num" style="color:rgba(255,255,255,.5)">11 / 12</div>
+</section>
+
+<script>
+const fontDef = {family:"Noto Sans JP",size:12,weight:600};
+new Chart(document.getElementById('chartROI'),{type:'bar',data:{labels:['Phase 1\nPoC FY26','Phase 2\nFY27','Phase 3\nFY28-29','Phase 4\nFY30-31'],datasets:[{label:'ROI 倍率',data:[4,6,8,10],backgroundColor:['#0fb697','#1976d2','#c8941a','#c83838'],borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'ROI '+c.parsed.y+' 倍'}}},scales:{y:{beginAtZero:true,title:{display:true,text:'ROI 倍率',font:fontDef,color:'#5d6e7c'},ticks:{font:fontDef,color:'#5d6e7c',callback:v=>v+' 倍'},grid:{color:'#eef1f3'}},x:{ticks:{font:{family:"Noto Sans JP",size:11,weight:600},color:'#5d6e7c'},grid:{display:false}}}}});
+
+new Chart(document.getElementById('chart3'),{type:'line',data:{labels:['7月','8月','9月','10月','11月','12月'],datasets:[
+  {label:'累計投資 (¥万)',data:[3,5,15,22,37,47],borderColor:'#c83838',backgroundColor:'rgba(200,56,56,.12)',fill:true,tension:.35,borderWidth:3,pointRadius:5,pointBackgroundColor:'#c83838'},
+  {label:'累計売上 (¥万)',data:[0,0,0,0,30,200],borderColor:'#089174',backgroundColor:'rgba(8,145,116,.18)',fill:true,tension:.35,borderWidth:4,pointRadius:5,pointBackgroundColor:'#089174'},
+  {label:'純損益 (¥万)',data:[-3,-5,-15,-22,-7,153],borderColor:'#c8941a',borderDash:[6,4],fill:false,tension:.35,borderWidth:3,pointRadius:5,pointBackgroundColor:'#c8941a'}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:fontDef,padding:14,boxWidth:14}}},scales:{y:{ticks:{font:fontDef,color:'#5d6e7c'},grid:{color:'#eef1f3'}},x:{ticks:{font:fontDef,color:'#5d6e7c'},grid:{display:false}}}}});
+
+new Chart(document.getElementById('chart5'),{type:'doughnut',data:{labels:['月額 ¥500/月','クリニック広告','キュレーターシェア','データライセンス','パートナーメディア'],datasets:[{data:[1.5,60,10,3,4],backgroundColor:['#0fb697','#c8941a','#1976d2','#c83838','#3d4f5c'],borderWidth:3,borderColor:'#fff',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{font:fontDef,padding:12,boxWidth:14}}}}});
+
+// Demographic charts (Slide 7)
+const demoFont = {family:"Noto Sans JP",size:10,weight:600};
+const demoTitle = (t)=>({display:true,text:t,font:{family:"Noto Sans JP",size:11,weight:700},color:'#3d4f5c',padding:{bottom:4}});
+const demoLegend = {position:'bottom',labels:{font:demoFont,padding:6,boxWidth:10,color:'#5d6e7c'}};
+new Chart(document.getElementById('demoGender'),{type:'doughnut',data:{labels:['女性 90%','男性 10%'],datasets:[{data:[90,10],backgroundColor:['#0fb697','#c8c8c8'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{title:demoTitle('性別'),legend:demoLegend}}});
+new Chart(document.getElementById('demoAge'),{type:'doughnut',data:{labels:['20 代 35%','30 代 40%','40 代 20%','50 代+ 5%'],datasets:[{data:[35,40,20,5],backgroundColor:['#1976d2','#0fb697','#c8941a','#c8c8c8'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{title:demoTitle('年齢層'),legend:demoLegend}}});
+new Chart(document.getElementById('demoRegion'),{type:'doughnut',data:{labels:['関東 45%','関西 22%','中部 13%','九州 10%','その他 10%'],datasets:[{data:[45,22,13,10,10],backgroundColor:['#0fb697','#1976d2','#c8941a','#c83838','#3d4f5c'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{title:demoTitle('居住地'),legend:demoLegend}}});
+new Chart(document.getElementById('demoIncome'),{type:'doughnut',data:{labels:['400-600 万 35%','600-1,000 万 38%','1,000 万+ 18%','400 万未満 9%'],datasets:[{data:[35,38,18,9],backgroundColor:['#c8941a','#0fb697','#1976d2','#c8c8c8'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{title:demoTitle('世帯年収'),legend:demoLegend}}});
+</script>
+</body>
+</html>

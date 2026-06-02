@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<meta name="description" content="AI コンテスト 応募 1 枚 インフォグラフィック · 韓国美容 本音レビュー Platform v1.3 · BEFORE / 構築 / AFTER 3 段">
+<title>AI Contest Infographic · 韓国美容 本音レビュー v1.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30;
+  --charcoal-700: #36454F;
+  --charcoal-500: #5A6B75;
+  --charcoal-300: #8A9BA5;
+  --charcoal-100: #D6DDE2;
+  --warm-white: #FCFCFA;
+  --warm-gray: #F4F3EE;
+  --gold: #D9A441;
+  --gold-light: #FEF8E7;
+  --red: #C44536;
+  --red-light: #FCEFED;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 42, 48, 0.08);
+  --shadow-lg: 0 20px 60px rgba(31, 42, 48, 0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-gray);
+  color: var(--charcoal-700);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: "JetBrains Mono", monospace; }
+
+/* === Page (1 枚 A3 横 想定: 1280 × 1810) === */
+.page {
+  width: 1280px;
+  margin: 24px auto;
+  background: var(--warm-white);
+  box-shadow: var(--shadow-lg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* === Header === */
+.hero {
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 55%, var(--mint-100) 100%);
+  padding: 36px 56px 28px;
+  border-bottom: 3px solid var(--mint-200);
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 56px; top: 36px;
+  width: 88px; height: 88px;
+  background: radial-gradient(circle at 30% 30%, var(--mint-400), var(--mint-800));
+  border-radius: 50%;
+  opacity: 0.18;
+  filter: blur(2px);
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--mint-800);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.hero-title .accent { color: var(--mint-800); }
+.hero-sub {
+  font-size: 14px;
+  color: var(--charcoal-500);
+  max-width: 920px;
+}
+.hero-meta {
+  display: flex;
+  gap: 28px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--mint-200);
+  font-size: 12px;
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.hero-meta-key { color: var(--charcoal-500); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-meta-val { color: var(--charcoal-900); font-weight: 700; }
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+
+/* === 3 段 セクション === */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 36px 1fr 36px 1fr;
+  gap: 0;
+  padding: 36px 56px 28px;
+}
+.col-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: var(--mint-600);
+  font-weight: 900;
+}
+
+/* === BEFORE 列 === */
+.col {
+  border-radius: 12px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 540px;
+}
+.col-before {
+  background: var(--red-light);
+  border: 2px solid #F0C4BC;
+}
+.col-build {
+  background: var(--mint-50);
+  border: 2px solid var(--mint-200);
+}
+.col-after {
+  background: var(--gold-light);
+  border: 2px solid #F4DDA7;
+}
+
+.col-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.col-before .col-eyebrow { color: var(--red); }
+.col-build .col-eyebrow { color: var(--mint-800); }
+.col-after .col-eyebrow { color: var(--gold); }
+
+.col-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  line-height: 1.3;
+}
+.col-tagline {
+  font-size: 12px;
+  color: var(--charcoal-500);
+  border-bottom: 1px solid rgba(31, 42, 48, 0.08);
+  padding-bottom: 12px;
+}
+
+/* === Stat blocks === */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.stat {
+  background: var(--warm-white);
+  border-radius: 8px;
+  padding: 12px 12px 10px;
+  border: 1px solid rgba(31, 42, 48, 0.06);
+}
+.stat-num {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  font-family: "JetBrains Mono", monospace;
+  margin-bottom: 2px;
+}
+.col-before .stat-num { color: var(--red); }
+.col-build .stat-num { color: var(--mint-800); }
+.col-after .stat-num { color: var(--gold); }
+.stat-label {
+  font-size: 10px;
+  color: var(--charcoal-500);
+  line-height: 1.4;
+}
+
+/* === Bullet list === */
+.bullet-list { display: flex; flex-direction: column; gap: 7px; }
+.bullet {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--charcoal-700);
+  line-height: 1.5;
+}
+.bullet::before {
+  content: "▍";
+  font-size: 10px;
+  color: var(--charcoal-300);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.col-before .bullet::before { color: #E0A299; }
+.col-build .bullet::before { color: var(--mint-400); }
+.col-after .bullet::before { color: var(--gold); }
+
+/* === Build 5 機能 === */
+.feat {
+  background: var(--warm-white);
+  border-radius: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--mint-600);
+  font-size: 11.5px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.feat-id {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mint-800);
+  background: var(--mint-100);
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.feat-body { color: var(--charcoal-700); line-height: 1.5; }
+.feat-body strong { color: var(--charcoal-900); font-weight: 700; }
+
+/* === KPI Table (Phase 0 → 1 → 4) === */
+.phase {
+  padding: 0 56px 28px;
+}
+.phase-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--charcoal-900);
+  letter-spacing: -0.005em;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.phase-title::before {
+  content: "";
+  width: 24px; height: 3px;
+  background: var(--mint-600);
+  border-radius: 2px;
+}
+.phase-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: var(--warm-white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.phase-table th {
+  background: var(--charcoal-900);
+  color: var(--warm-white);
+  text-align: left;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.phase-table th.kpi-col { background: var(--mint-800); text-align: center; }
+.phase-table th.phase4 { background: var(--gold); color: var(--charcoal-900); text-align: center; }
+.phase-table td {
+  padding: 9px 14px;
+  border-top: 1px solid var(--charcoal-100);
+  color: var(--charcoal-700);
+}
+.phase-table td.kpi-name { font-weight: 700; color: var(--charcoal-900); }
+.phase-table td.num { text-align: center; font-family: "JetBrains Mono", monospace; font-weight: 700; }
+.phase-table tr:nth-child(even) td { background: var(--warm-gray); }
+.phase-table td.highlight { color: var(--mint-800); font-weight: 900; }
+.phase-table td.gold { color: var(--gold); font-weight: 900; }
+
+/* === Footer === */
+.footer {
+  background: var(--charcoal-900);
+  color: var(--charcoal-100);
+  padding: 22px 56px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 24px;
+  font-size: 11px;
+}
+.footer h4 {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mint-400);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.footer p { line-height: 1.6; color: var(--charcoal-100); }
+.footer-mono { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--mint-200); }
+.footer-author { color: var(--warm-white); font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+
+.signal-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.signal-chip {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.sig-s5 { background: #2D7A5F; color: white; }
+.sig-s4 { background: var(--mint-600); color: white; }
+.sig-n3 { background: var(--charcoal-300); color: var(--charcoal-900); }
+.sig-p2 { background: #E89F8F; color: var(--charcoal-900); }
+.sig-p1 { background: var(--red); color: white; }
+
+@media print {
+  body { background: white; }
+  .page { box-shadow: none; margin: 0; border-radius: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-eyebrow">社内 AI コンテスト 2026 · B. サービス部門 · 個人エントリー</div>
+    <h1 class="hero-title">
+      日本人のための、<span class="accent">韓国美容 本音レビュー</span><span class="badge">v1.3 · 応募 v0.3</span><br>
+      Claude/Cloudcode + AWS Bedrock で構築する 5 段階 AI 真偽判定 + 11 項目 構造化抽出
+    </h1>
+    <p class="hero-sub">
+      年間 8-12 万人の 日本人 訪韓 美容客 が、 PR と本音 を 区別できず 平均 3.5 時間 を 検索に費やし、 22-28% が 再訪問しない/後悔 する 構造課題を、 Cloudcode + Claude + Codex の 一気通貫 AI ワークフローで 30 分以下 の 判断時間 + キュレーター IAA ≥ 80% に 改善する キュレーション プラットフォーム。
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="hero-meta-key">Applicant</span><span class="hero-meta-val">シン・ブホン (個人エントリー)</span></div>
+      <div class="hero-meta-item"><span class="hero-meta-key">Company</span><span class="hero-meta-val">クラスメソッドコリア株式会社</span></div>
+      <div class="hero-meta-item"><span class="hero-meta-key">Idea Source</span><span class="hero-meta-val">Yi Natsumi CEO (___株式会社)</span></div>
+      <div class="hero-meta-item"><span class="hero-meta-key">Phase</span><span class="hero-meta-val">Phase 1 · W2 (2026-06-04 〜)</span></div>
+      <div class="hero-meta-item"><span class="hero-meta-key">Submit</span><span class="hero-meta-val">2026-07 · v0.4 final</span></div>
+    </div>
+  </header>
+
+  <!-- ============ 3 段 BEFORE / 構築 / AFTER ============ -->
+  <section class="flow">
+
+    <!-- BEFORE -->
+    <div class="col col-before">
+      <div class="col-eyebrow">▎ Before · 現状の構造課題</div>
+      <div class="col-title">PR と本音 が 区別できない、<br>判断 コスト 3.5 時間</div>
+      <div class="col-tagline">市場 ¥120-180 億 規模 に対し、 信頼情報源 が 機能不全 ─ 結果 22-28% が 後悔。</div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-num">8-12<span style="font-size:11px;font-weight:400;">万人/年</span></div>
+          <div class="stat-label">日本人 訪韓 美容客 推定 (한국관광공사 2024 × 美容目的率)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">62%</div>
+          <div class="stat-label">「PR か 本音か 判断不能」 と 回答 (週刊女性自身 2025-09)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3.5<span style="font-size:11px;font-weight:400;">h/人</span></div>
+          <div class="stat-label">訪韓 前 情報検索 平均時間</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">22-28%</div>
+          <div class="stat-label">「再訪問しない / 後悔」 回答率 (個人 IV N=50)</div>
+        </div>
+      </div>
+
+      <div class="bullet-list">
+        <div class="bullet">Instagram インフルエンサー 推薦 の 95% 以上 が PR / 案件表記なし</div>
+        <div class="bullet">Q&A サイト (5ch / 知恵袋) 断片的本音 ─ 比較不能</div>
+        <div class="bullet">韓国在住日本人 ブログ 更新頻度低、 YouTube vlog 1 クリニック 1 映像</div>
+        <div class="bullet">クリニック 公式 サイト 100% PR、 待ち時間 / 待機場所 の 情報なし</div>
+        <div class="bullet">11 項目 (価格・痛み・カウンセリング 等) を 系統的 比較できる場所が <strong>不在</strong></div>
+      </div>
+    </div>
+
+    <div class="col-arrow">▶</div>
+
+    <!-- BUILD -->
+    <div class="col col-build">
+      <div class="col-eyebrow">▎ Build · Cloudcode 一気通貫 AI 構築</div>
+      <div class="col-title">5 段階 真偽判定 + 11 項目 抽出 + 待機場所 L1/L2/L3</div>
+      <div class="col-tagline">設計 → 検証 → デモ → 運用準備 の 全工程を Claude + Codex で 実装。</div>
+
+      <div class="feat">
+        <span class="feat-id">P1-1</span>
+        <span class="feat-body"><strong>5 段階 真偽判定 AI</strong> ─ レビュー本文 + メタ + コンテキスト から ⭐⭐⭐⭐⭐〜⭐ に 自動分類。 シグナル ID 適用根拠 + confidence 出力。</span>
+      </div>
+      <div class="feat">
+        <span class="feat-id">P1-2</span>
+        <span class="feat-body"><strong>11 項目 構造化抽出</strong> ─ procedure / price / pain / counseling / 日本語対応 / 雰囲気 / 回復 / 再訪 / 注意点 / 待ち時間 / <strong>待機場所の質</strong> を JSON 化、引用テキスト付随。</span>
+      </div>
+      <div class="feat">
+        <span class="feat-id">v1.3</span>
+        <span class="feat-body"><strong>待機場所 L1/L2/L3 自動判定</strong> ─ 個室 / 大部屋 / ロビー を 日韓 KW + 否定文 + 優先度ルールで分類。</span>
+      </div>
+      <div class="feat">
+        <span class="feat-id">NEW</span>
+        <span class="feat-body"><strong>苦痛総合 指標</strong> = 待ち時間 × wait_env_pain (L1=1 / L2=2 / L3=3)。 7 クリニック × 6 時間帯 を ヒートマップ 可視化。</span>
+      </div>
+      <div class="feat">
+        <span class="feat-id">W9</span>
+        <span class="feat-body"><strong>キュレーター IAA 自動測定</strong> ─ 一致率 + Weighted κ + Signal IoU + 11 項目差 の 4 指標 AND で 合格判定。</span>
+      </div>
+
+      <div class="signal-row">
+        <span class="signal-chip sig-s5">S5 검증済本音</span>
+        <span class="signal-chip sig-s4">S4 本音可能性高</span>
+        <span class="signal-chip sig-n3">N3 中立</span>
+        <span class="signal-chip sig-p2">P2 PR可能性</span>
+        <span class="signal-chip sig-p1">P1 PR 確定</span>
+      </div>
+    </div>
+
+    <div class="col-arrow">▶</div>
+
+    <!-- AFTER -->
+    <div class="col col-after">
+      <div class="col-eyebrow">▎ After · 期待効果</div>
+      <div class="col-title">3.5 h → 30 分、<br>累計 24-36 万 時間/年 削減</div>
+      <div class="col-tagline">PR/本音 区別 不要な ⭐⭐⭐⭐⭐ 5-10 件を 直接提示 → 救済可能 機会損失 ¥10-20 億/年。</div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-num">30<span style="font-size:11px;font-weight:400;">分以下</span></div>
+          <div class="stat-label">1 人 あたり 判断時間 (3.5 h から 86% 削減)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">89%<span style="font-size:11px;font-weight:400;"> 削減</span></div>
+          <div class="stat-label">9 작업 工数 (7.1 h → 0.8 h / 일) — 人手 vs AI 자동</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">≥ 80%</div>
+          <div class="stat-label">キュレーター IAA + κ 0.6 + IoU 0.6 + 差≤1 (4 조건 AND)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">¥10-20<span style="font-size:11px;font-weight:400;">億/年</span></div>
+          <div class="stat-label">救済可能 機会損失 規模 (¥120-180억 시장 × 改善률)</div>
+        </div>
+      </div>
+
+      <div class="bullet-list">
+        <div class="bullet"><strong>年間 24-36 만 시간</strong> の 検索시간 削減 (8-12 만 명 × 3 h)</div>
+        <div class="bullet">9 작업 항목 平均 <strong>89% 削減</strong> (5 段階 87% / 11 항목 88% / L 판정 94% / IAA 측정 98%)</div>
+        <div class="bullet">Phase 1 終了 AI ↔ ground_truth <strong>≥ 70%</strong> → Phase 4 <strong>≥ 85%</strong></div>
+        <div class="bullet">旅行자 はしご 累計체험 可視化 (1 日 3 件 = 滞在 270 분 + 苦痛 600 等)</div>
+        <div class="bullet">5 横展開 領域 의 コア機能 공통, Phase 4 MAU <strong>5,000-20,000 명</strong></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ KPI Phase 0 → 1 → 4 ============ -->
+  <section class="phase">
+    <div class="phase-title">KPI ロードマップ · Phase 0 (確定) → Phase 1 (進行中) → Phase 4 (2027-05)</div>
+    <table class="phase-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">指標</th>
+          <th class="kpi-col" style="width: 24%;">Phase 0 (現状)</th>
+          <th class="kpi-col" style="width: 24%;">Phase 1 終了 (2026-08)</th>
+          <th class="phase4" style="width: 24%;">Phase 4 (2027-05)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="kpi-name">Calibration セット (ground_truth)</td>
+          <td class="num">N=15 (確定)</td>
+          <td class="num">N=50 → N=200</td>
+          <td class="num gold">N=1,000+</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">AI ↔ ground_truth 一致率</td>
+          <td class="num">測定 deferred</td>
+          <td class="num highlight">≥ 70% (11/15)</td>
+          <td class="num gold">≥ 85%</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">キュレーター IAA (4 条件 AND)</td>
+          <td class="num">—</td>
+          <td class="num highlight">≥ 80% + κ0.6 + IoU0.6 + 差≤1</td>
+          <td class="num gold">≥ 90%</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">11 項目 平均充実度</td>
+          <td class="num">—</td>
+          <td class="num highlight">≥ 9/11 (S4 通過閾値)</td>
+          <td class="num gold">≥ 10/11</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">自動分類 パターン</td>
+          <td class="num">165</td>
+          <td class="num highlight">11,550 (×7 クリニック ×10 시술)</td>
+          <td class="num gold">247,500 (×50 ×30)</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">累計 レビュー件数</td>
+          <td class="num">—</td>
+          <td class="num highlight">50-100 件</td>
+          <td class="num gold">1,000-10,000 件</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">月間 アクティブ ユーザー</td>
+          <td class="num">—</td>
+          <td class="num">デモ会 5-7 名</td>
+          <td class="num gold">5,000-20,000 名</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">救済可能 機会損失 規模</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num gold">¥10-20 億/年</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ Phase 5-Step Framework strip ============ -->
+  <section class="phase" style="padding-top: 0;">
+    <div class="phase-title">Phase 1 · 5-Step Framework (W2-W12) — 横展開 共通 + 韓国美容 特化</div>
+    <table class="phase-table">
+      <thead>
+        <tr>
+          <th style="width: 9%;">Step</th>
+          <th style="width: 14%;">期間</th>
+          <th style="width: 29%;" class="kpi-col">공통 액션 (横展開 共通)</th>
+          <th style="width: 30%;" class="kpi-col">韓国美容 特化 部分</th>
+          <th style="width: 18%;" class="phase4">완료 조건</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="kpi-name">S1 검증인 모집</td>
+          <td class="num">W2-W4 (2 週)</td>
+          <td>評価者 2 명 + 가이드 송부 + 트라이얼 5 件</td>
+          <td>在住者 1 + 美容 경험자 1 + p1-3 + N=10 trial</td>
+          <td class="num highlight">큐레이터 2 명 確定</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">S2 정답 데이터</td>
+          <td class="num">W4-W5 (1 週)</td>
+          <td>ground_truth N 件 + 4 지표 검증</td>
+          <td>calibration_n10 + v1_3_patch + v1_2_additions = N=15</td>
+          <td class="num highlight">IAA ≥ 80% + 4 조건 AND</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">S3 AI 검증</td>
+          <td class="num">W5-W6 (1 週)</td>
+          <td>AI 추론 ↔ ground_truth 비교 + 4 지표</td>
+          <td>P1-1 (5 段階) + P1-2 (11 항목) + L1/L2/L3</td>
+          <td class="num highlight">AI 一致率 ≥ 70%</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">S4 데모회 준비</td>
+          <td class="num">W6-W7 (2 週)</td>
+          <td>시나리오 + 5-7 명 참가자 + 사전 리허설</td>
+          <td>9 데모 페이지 + Yi Natsumi 인맥 5 명</td>
+          <td class="num highlight">5-7 명 確保 + 시나리오</td>
+        </tr>
+        <tr>
+          <td class="kpi-name">S5 데모회 + 응모</td>
+          <td class="num">W8-W10 (3 週)</td>
+          <td>데모 + 결과 反映 + 응모 송부</td>
+          <td>N=15 라이브 IAA + v0.6 final + CAC DM</td>
+          <td class="num gold">**送付 完了**</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div>
+      <h4>Stack & Live Demo</h4>
+      <p>
+        Claude Code (Cloudcode) · Claude Sonnet 4.6 · OpenAI Codex CLI · AWS Bedrock (Phase 2) · Next.js 16 + TypeScript + Tailwind · Supabase (PostgreSQL + RLS) · Cloudflare Pages.
+      </p>
+      <p class="footer-mono" style="margin-top: 8px;">
+        Live · korea-beauty-honne-review.pages.dev · 9 ページ (v1_jp / heatmap_jp / planner_jp / clinics_jp / curator_n15_jp + 4)
+      </p>
+      <p class="footer-mono" style="margin-top: 4px;">
+        GitHub · korea-beauty-honne-review (응모 1 주 前 公開 切替)
+      </p>
+      <p class="footer-mono" style="margin-top: 4px;">
+        Loom · 5 분 walkthrough (응모 마감 1 주 前 録画)
+      </p>
+    </div>
+    <div>
+      <h4>Documents · 6 + 5</h4>
+      <p>
+        プロンプト 6 種 (P1-1〜P1-6) + Codex 仕様書 5 種 (c-1〜c-4 + v1.3 patch) + framework_v1.md + erd_v1.md + workflow_v1.md。
+      </p>
+      <p class="footer-mono" style="margin-top: 8px;">
+        応募 시트 v0.3 · 21 セクション · 9 新規 + 4 強化
+      </p>
+    </div>
+    <div>
+      <h4>Submission</h4>
+      <p class="footer-author">シン・ブホン</p>
+      <p>クラスメソッドコリア株式会社<br>営業 / 新規事業</p>
+      <p class="footer-mono" style="margin-top: 6px;">2026-06-01 · v0.3 (Step 2 完了)</p>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

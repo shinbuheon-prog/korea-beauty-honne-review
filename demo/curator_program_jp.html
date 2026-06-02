@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>別添 ④ キュレーター制度 — 本音レビュー Platform</title>
+<style>
+  :root{
+    --mint:#0fb697;--mint-dark:#089174;--mint-bg:#e8faf5;
+    --charcoal:#1a2a33;--charcoal-soft:#3d4f5c;
+    --gold:#c8941a;--gold-bg:#fdf5dc;--gold-soft:#f4e2a5;
+    --red:#c83838;--red-bg:#fceaea;
+    --blue:#1976d2;--blue-bg:#e3f2fd;
+    --purple:#6a3eb8;--purple-dark:#4a2d8a;--purple-bg:#ede7f6;--purple-soft:#d1c4e9;
+    --gray-50:#f8fafb;--gray-100:#eef1f3;--gray-200:#d8dee2;--gray-300:#b8c2c8;--gray-500:#5d6e7c;
+    --shadow:0 4px 16px rgba(26,42,51,.1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  html,body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",-apple-system,sans-serif;color:var(--charcoal);line-height:1.65;background:#e9ecef;font-feature-settings:"palt"}
+  .slide{width:1280px;height:720px;margin:32px auto;background:#fff;box-shadow:var(--shadow);padding:56px 64px;page-break-after:always;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:8px}
+  .slide-num{position:absolute;bottom:20px;right:32px;color:var(--gray-300);font-size:12px;font-variant-numeric:tabular-nums;font-weight:600}
+  .slide-footer{position:absolute;bottom:20px;left:32px;color:var(--gray-300);font-size:11px;font-weight:500}
+  h1.title{font-size:48px;font-weight:700;line-height:1.25;margin-bottom:12px;color:var(--charcoal);letter-spacing:-.5px}
+  h1.title span.sub{display:block;font-size:20px;font-weight:500;color:var(--purple);margin-top:14px;line-height:1.5}
+  h2.slide-title{font-size:30px;font-weight:700;color:var(--charcoal);padding-bottom:14px;border-bottom:4px solid var(--purple);margin-bottom:22px;display:flex;align-items:center;gap:16px;letter-spacing:-.3px}
+  h2.slide-title .num{background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;box-shadow:0 2px 8px rgba(106,62,184,.3)}
+  h2.slide-title .badge{margin-left:auto;font-size:13px;background:var(--gold-bg);color:var(--gold);padding:8px 16px;border-radius:20px;font-weight:700}
+  h3{font-size:16px;color:var(--charcoal);margin:18px 0 10px;font-weight:700}
+  .lead{font-size:14px;color:var(--charcoal-soft);margin-bottom:18px;line-height:1.75}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--gray-100);vertical-align:middle}
+  th{background:var(--purple-bg);color:var(--purple);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--purple-soft)}
+  tr:nth-child(even) td{background:var(--gray-50)}
+  tr.highlight td{background:var(--gold-bg);font-weight:700;color:var(--charcoal)}
+  tr.total td{background:var(--purple-bg);font-weight:700;color:var(--purple)}
+  td.num-cell{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--gray-50);border-radius:12px;padding:18px;border-left:5px solid var(--purple)}
+  .card.gold{border-left-color:var(--gold);background:var(--gold-bg)}
+  .card.red{border-left-color:var(--red);background:var(--red-bg)}
+  .card.mint{border-left-color:var(--mint);background:var(--mint-bg)}
+  .card.blue{border-left-color:var(--blue);background:var(--blue-bg)}
+  .card h4{font-size:12.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-weight:700}
+  .cover-bg{background:linear-gradient(135deg,#0a1418 0%,var(--charcoal) 30%,var(--purple-dark) 80%,var(--purple) 100%);color:#fff}
+  .cover-bg h1.title,.cover-bg h1.title span.sub{color:#fff}
+  .rank-card{background:#fff;border:3px solid var(--gray-100);border-radius:14px;padding:20px 16px;text-align:center;position:relative;overflow:hidden;transition:transform .2s}
+  .rank-card.r1{border-color:#bdbdbd;background:linear-gradient(180deg,#fff 0%,#fafafa 100%)}
+  .rank-card.r2{border-color:#9e9e9e;background:linear-gradient(180deg,#fff 0%,#f0f0f0 100%)}
+  .rank-card.r3{border-color:var(--gold);background:linear-gradient(180deg,#fff 0%,var(--gold-bg) 100%)}
+  .rank-card.r4{border-color:var(--purple);background:linear-gradient(180deg,#fff 0%,var(--purple-bg) 100%)}
+  .rank-card .rank-name{font-size:15px;font-weight:700;color:var(--charcoal);text-transform:uppercase;letter-spacing:1.2px}
+  .rank-card .rank-fee{font-size:28px;font-weight:700;color:var(--purple);margin:12px 0;letter-spacing:-.5px}
+  .rank-card.r3 .rank-fee{color:var(--gold)}
+  .rank-card .rank-desc{font-size:12px;color:var(--charcoal-soft);line-height:1.6}
+  @media print{body{background:#fff}.slide{margin:0;box-shadow:none;border-radius:0}@page{size:1280px 720px;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<section class="slide cover-bg">
+  <div style="margin:auto 0">
+    <div style="font-size:14px;letter-spacing:4px;opacity:.85;margin-bottom:20px;font-weight:600">別添 ④ / 9 巻セット内 B カテゴリ (PoC 実行)</div>
+    <h1 class="title">キュレーター制度 (CSP モデル)<span class="sub">本音レビュー Platform — キュレーター + 在住ブロガー + メディアパートナーの 3 軸 + 4 ランク報酬</span></h1>
+    <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">2 → 30 名</strong><span style="font-size:12px;opacity:.85">Phase 1 → 2B 拡大</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">4 ランク</strong><span style="font-size:12px;opacity:.85">レギュラー → プラチナ</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">¥500-1,000</strong><span style="font-size:12px;opacity:.85">/ 件報酬</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">IAA 4 条件</strong><span style="font-size:12px;opacity:.85">AND 合格認証</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;left:64px;font-size:12px;opacity:.7;font-weight:500">応募者: シン・ブホン (クラスメソッドコリア株式会社) ・ 2026-06-02 v1.0</div>
+</section>
+
+<!-- Slide 2: CSP モデル -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">1</span>CSP モデル (Curator-Sponsor-Partner) の 3 軸<span class="badge">生態系</span></h2>
+  <p class="lead">キュレーター (個人) + 在住ブロガー + メディアパートナーの 3 軸で生態系を構成。PoC W26 時点で累計 50-100 名。</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h4>① キュレーター (Curator)</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--purple);margin:8px 0;line-height:1.5">個人ラベリング + IAA 測定</div>
+      <ul style="font-size:12.5px;color:var(--charcoal-soft);padding-left:20px;line-height:1.85">
+        <li><strong>役割</strong>: N=15 + 新規レビューの 5 段階 + 11 項目ラベリング</li>
+        <li><strong>報酬</strong>: ¥500-1,000/件 (4 ランク)</li>
+        <li><strong>Phase 1</strong>: 2 名 / <strong>Phase 2B</strong>: 30 名</li>
+        <li><strong>Phase 4</strong>: 50-100 名</li>
+      </ul>
+    </div>
+
+    <div class="card gold">
+      <h4>② 在住ブロガー (Sponsor)</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--gold);margin:8px 0;line-height:1.5">コンテンツ共有 + 募集チャネル</div>
+      <ul style="font-size:12.5px;color:var(--charcoal-soft);padding-left:20px;line-height:1.85">
+        <li><strong>役割</strong>: コンテンツ協業 + キュレーター募集</li>
+        <li><strong>報酬</strong>: コンテンツ広告シェア 30% + 1 件 ¥1,500</li>
+        <li><strong>Phase 2A</strong>: 2-3 名 / <strong>Phase 2B</strong>: 5-10 名</li>
+        <li><strong>Phase 4</strong>: 20-30 名</li>
+      </ul>
+    </div>
+
+    <div class="card blue">
+      <h4>③ メディアパートナー (Partner)</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--blue);margin:8px 0;line-height:1.5">API 連携 + コンテンツ転載</div>
+      <ul style="font-size:12.5px;color:var(--charcoal-soft);padding-left:20px;line-height:1.85">
+        <li><strong>役割</strong>: コンテンツ転載 + API 活用</li>
+        <li><strong>報酬</strong>: 広告収益シェア 5-10%</li>
+        <li><strong>Phase 3</strong>: 2-3 媒体 / <strong>Phase 4</strong>: 5-10 媒体</li>
+        <li><strong>対象</strong>: 美容通信 / K-beauty / KBS World</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:18px;padding:14px;background:var(--mint-bg);border-radius:10px;font-size:13px;border-left:4px solid var(--mint-dark)">
+    <strong>3 軸連動</strong>: ① キュレーターのラベリング → ② 在住ブロガーのコンテンツ共有 → ③ メディアパートナーの転載 = <strong>共通の本音認証標準</strong>の生態系。
+  </div>
+
+  <div class="slide-footer">別添 ④ キュレーター制度 v1.0</div>
+  <div class="slide-num">2 / 8</div>
+</section>
+
+<!-- Slide 3: 4 ランク -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">2</span>4 ランク制度 (レギュラー → プラチナ)<span class="badge">段階的昇格</span></h2>
+  <p class="lead">キュレーターの 4 ランク制度。IAA 4 条件達成 + 件数 + 経歴に応じた段階的昇格。</p>
+
+  <div class="grid-4">
+    <div class="rank-card r1">
+      <div class="rank-name">レギュラー</div>
+      <div class="rank-fee">¥500 / 件</div>
+      <div class="rank-desc">入会直後の初回ランク + IAA 1 次通過のみ + 月 1-5 件</div>
+    </div>
+    <div class="rank-card r2">
+      <div class="rank-name">シルバー</div>
+      <div class="rank-fee">¥650 / 件</div>
+      <div class="rank-desc">IAA 4 条件 AND 達成 + 累計 20 件 + 月 5-10 件 + 在住推薦</div>
+    </div>
+    <div class="rank-card r3">
+      <div class="rank-name">ゴールド</div>
+      <div class="rank-fee">¥800 / 件</div>
+      <div class="rank-desc">シルバー 6 ヶ月持続 + 累計 50 件 + キュレーター募集 1-2 名 + 検証品質優秀</div>
+    </div>
+    <div class="rank-card r4">
+      <div class="rank-name">プラチナ</div>
+      <div class="rank-fee">¥1,000 / 件</div>
+      <div class="rank-desc">ゴールド 12 ヶ月持続 + 累計 100 件 + キュレーター募集 5+ 名 + Top 5 インフルエンサー化</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">ランク別月収 + EVP</h3>
+  <table>
+    <tr><th>ランク</th><th>件数/月</th><th>1 件報酬</th><th>月収</th><th>EVP (価値提案)</th></tr>
+    <tr><td>レギュラー</td><td>1-5</td><td>¥500</td><td class="num-cell">¥500-2,500</td><td>入門 + IAA 学習</td></tr>
+    <tr><td>シルバー</td><td>5-10</td><td>¥650</td><td class="num-cell">¥3,250-6,500</td><td>本格副業 + 認証資格</td></tr>
+    <tr><td>ゴールド</td><td>10-20</td><td>¥800</td><td class="num-cell">¥8,000-16,000</td><td>キュレーター専門家認定</td></tr>
+    <tr class="highlight"><td>プラチナ</td><td>20-30+</td><td>¥1,000</td><td class="num-cell">¥20,000-30,000+</td><td>インフルエンサー化 + Phase 2 パートナー</td></tr>
+  </table>
+
+  <div class="slide-footer">別添 ④ キュレーター制度 v1.0</div>
+  <div class="slide-num">3 / 8</div>
+</section>
+
+<!-- Slide 4: IAA 4 条件 AND -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">3</span>IAA 4 条件 AND (合格認証の標準)<span class="badge">測定軸</span></h2>
+  <p class="lead">キュレーターの IAA 測定 = 4 軸の AND 結合 = 単純一致率のみの SaaS と差別化する。</p>
+
+  <div class="grid-4">
+    <div class="card">
+      <h4>① 単純一致率</h4>
+      <div style="font-size:32px;font-weight:700;color:var(--purple);margin:10px 0;letter-spacing:-.5px">≥ 80%</div>
+      <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.6">AI ↔ キュレーターの 5 段階 + 11 項目 + L ラベルの単純一致比率</div>
+    </div>
+    <div class="card gold">
+      <h4>② Weighted κ</h4>
+      <div style="font-size:32px;font-weight:700;color:var(--gold);margin:10px 0;letter-spacing:-.5px">≥ 0.6</div>
+      <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.6">Linear Weighted Cohen's κ = 5 段階の加重平均一致</div>
+    </div>
+    <div class="card mint">
+      <h4>③ Signal IoU</h4>
+      <div style="font-size:32px;font-weight:700;color:var(--mint-dark);margin:10px 0;letter-spacing:-.5px">≥ 0.6</div>
+      <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.6">シグナル ID (S5/S4/N3/P2/P1) の Intersection over Union</div>
+    </div>
+    <div class="card red">
+      <h4>④ 11 項目差</h4>
+      <div style="font-size:32px;font-weight:700;color:var(--red);margin:10px 0;letter-spacing:-.5px">≤ 1</div>
+      <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.6">11 項目の抽出値の差の平均 (1 項目以内)</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;padding:18px;background:var(--gold-bg);border-radius:12px;border-left:4px solid var(--gold)">
+    <strong style="font-size:15px;color:var(--charcoal)">4 条件 AND の意義</strong>
+    <p style="font-size:13.5px;color:var(--charcoal-soft);margin-top:8px;line-height:1.75">
+      単純一致率 (80%) のみの SaaS と差別化 = 「4 軸の同時達成」 = <strong>誤判定を 4 段階でフィルタリング</strong>。キュレーター合格認証の発行 = ランク昇格 + 報酬上昇 + EVP 強化。
+    </p>
+  </div>
+
+  <h3 style="margin-top:16px">測定ツールの自動化</h3>
+  <ul style="font-size:13px;color:var(--charcoal-soft);padding-left:24px;line-height:1.8">
+    <li><strong>w9_curator_iaa.py</strong>: 4 指標の自動計算 + 4 条件 AND の自動評価 (Cloudcode 自動化の一部)</li>
+    <li><strong>測定周期</strong>: Phase 1 = 月 1 回 / Phase 2 = 週 1 回 / Phase 4 = 連続</li>
+    <li><strong>合格認証発行</strong>: Phase 1 = 手作業 / Phase 2 = 自動 + キュレーターへのメール通知</li>
+  </ul>
+
+  <div class="slide-footer">別添 ④ キュレーター制度 v1.0</div>
+  <div class="slide-num">4 / 8</div>
+</section>
+
+<!-- Slide 5: 큐레이터 모집 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">4</span>キュレーター募集 ・ 選定基準<span class="badge">2 → 30 名</span></h2>
+
+  <div class="grid-2">
+    <div>
+      <h3>募集チャネル (Phase 1 → Phase 2)</h3>
+      <table>
+        <tr><th>チャネル</th><th>Phase 1 (2 名)</th><th>Phase 2B (30 名)</th></tr>
+        <tr><td>Yi Natsumi さん 紹介</td><td>★★★ 主</td><td>★ 事後確認</td></tr>
+        <tr><td>在住ブロガーの推薦</td><td>—</td><td>★★★ 主</td></tr>
+        <tr><td>SNS (X / Instagram)</td><td>—</td><td>★★ 募集広告</td></tr>
+        <tr><td>美容関連コミュニティ</td><td>—</td><td>★★ 広告 + 後日談</td></tr>
+        <tr><td>応募パッケージのキュレーターガイド</td><td>—</td><td>★★★ 主</td></tr>
+      </table>
+
+      <h3 style="margin-top:16px">選定基準 (5 つ)</h3>
+      <ul style="font-size:12.5px;color:var(--charcoal-soft);padding-left:22px;line-height:1.85">
+        <li><strong>① 日本人視点</strong>: 日本人 / 韓国在住の日本人 / 両国経験のいずれか 1</li>
+        <li><strong>② 美容経験</strong>: 自身の訪韓経験 1+ 回または在住韓国 1+ 年</li>
+        <li><strong>③ 語学能力</strong>: 韓国語 + 日本語のいずれか 1 (両国 + 加点)</li>
+        <li><strong>④ トライアル通過</strong>: 5 件ラベリングの IAA 1 次 ≥ 70%</li>
+        <li><strong>⑤ 月 5 件意欲</strong>: Phase 2 で月 5 件ラベリングの意欲</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>5 価値観 (EVP)</h3>
+      <div class="card">
+        <h4>① 韓国美容専門性の標準化</h4>
+        <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.7">暗黙知の形式知化 = キュレーター自身の専門性の標準化</div>
+      </div>
+      <div class="card mint" style="margin-top:10px">
+        <h4>② 副業収益の持続性</h4>
+        <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.7">月 ¥3,000-30,000 の安定副業収益 + 4 ランク昇格</div>
+      </div>
+      <div class="card gold" style="margin-top:10px">
+        <h4>③ AI との共同検証</h4>
+        <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.7">AI 出力の検証 + 自身の判断の可視化 = AI 時代の新たな働き方</div>
+      </div>
+      <div class="card blue" style="margin-top:10px">
+        <h4>④ インフルエンサー化のトリガー</h4>
+        <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.7">プラチナランク達成時 = インフルエンサー化 + Phase 2 パートナーのトリガー</div>
+      </div>
+      <div class="card red" style="margin-top:10px">
+        <h4>⑤ 社会価値創出</h4>
+        <div style="font-size:12.5px;color:var(--charcoal-soft);line-height:1.7">日本人美容客の救済 ¥10-20 億 / 年への定量貢献</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ④ キュレーター制度 v1.0</div>
+  <div class="slide-num">5 / 8</div>
+</section>
+
+<!-- Slide 6: 큐레이터 경제 시뮬 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">5</span>キュレーター経済シミュレーション (Phase 別)<span class="badge">¥1,524 万累計</span></h2>
+
+  <table>
+    <tr><th>Phase</th><th>キュレーター数</th><th>1 名 月件</th><th>1 件平均報酬</th><th>キュレーター累計報酬 / 年</th><th>会社シェア (30%) / 年</th></tr>
+    <tr><td>Phase 1 (W2-W10)</td><td>2 名</td><td>5 件</td><td class="num-cell">¥500</td><td class="num-cell">¥6 万</td><td class="num-cell">¥1.8 万</td></tr>
+    <tr><td>Phase 2A (W11-W18)</td><td>10 名</td><td>5 件</td><td class="num-cell">¥600 平均</td><td class="num-cell">¥36 万</td><td class="num-cell">¥10.8 万</td></tr>
+    <tr class="highlight"><td>Phase 2B (W19-W26)</td><td>30 名</td><td>5 件</td><td class="num-cell">¥700 平均</td><td class="num-cell">¥126 万</td><td class="num-cell">¥37.8 万</td></tr>
+    <tr><td>Phase 3 (FY27)</td><td>50 名</td><td>7 件</td><td class="num-cell">¥800 平均</td><td class="num-cell">¥336 万</td><td class="num-cell">¥100.8 万</td></tr>
+    <tr><td>Phase 4 (FY30+)</td><td>100 名</td><td>10 件</td><td class="num-cell">¥850 平均</td><td class="num-cell">¥1,020 万</td><td class="num-cell">¥306 万</td></tr>
+    <tr class="total"><td>5 年累計</td><td>—</td><td>—</td><td>—</td><td class="num-cell">約 ¥1,524 万</td><td class="num-cell">約 ¥457 万</td></tr>
+  </table>
+
+  <div class="grid-2" style="margin-top:18px">
+    <div class="card mint">
+      <h4>キュレーター経済の持続性</h4>
+      <div style="font-size:13px;color:var(--charcoal-soft);line-height:1.75">
+        4 ランク + EVP + 社会価値 = <strong>持続可能な副業モデル</strong>。日本平均副業収益 ¥3-5 万/月と同水準。
+      </div>
+    </div>
+    <div class="card gold">
+      <h4>会社シェアの意義</h4>
+      <div style="font-size:13px;color:var(--charcoal-soft);line-height:1.75">
+        会社シェア 30% = キュレーター報酬の安定性 + 会社のデータ資産化 (Phase 2 API の基盤)。
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ④ キュレーター制度 v1.0</div>
+  <div class="slide-num">6 / 8</div>
+</section>
+
+<!-- Slide 7: 韓国美容 5 階層 拡張 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">6</span>キュレーターの韓国美容領域内 5 階層拡張 (Phase 2+)<span class="badge">+¥160-270 億市場</span></h2>
+  <p class="lead">他業界への分散ではなく「日本人向け 韓国美容 本音レビュー Platform」 領域内での深堀 + 周辺 + B2B 拡張。既存キュレーターの再活用が容易。</p>
+
+  <table>
+    <tr><th>階層</th><th>韓国美容領域内拡張</th><th>キュレーター専門性</th><th>キュレーター数 (Phase 4)</th><th>月収平均</th></tr>
+    <tr><td><strong>L1 (本 PoC)</strong></td><td>美容皮膚科 (ボトックス / フィラー 等)</td><td>美容皮膚科訪韓経験 / 在住者</td><td>30 名 (PoC 終了)</td><td class="num-cell">¥3,000-30,000</td></tr>
+    <tr><td>L2</td><td>整形外科 + 韓医院 + 歯科美容</td><td>領域別経験者 (整形 / 韓方 / 歯科)</td><td>20-30 名</td><td class="num-cell">¥8,000-18,000</td></tr>
+    <tr><td>L3</td><td>訪韓美容ジャーニー (回復期ホテル + 食事 + 動線)</td><td>美容旅行コーディネーター経験</td><td>10-15 名</td><td class="num-cell">¥6,000-12,000</td></tr>
+    <tr><td>L4</td><td>在住日本人の韓国美容情報 (定期メンテ + 韓方)</td><td>韓国在住長期 (3 年以上)</td><td>15-20 名</td><td class="num-cell">¥7,000-13,000</td></tr>
+    <tr><td>L5</td><td>B2B データ分析 (ベンチマーク + 分析)</td><td>美容業界アナリスト / 在住記者</td><td>5-10 名</td><td class="num-cell">¥10,000-25,000</td></tr>
+    <tr class="highlight"><td>累計 (L1-L5)</td><td>韓国美容領域内段階的拡張</td><td>—</td><td>80-105 名</td><td class="num-cell">¥34,000-98,000 (階層別平均)</td></tr>
+  </table>
+
+  <div style="margin-top:18px;padding:14px;background:var(--purple-bg);border-radius:10px;font-size:13px;border-left:4px solid var(--purple)">
+    <strong>5 階層共通のキュレーター制度</strong>: 4 ランク + IAA 4 条件 AND + EVP + 社会価値 = <strong>韓国美容領域内でのキュレーター経済の段階的拡張</strong>。L1 PoC のキュレーター 30 名がそのまま L2-L5 で再活用可能 = ブランド一貫性 + 育成コスト最小化。
+  </div>
+
+  <div class="slide-footer">別添 ④ キュレーター制度 v1.0</div>
+  <div class="slide-num">7 / 8</div>
+</section>
+
+<!-- Slide 8: 결론 -->
+<section class="slide cover-bg">
+  <div style="margin:auto 0">
+    <div style="font-size:14px;letter-spacing:4px;opacity:.85;margin-bottom:20px;font-weight:600">キュレーター制度の軸</div>
+    <h1 class="title" style="font-size:34px;line-height:1.4">
+      CSP 3 軸 + 4 ランク + IAA 4 条件 AND + 5 価値観 EVP →<br>
+      Phase 1 (2 名) → Phase 2B (30 名) → Phase 4 (100 名)
+    </h1>
+    <div style="font-size:15px;opacity:.92;margin-top:24px;line-height:1.8">
+      持続可能なキュレーター経済 + 韓国美容領域内 5 階層拡張の標準化 = <strong>韓国美容本音認証の社会標準化</strong>のトリガー。PoC W26 時点での 30 名のキュレーター = Phase 2 (FY27) の L2 美容医療深堀 ¥1,500-3,000 万売上の基盤 + 既存育成資産の再活用。
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;left:64px;font-size:12px;opacity:.7;font-weight:500">別添 ④ キュレーター制度 v1.0 (2026-06-02) ・ シン・ブホン</div>
+  <div class="slide-num" style="color:rgba(255,255,255,.5)">8 / 8</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>別添 ② マーケティング戦略 — 本音レビュー Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --mint:#0fb697;--mint-dark:#089174;--mint-bg:#e8faf5;--mint-soft:#c8eee2;
+    --charcoal:#1a2a33;--charcoal-soft:#3d4f5c;--charcoal-light:#5d6e7c;
+    --gold:#c8941a;--gold-bg:#fdf5dc;--gold-soft:#f4e2a5;
+    --red:#c83838;--red-bg:#fceaea;--red-soft:#f5c5c5;
+    --blue:#1976d2;--blue-bg:#e3f2fd;--blue-soft:#bbdefb;
+    --gray-50:#f8fafb;--gray-100:#eef1f3;--gray-200:#d8dee2;--gray-300:#b8c2c8;--gray-500:#5d6e7c;
+    --shadow:0 4px 16px rgba(26,42,51,.1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  html,body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",-apple-system,sans-serif;color:var(--charcoal);line-height:1.65;background:#e9ecef;font-feature-settings:"palt"}
+  .slide{width:1280px;height:720px;margin:32px auto;background:#fff;box-shadow:var(--shadow);padding:56px 64px;page-break-after:always;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:8px}
+  .slide-num{position:absolute;bottom:20px;right:32px;color:var(--gray-300);font-size:12px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.5px}
+  .slide-footer{position:absolute;bottom:20px;left:32px;color:var(--gray-300);font-size:11px;font-weight:500}
+  h1.title{font-size:48px;font-weight:700;line-height:1.25;margin-bottom:12px;color:var(--charcoal);letter-spacing:-.5px}
+  h1.title span.sub{display:block;font-size:20px;font-weight:500;color:var(--gold);margin-top:14px;line-height:1.5;letter-spacing:0}
+  h2.slide-title{font-size:32px;font-weight:700;color:var(--charcoal);padding-bottom:16px;border-bottom:4px solid var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:16px;letter-spacing:-.3px}
+  h2.slide-title .num{background:linear-gradient(135deg,var(--gold),#a87714);color:#fff;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;box-shadow:0 2px 8px rgba(200,148,26,.3)}
+  h2.slide-title .badge{margin-left:auto;font-size:13px;background:var(--mint-bg);color:var(--mint-dark);padding:8px 16px;border-radius:20px;font-weight:700;letter-spacing:.3px}
+  h3{font-size:17px;color:var(--charcoal);margin:20px 0 10px;font-weight:700;letter-spacing:-.2px}
+  .lead{font-size:15px;color:var(--charcoal-soft);margin-bottom:24px;line-height:1.75}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--gray-100);vertical-align:middle}
+  th{background:var(--gold-bg);color:var(--gold);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--gold-soft)}
+  tr:nth-child(even) td{background:var(--gray-50)}
+  tr.highlight td{background:var(--mint-bg);font-weight:700;color:var(--charcoal)}
+  tr.total td{background:var(--gold-bg);font-weight:700;color:var(--gold);border-top:2px solid var(--gold)}
+  td.num-cell{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--gray-50);border-radius:12px;padding:20px;border-left:5px solid var(--gold);transition:transform .2s}
+  .card.mint{border-left-color:var(--mint);background:var(--mint-bg)}
+  .card.red{border-left-color:var(--red);background:var(--red-bg)}
+  .card.blue{border-left-color:var(--blue);background:var(--blue-bg)}
+  .card h4{font-size:13px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;font-weight:700}
+  .card .big{font-size:32px;font-weight:700;color:var(--charcoal);margin:8px 0;line-height:1.2;letter-spacing:-.5px}
+  .card .desc{font-size:13px;color:var(--charcoal-soft);line-height:1.65}
+  .cover-bg{background:linear-gradient(135deg,#0a1418 0%,var(--charcoal) 30%,#a87714 80%,var(--gold) 100%);color:#fff}
+  .cover-bg h1.title,.cover-bg h1.title span.sub{color:#fff}
+  .funnel{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px}
+  .funnel-step{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-radius:10px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .funnel-step .num{font-size:22px;font-weight:700;min-width:80px;letter-spacing:-.5px}
+  .funnel-step .desc{flex:1;text-align:center;font-size:13px;font-weight:600;opacity:.98;padding:0 16px}
+  .funnel-step .conv{font-size:12px;opacity:.92;font-weight:600;min-width:90px;text-align:right}
+  .chart-wrap{position:relative;height:300px;margin-top:12px}
+  @media print{body{background:#fff}.slide{margin:0;box-shadow:none;border-radius:0}@page{size:1280px 720px;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<section class="slide cover-bg">
+  <div style="margin:auto 0">
+    <div style="font-size:14px;letter-spacing:4px;opacity:.85;margin-bottom:20px;font-weight:600">別添 ② / 9 巻セット内 B カテゴリ (PoC 実行)</div>
+    <h1 class="title">マーケティング戦略<span class="sub">本音レビュー Platform — 3 段階ファネル (プロモーション → ファン → 有料化) + 8 チャネル + LTV/CAC 6.7 倍</span></h1>
+    <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">¥20 万</strong><span style="font-size:12px;opacity:.85">広告累計投資 (8 チャネル)</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">15,000 名</strong><span style="font-size:12px;opacity:.85">流入 → 会員 1,000 名</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">30 名</strong><span style="font-size:12px;opacity:.85">課金 = ¥15,000/月 (中間)</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">6.7 倍</strong><span style="font-size:12px;opacity:.85">LTV/CAC (¥6,000 / ¥900)</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;left:64px;font-size:12px;opacity:.7;font-weight:500">応募者: シン・ブホン (クラスメソッドコリア株式会社) ・ 2026-06-02 v1.0</div>
+</section>
+
+<!-- Slide 2: 共通の敵 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">1</span>共通の敵 — 「PR/本音 識別困難の壁」<span class="badge">マーケ起点</span></h2>
+  <p class="lead">全ステークホルダー (ユーザー / キュレーター / CEO / パートナー) が共有する「共通の敵」の明示化 = 全メッセージの統一軸。</p>
+
+  <div class="grid-2">
+    <div>
+      <h3>5 情報源の構造的課題</h3>
+      <table>
+        <tr><th>情報源</th><th>主な課題</th></tr>
+        <tr><td>① Instagram</td><td>95% が PR / 案件表記なし</td></tr>
+        <tr><td>② Q&A サイト</td><td>本音多も検証不能</td></tr>
+        <tr><td>③ 在住ブログ</td><td>更新頻度低</td></tr>
+        <tr><td>④ YouTube vlog</td><td>1 クリニック 1 映像 比較不能</td></tr>
+        <tr><td>⑤ クリニック公式</td><td>100% PR</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>救済可能な機会損失</h3>
+      <div class="card red">
+        <h4>現状の損失</h4>
+        <div class="big">¥30-50 億 / 年</div>
+        <div class="desc">8-12 万名 × ¥30-50 万 × 後悔率 5-10% (再訪後悔率 22-28%)</div>
+      </div>
+      <div class="card mint" style="margin-top:16px">
+        <h4>救済後の効果</h4>
+        <div class="big" style="color:var(--mint-dark)">¥10-20 億 / 年</div>
+        <div class="desc">Phase 4 時点での救済 (1/3 改善推定)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ② マーケティング戦略 v1.0</div>
+  <div class="slide-num">2 / 10</div>
+</section>
+
+<!-- Slide 3: 5 セグメント メッセージ -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">2</span>5 セグメント別メッセージ設計<span class="badge">統一軸</span></h2>
+  <p class="lead">「共通の敵」 (PR/本音の壁) を 5 セグメント別に変換したメッセージ。すべてのチャネルで統一する。</p>
+
+  <table>
+    <tr><th>セグメント</th><th>コアメッセージ</th><th>核心価値訴求</th><th>CTA</th></tr>
+    <tr><td>① 訪韓検討中 (1-3 ヶ月前)</td><td>「3.5 時間の検索を 30 分に」</td><td>5 段階シグナル + 11 項目の即時表示</td><td>Free 会員登録 → 初回レビュー 5 件</td></tr>
+    <tr><td>② 訪韓経験者 (帰国後)</td><td>「次回訪韓の後悔ゼロ比較表」</td><td>苦痛ヒート + L1/L2/L3 + 累計シミュレーション</td><td>SNS フォロワー + レビュー投稿</td></tr>
+    <tr><td>③ 在住の日本人美容客</td><td>「在住者だけが知る本音を共有しよう」</td><td>キュレーター報酬 + 4 ランク</td><td>キュレーター募集申込</td></tr>
+    <tr><td>④ 美容関心層 (ブロード)</td><td>「韓国美容の本物を AI が 5 段階で判定」</td><td>シグナル ID 学習 + 60 パターン</td><td>SNS フォロー</td></tr>
+    <tr><td>⑤ クリニック ・ メディア</td><td>「本音認証 ⭐⭐⭐⭐⭐ クリニックで信頼強化」</td><td>広告パッケージ + API 公開</td><td>広告協業申込</td></tr>
+  </table>
+
+  <div class="slide-footer">別添 ② マーケティング戦略 v1.0</div>
+  <div class="slide-num">3 / 10</div>
+</section>
+
+<!-- Slide 4: 3 段階 ファネル -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">3</span>3 段階ファネル (プロモーション → ファン → 有料化)<span class="badge">AARRR</span></h2>
+
+  <div class="funnel">
+    <div class="funnel-step" style="background:linear-gradient(90deg,#1976d2,#1565c0);width:100%"><span class="num">15,000</span><span class="desc">訪問 (LP / SNS / 8 チャネル流入) ← Phase 2A 広告 ¥20 万</span><span class="conv">100%</span></div>
+    <div class="funnel-step" style="background:linear-gradient(90deg,#1565c0,#0d47a1);width:90%"><span class="num">2,000</span><span class="desc">会員登録 (メール + SNS フォロー)</span><span class="conv">CVR 13%</span></div>
+    <div class="funnel-step" style="background:linear-gradient(90deg,#0fb697,#089174);width:75%"><span class="num">1,600</span><span class="desc">初回レビュー体験 (Free レビュー 5 件 + 11 項目)</span><span class="conv">CVR 80%</span></div>
+    <div class="funnel-step" style="background:linear-gradient(90deg,#089174,#066b59);width:55%"><span class="num">1,000</span><span class="desc">再訪問 = ファン確保 ⭐ (メールリテンション)</span><span class="conv">CVR 60%</span></div>
+    <div class="funnel-step" style="background:linear-gradient(90deg,#c8941a,#a87714);width:35%"><span class="num">150</span><span class="desc">Free Trial 申込 (月額 ¥500 の 14 日無料)</span><span class="conv">CVR 15%</span></div>
+    <div class="funnel-step" style="background:linear-gradient(90deg,#c83838,#a32d2d);width:22%"><span class="num">30</span><span class="desc">Paid 転換 (中間) = ¥15,000/月 = ¥180,000 LTV 累計 ⭐⭐</span><span class="conv">CVR 20%</span></div>
+  </div>
+
+  <div style="margin-top:18px;padding:16px;background:var(--mint-bg);border-radius:10px;font-size:13.5px;border-left:4px solid var(--mint-dark)">
+    <strong style="color:var(--charcoal)">核心</strong>: 15,000 流入の 6.7% = 1,000 名ファン → ファンの 15% = 150 名 Trial → Trial の 20% = 30 名課金 (中間)。<strong>全体 CVR 3%</strong> = 日本 SaaS 平均 (2-5%) の中位。
+  </div>
+
+  <div class="slide-footer">別添 ② マーケティング戦略 v1.0</div>
+  <div class="slide-num">4 / 10</div>
+</section>
+
+<!-- Slide 5: 8 チャネル -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">4</span>8 チャネル広告 ROI ・ 流入配分<span class="badge">CAC 平均 ¥13</span></h2>
+
+  <div class="grid-2">
+    <div>
+      <div class="chart-wrap"><canvas id="chart5"></canvas></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>チャネル</th><th>月流入</th><th>CAC</th><th>2 ヶ月累計費用</th></tr>
+        <tr><td>X (Twitter)</td><td>2,500 名</td><td>¥40</td><td class="num-cell">¥20 万</td></tr>
+        <tr><td>Instagram + インフル</td><td>1,500 名</td><td>¥30</td><td class="num-cell">¥9 万</td></tr>
+        <tr><td>Threads</td><td>1,000 名</td><td>¥20</td><td class="num-cell">¥4 万</td></tr>
+        <tr><td>YouTube</td><td>800 名</td><td>¥50</td><td class="num-cell">¥8 万</td></tr>
+        <tr><td>TikTok</td><td>600 名</td><td>¥30</td><td class="num-cell">¥3.6 万</td></tr>
+        <tr><td>5ch / 知恵袋</td><td>400 名</td><td>¥0</td><td class="num-cell">¥0 (organic)</td></tr>
+        <tr><td>Note / Zenn</td><td>300 名</td><td>¥0</td><td class="num-cell">¥0 (organic)</td></tr>
+        <tr><td>メールリテンション</td><td>300 名</td><td>¥0</td><td class="num-cell">¥0 (organic)</td></tr>
+        <tr class="total"><td>合計</td><td>7,400 名/月</td><td>¥13</td><td class="num-cell">¥20 万</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ② マーケティング戦略 v1.0</div>
+  <div class="slide-num">5 / 10</div>
+</section>
+
+<!-- Slide 6: TOFU/MOFU/BOFU -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">5</span>TOFU / MOFU / BOFU の核心メッセージ<span class="badge">認知 → 興味 → 行動</span></h2>
+
+  <div class="grid-3">
+    <div class="card blue" style="height:100%">
+      <h4 style="color:var(--blue)">TOFU (認知形成)</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--charcoal);margin:10px 0;line-height:1.5">「韓国美容の PR 70-80% / 本音をどう識別する?」</div>
+      <div class="desc"><strong>疑問提起</strong> + 「⭐⭐⭐⭐⭐ 本音レビュー」 の即時実演。</div>
+      <div style="margin-top:14px;padding:12px;background:#fff;border-radius:8px;font-size:12.5px;border:1px solid var(--blue-soft)">
+        <strong>チャネル</strong>: X / Instagram / YouTube (ブロード)<br>
+        <strong>コンテンツ</strong>: 「PR 5 つの見分け方」 「⭐ 5 本音レビューの第一印象」<br>
+        <strong>KPI</strong>: 流入 15,000 名 / 月
+      </div>
+    </div>
+
+    <div class="card mint" style="height:100%">
+      <h4 style="color:var(--mint-dark)">MOFU (興味形成)</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--charcoal);margin:10px 0;line-height:1.5">「3.5h → 30 分 86% 削減」 + IAA 80% の信頼性</div>
+      <div class="desc"><strong>定量効果</strong> + キュレーター IAA 4 条件 AND の信頼性実演。</div>
+      <div style="margin-top:14px;padding:12px;background:#fff;border-radius:8px;font-size:12.5px;border:1px solid var(--mint-soft)">
+        <strong>チャネル</strong>: メールシーケンス 7 通 + Note / Zenn (深堀)<br>
+        <strong>コンテンツ</strong>: 「11 項目比較表の作り方」 「キュレーターの視点」<br>
+        <strong>KPI</strong>: 会員 2,000 → ファン 1,000 名
+      </div>
+    </div>
+
+    <div class="card" style="height:100%">
+      <h4 style="color:var(--gold)">BOFU (行動喚起)</h4>
+      <div style="font-size:18px;font-weight:700;color:var(--charcoal);margin:10px 0;line-height:1.5">「Free 14 日 → ¥500/月課金」 + LTV/CAC 6.7 倍</div>
+      <div class="desc"><strong>転換トリガー</strong> + Annual オプション + Free 価値強化。</div>
+      <div style="margin-top:14px;padding:12px;background:#fff;border-radius:8px;font-size:12.5px;border:1px solid var(--gold-soft)">
+        <strong>チャネル</strong>: LP + メールマーケ (直接)<br>
+        <strong>コンテンツ</strong>: 「Free Trial 開始」 + 「価格比較表」<br>
+        <strong>KPI</strong>: Trial 150 → 課金 30 名 (中間)
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ② マーケティング戦略 v1.0</div>
+  <div class="slide-num">6 / 10</div>
+</section>
+
+<!-- Slide 7: 메일 시퀀스 7 통 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">6</span>メールシーケンス 7 通 (会員 → ファン → 有料化)<span class="badge">自動リテンション</span></h2>
+  <p class="lead">会員登録直後の 7 通メールシーケンス。Day 0 〜 Day 30 で段階的に価値を伝達 + Free Trial への誘導。</p>
+
+  <table>
+    <tr><th>#</th><th>タイミング</th><th>件名</th><th>コア内容</th><th>CTA</th></tr>
+    <tr><td>1</td><td>Day 0 (登録直後)</td><td>「韓国美容の本音をご確認ください」</td><td>登録歓迎 + 初回レビュー 5 件の即時送信</td><td>「レビューを見る (Free)」</td></tr>
+    <tr><td>2</td><td>Day 2</td><td>「⭐⭐⭐⭐⭐ ボトックス 5 件の本音」</td><td>人気施術カテゴリの ⭐ 5 レビュー</td><td>「さらに見る (Free)」</td></tr>
+    <tr><td>3</td><td>Day 5</td><td>「3.5 時間検索を 30 分に」</td><td>定量効果の強化 + 時間削減の価値</td><td>「11 項目比較表を見る」</td></tr>
+    <tr><td>4</td><td>Day 10</td><td>「キュレーター IAA 4 条件 AND の信頼性」</td><td>キュレーター制度 + IAA 合格認証の説明</td><td>「キュレーターガイドサイトを見る」</td></tr>
+    <tr><td>5</td><td>Day 15</td><td>「1 日のはしご累計苦痛シミュレーション」</td><td>苦痛総合 + 1 日プランナーの価値</td><td>「1 日プランナーを試す」</td></tr>
+    <tr><td>6</td><td>Day 20</td><td>「Free Trial 14 日無料で全機能体験」</td><td>有料の価値 + Free の限界 + Trial 申込</td><td>「Free Trial 開始 (¥500/月の 14 日無料)」</td></tr>
+    <tr class="highlight"><td>7</td><td>Day 30</td><td>「Annual 課金で 10% 割引 ¥5,400/年」</td><td>Annual オプション + 1 年 LTV の可視化</td><td>「Annual 課金 + 1 年割引」</td></tr>
+  </table>
+
+  <div style="margin-top:16px;padding:14px;background:var(--gray-50);border-radius:10px;font-size:13px;border-left:4px solid var(--gold)">
+    <strong>測定</strong>: メール開封率 ≥ 30% (Day 0 = 60% → Day 30 = 15% の段階的減少) + CTA クリック率 ≥ 5%。
+  </div>
+
+  <div class="slide-footer">別添 ② マーケティング戦略 v1.0</div>
+  <div class="slide-num">7 / 10</div>
+</section>
+
+<!-- Slide 8: 콘텐츠 카렌다 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">7</span>コンテンツカレンダー (週 ・ 月別)<span class="badge">Phase 2A-2B</span></h2>
+
+  <table>
+    <tr><th>週</th><th>X (Twitter)</th><th>Instagram</th><th>Note / Zenn</th><th>YouTube</th></tr>
+    <tr><td>W11</td><td>「PR の見分け方 5 つ」</td><td>「⭐ 5 本音レビュー」</td><td>「韓国美容の課題」</td><td>「Cloudflare ライブ walkthrough」</td></tr>
+    <tr><td>W12</td><td>「待機場所 L1/L2/L3 の違い」</td><td>「苦痛ヒートマップ」</td><td>「11 項目構造化抽出」</td><td>—</td></tr>
+    <tr><td>W13</td><td>「はしご累計苦痛シミュレーション」</td><td>「1 日プランナー」</td><td>「シグナル ID 学習」</td><td>「キュレーター IAA 測定実演」</td></tr>
+    <tr><td>W14</td><td>「3.5h → 30 分 86% 削減」</td><td>「⭐⭐⭐⭐⭐ 本音レビュー 10 件」</td><td>「キュレーター制度の EVP」</td><td>—</td></tr>
+    <tr><td>W15</td><td>インフルエンサー協業 ①</td><td>インフルエンサー協業 ①</td><td>「在住キュレーターの視点」</td><td>「1 日プランナーの実演」</td></tr>
+    <tr><td>W16</td><td>「キュレーターの 4 ランク報酬」</td><td>「Note の比較表」</td><td>「Phase 2 の 5 横展開」</td><td>—</td></tr>
+    <tr><td>W17</td><td>「Free Trial 開始のご案内」</td><td>「Free 会員 1,000 名達成」</td><td>「LTV/CAC 6.7 倍」</td><td>「Free Trial 開始」</td></tr>
+    <tr class="highlight"><td>W18-W26</td><td>週 3 回 (広告 + レビュー)</td><td>週 5 回 (ビジュアルリッチ)</td><td>週 1 回 (深堀記事)</td><td>月 2 回 (実演 + インタビュー)</td></tr>
+  </table>
+
+  <div class="slide-footer">別添 ② マーケティング戦略 v1.0</div>
+  <div class="slide-num">8 / 10</div>
+</section>
+
+<!-- Slide 9: LTV/CAC 시뮬 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">8</span>LTV/CAC シミュレーション (会社投資 ROI 軸)<span class="badge">6.7 倍 健全</span></h2>
+
+  <div class="grid-2">
+    <div>
+      <div class="chart-wrap"><canvas id="chartLTV"></canvas></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>KPI</th><th>値</th><th>説明</th></tr>
+        <tr><td>CAC</td><td class="num-cell">¥900</td><td>¥27 万 / 30 名 = 課金 1 名あたり</td></tr>
+        <tr><td>LTV (12 ヶ月)</td><td class="num-cell">¥6,000</td><td>¥500 × 12 月永続</td></tr>
+        <tr class="highlight"><td>LTV / CAC</td><td class="num-cell">6.7 倍</td><td>健全範囲 (3 倍以上 = ★★★)</td></tr>
+        <tr><td>Payback 期間</td><td class="num-cell">約 1.8 ヶ月</td><td>¥900 / ¥500 = 約 54 日</td></tr>
+        <tr><td>純売上 (W26)</td><td class="num-cell">¥500 万</td><td>累計売上 / 投資 ¥50 万 = ROI 10 倍</td></tr>
+      </table>
+
+      <div style="margin-top:18px;padding:16px;background:var(--gold-bg);border-radius:10px;font-size:13px;border-left:4px solid var(--gold)">
+        <strong>比較</strong>: 日本 SaaS 平均 LTV/CAC = <strong>3-5 倍</strong> (健全範囲)。本サービスの 6.7 倍 = <strong>上位 25%</strong> の効率 (中間シナリオ)。Phase 2 売上推定の信頼性の根拠。
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ② マーケティング戦略 v1.0</div>
+  <div class="slide-num">9 / 10</div>
+</section>
+
+<!-- Slide 10: 결론 -->
+<section class="slide cover-bg">
+  <div style="margin:auto 0">
+    <div style="font-size:14px;letter-spacing:4px;opacity:.85;margin-bottom:20px;font-weight:600">マーケティング戦略の軸</div>
+    <h1 class="title" style="font-size:34px;line-height:1.4">
+      8 チャネル ¥20 万広告 → 流入 15,000 名 → ファン 1,000 名 →<br>
+      Paid 30 名 (¥15,000/月) → LTV/CAC <strong style="color:#ffe681">6.7 倍</strong> 健全範囲
+    </h1>
+    <div style="font-size:15px;opacity:.92;margin-top:24px;line-height:1.8">
+      共通の敵 (PR/本音の壁) → 5 セグメント別メッセージ → 3 段階ファネル (プロモーション → ファン確保 → 有料化) → 8 チャネル + 7 メール + コンテンツカレンダー + LTV/CAC = <strong>6 ヶ月 PoC ¥500 万達成の核心戦略</strong>。
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;left:64px;font-size:12px;opacity:.7;font-weight:500">別添 ② マーケティング戦略 v1.0 (2026-06-02) ・ シン・ブホン</div>
+  <div class="slide-num" style="color:rgba(255,255,255,.5)">10 / 10</div>
+</section>
+
+<script>
+const fontDef = {family:"Noto Sans JP",size:12,weight:600};
+new Chart(document.getElementById('chart5'),{type:'bar',data:{labels:['X','IG+インフル','Threads','YouTube','TikTok','5ch','Note','メール'],datasets:[{label:'月流入 (名)',data:[2500,1500,1000,800,600,400,300,300],backgroundColor:'#0fb697',borderRadius:6},{label:'CAC (¥)',data:[40,30,20,50,30,0,0,0],backgroundColor:'#c8941a',borderRadius:6,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:fontDef,padding:12,boxWidth:14}}},scales:{y:{title:{display:true,text:'流入 (名)',font:fontDef,color:'#5d6e7c'},ticks:{font:fontDef,color:'#5d6e7c'},grid:{color:'#eef1f3'}},y1:{position:'right',title:{display:true,text:'CAC (¥)',font:fontDef,color:'#5d6e7c'},ticks:{font:fontDef,color:'#5d6e7c'},grid:{drawOnChartArea:false}},x:{ticks:{font:fontDef,color:'#5d6e7c'},grid:{display:false}}}}});
+
+new Chart(document.getElementById('chartLTV'),{type:'bar',data:{labels:['CAC','LTV 6 ヶ月','LTV 12 ヶ月','LTV 24 ヶ月 (Phase 2)'],datasets:[{label:'金額 (¥)',data:[900,3000,6000,12000],backgroundColor:['#c83838','#c8941a','#0fb697','#089174'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,title:{display:true,text:'¥',font:fontDef,color:'#5d6e7c'},ticks:{font:fontDef,color:'#5d6e7c'},grid:{color:'#eef1f3'}},x:{ticks:{font:fontDef,color:'#5d6e7c'},grid:{display:false}}}}});
+</script>
+</body>
+</html>

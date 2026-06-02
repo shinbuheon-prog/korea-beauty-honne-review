@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>別添 ③ 6 ヶ月 PoC 実行計画 — 本音レビュー Platform</title>
+<style>
+  :root{
+    --mint:#0fb697;--mint-dark:#089174;--mint-bg:#e8faf5;--mint-soft:#c8eee2;
+    --charcoal:#1a2a33;--charcoal-soft:#3d4f5c;--charcoal-light:#5d6e7c;
+    --gold:#c8941a;--gold-bg:#fdf5dc;--gold-soft:#f4e2a5;
+    --red:#c83838;--red-bg:#fceaea;--red-soft:#f5c5c5;
+    --blue:#1976d2;--blue-dark:#0d47a1;--blue-bg:#e3f2fd;--blue-soft:#bbdefb;
+    --gray-50:#f8fafb;--gray-100:#eef1f3;--gray-200:#d8dee2;--gray-300:#b8c2c8;--gray-500:#5d6e7c;
+    --shadow:0 4px 16px rgba(26,42,51,.1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  html,body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",-apple-system,sans-serif;color:var(--charcoal);line-height:1.65;background:#e9ecef;font-feature-settings:"palt"}
+  .slide{width:1280px;height:720px;margin:32px auto;background:#fff;box-shadow:var(--shadow);padding:56px 64px;page-break-after:always;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:8px}
+  .slide-num{position:absolute;bottom:20px;right:32px;color:var(--gray-300);font-size:12px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.5px}
+  .slide-footer{position:absolute;bottom:20px;left:32px;color:var(--gray-300);font-size:11px;font-weight:500}
+  h1.title{font-size:48px;font-weight:700;line-height:1.25;margin-bottom:12px;color:var(--charcoal);letter-spacing:-.5px}
+  h1.title span.sub{display:block;font-size:20px;font-weight:500;color:var(--blue);margin-top:14px;line-height:1.5}
+  h2.slide-title{font-size:30px;font-weight:700;color:var(--charcoal);padding-bottom:14px;border-bottom:4px solid var(--blue);margin-bottom:22px;display:flex;align-items:center;gap:16px;letter-spacing:-.3px}
+  h2.slide-title .num{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;box-shadow:0 2px 8px rgba(25,118,210,.3)}
+  h2.slide-title .badge{margin-left:auto;font-size:13px;background:var(--gold-bg);color:var(--gold);padding:8px 16px;border-radius:20px;font-weight:700}
+  h3{font-size:16px;color:var(--charcoal);margin:18px 0 10px;font-weight:700}
+  .lead{font-size:14px;color:var(--charcoal-soft);margin-bottom:18px;line-height:1.75}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--gray-100);vertical-align:middle}
+  th{background:var(--blue-bg);color:var(--blue);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--blue-soft)}
+  tr:nth-child(even) td{background:var(--gray-50)}
+  tr.highlight td{background:var(--gold-bg);font-weight:700;color:var(--charcoal)}
+  tr.total td{background:var(--blue-bg);font-weight:700;color:var(--blue)}
+  td.num-cell{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--gray-50);border-radius:12px;padding:18px;border-left:5px solid var(--blue)}
+  .card.gold{border-left-color:var(--gold);background:var(--gold-bg)}
+  .card.red{border-left-color:var(--red);background:var(--red-bg)}
+  .card.mint{border-left-color:var(--mint);background:var(--mint-bg)}
+  .card h4{font-size:12.5px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-weight:700}
+  .cover-bg{background:linear-gradient(135deg,#0a1418 0%,var(--charcoal) 30%,var(--blue-dark) 80%,var(--blue) 100%);color:#fff}
+  .cover-bg h1.title,.cover-bg h1.title span.sub{color:#fff}
+  /* Gantt */
+  .gantt{margin-top:16px}
+  .gantt-row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--gray-100)}
+  .gantt-label{font-weight:700;font-size:13px;color:var(--charcoal)}
+  .gantt-label small{display:block;color:var(--gray-500);font-weight:500;font-size:11px;margin-top:2px}
+  .gantt-bar-wrap{position:relative;height:30px;background:var(--gray-100);border-radius:6px;overflow:hidden}
+  .gantt-bar{position:absolute;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:12px;font-weight:700;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+  @media print{body{background:#fff}.slide{margin:0;box-shadow:none;border-radius:0}@page{size:1280px 720px;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<section class="slide cover-bg">
+  <div style="margin:auto 0">
+    <div style="font-size:14px;letter-spacing:4px;opacity:.85;margin-bottom:20px;font-weight:600">別添 ③ / 9 巻セット内 B カテゴリ (PoC 実行)</div>
+    <h1 class="title">6 ヶ月 PoC 実行計画<span class="sub">本音レビュー Platform — W2-W26 の週次タスク + 月次運用 + 自動化 月 34h 削減</span></h1>
+    <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">25 週</strong><span style="font-size:12px;opacity:.85">W2-W26 = 6 ヶ月</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">3 Phase</strong><span style="font-size:12px;opacity:.85">検証 / ファン / 有料</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">34h/月</strong><span style="font-size:12px;opacity:.85">Cloudcode 削減 (87%)</span></div>
+      <div style="background:rgba(255,255,255,.1);padding:14px 22px;border-radius:12px;font-size:13px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)"><strong style="display:block;font-size:26px;letter-spacing:-.5px">4 危機</strong><span style="font-size:12px;opacity:.85">マイルストーン トリガー</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;left:64px;font-size:12px;opacity:.7;font-weight:500">応募者: シン・ブホン (クラスメソッドコリア株式会社) ・ 2026-06-02 v1.0</div>
+</section>
+
+<!-- Slide 2: 3 Phase 概観 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">1</span>6 ヶ月 PoC の 3 Phase 構造<span class="badge">25 週</span></h2>
+
+  <div class="gantt">
+    <div class="gantt-row">
+      <div class="gantt-label">Phase 1<small>W2-W10 (7-8 月)</small></div>
+      <div class="gantt-bar-wrap"><div class="gantt-bar" style="background:linear-gradient(90deg,var(--mint),var(--mint-dark));left:0%;width:36%">キュレーター検証 + 応募送付 (9 週)</div></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-label">Phase 2A<small>W11-W18 (9-10 月)</small></div>
+      <div class="gantt-bar-wrap"><div class="gantt-bar" style="background:linear-gradient(90deg,var(--gold),#a87714);left:36%;width:32%">ファン確保 (8 週)</div></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-label">Phase 2B<small>W19-W26 (11-12 月)</small></div>
+      <div class="gantt-bar-wrap"><div class="gantt-bar" style="background:linear-gradient(90deg,var(--red),#a32d2d);left:68%;width:32%">有料化検証 (8 週)</div></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">Phase 別投資 ・ 売上推移</h3>
+  <table>
+    <tr><th>Phase</th><th>期間</th><th>主目的</th><th>マイルストーン</th><th>投資 (累計)</th><th>売上 (累計)</th><th>純損益</th></tr>
+    <tr><td>Phase 1</td><td>7-8 月 (2 ヶ月)</td><td>キュレーター検証 + 応募送付</td><td>IAA 4 条件達成</td><td class="num-cell">¥5 万</td><td class="num-cell">¥0</td><td class="num-cell" style="color:var(--red)">−¥5 万</td></tr>
+    <tr><td>Phase 2A</td><td>9-10 月 (2 ヶ月)</td><td>Cloudflare 公開 + 8 チャネル広告</td><td>ファン 1,000 名達成</td><td class="num-cell">¥22 万</td><td class="num-cell">¥0</td><td class="num-cell" style="color:var(--red)">−¥22 万</td></tr>
+    <tr class="highlight"><td>Phase 2B</td><td>11-12 月 (2 ヶ月)</td><td>Free Trial + 月額 ¥500 課金</td><td>CVR 3% + 売上 ¥200 万 (中間)</td><td class="num-cell">¥47 万</td><td class="num-cell">¥200 万</td><td class="num-cell" style="color:var(--mint-dark)">+¥153 万</td></tr>
+  </table>
+
+  <div class="slide-footer">別添 ③ 6 ヶ月 PoC 実行計画 v1.0</div>
+  <div class="slide-num">2 / 10</div>
+</section>
+
+<!-- Slide 3: Phase 1 (W2-W4) -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">2</span>Phase 1: W2-W4 (キュレーター内定 + トライアル)<span class="badge">7 月上 〜 中旬</span></h2>
+
+  <table>
+    <tr><th>週</th><th>日付</th><th>タスク</th><th>責任者</th><th>完了条件</th></tr>
+    <tr><td>W2</td><td>7/1</td><td>応募シート v1.0 GitHub push + 6/4 ミーティング結果反映</td><td>シン・ブホン</td><td>v1.0 → v1.1 更新</td></tr>
+    <tr class="highlight"><td>W2</td><td>7/3</td><td><strong>キュレーター候補 2 名インタビュー</strong> (Yi Natsumi さん 紹介)</td><td>シン・ブホン + キュレーター候補</td><td>2 名内諾 + ガイド送付</td></tr>
+    <tr><td>W3</td><td>7/8</td><td>キュレータートライアル 5 件ラベリング (N=5 検証)</td><td>キュレーター 2 名</td><td>5 件ラベル + IAA 1 次測定</td></tr>
+    <tr><td>W3</td><td>7/10</td><td>IAA 1 次測定 + Cloudcode プロンプトチューニング</td><td>シン・ブホン + Cloudcode</td><td>IAA ≥ 70%</td></tr>
+    <tr><td>W4</td><td>7/15</td><td>キュレータートライアル 10 件追加 (N=15 達成)</td><td>キュレーター 2 名</td><td>N=15 累計</td></tr>
+    <tr><td>W4</td><td>7/22</td><td>デモ会事前リハーサル (5 分デモ)</td><td>シン・ブホン + Yi Natsumi さん</td><td>デモ実演 OK</td></tr>
+  </table>
+
+  <div class="grid-3" style="margin-top:24px">
+    <div class="card mint"><h4>核心マイルストーン</h4><div style="font-size:15px;font-weight:700;color:var(--mint-dark)">キュレーター 2 名内定</div></div>
+    <div class="card gold"><h4>核心 KPI</h4><div style="font-size:15px;font-weight:700;color:var(--gold)">N=15 GT + IAA 1 次測定</div></div>
+    <div class="card"><h4>リスク対応トリガー</h4><div style="font-size:15px;font-weight:700;color:var(--blue)">IAA &lt; 70% → プロンプトチューニング</div></div>
+  </div>
+
+  <div class="slide-footer">別添 ③ 6 ヶ月 PoC 実行計画 v1.0</div>
+  <div class="slide-num">3 / 10</div>
+</section>
+
+<!-- Slide 4: Phase 1 (W5-W10) -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">3</span>Phase 1: W5-W10 (デモ会 + 応募送付)<span class="badge">7 月下旬 〜 8 月上旬</span></h2>
+
+  <table>
+    <tr><th>週</th><th>日付</th><th>タスク</th><th>責任者</th><th>完了条件</th></tr>
+    <tr><td>W5</td><td>7/24</td><td>7 月デモ会事前資料送付 (5-7 名)</td><td>シン・ブホン</td><td>資料 + RSVP 5 名</td></tr>
+    <tr class="highlight"><td>W6</td><td>7/29</td><td><strong>7 月デモ会実施 (5-7 名)</strong> — キュレーター IAA 測定実演</td><td>シン・ブホン + Yi Natsumi + キュレーター 2 名 + 関係者 2-3 名</td><td>デモ実施 + フィードバック</td></tr>
+    <tr><td>W7</td><td>8/5</td><td>デモ会結果反映 + 応募シート v1.1 作成</td><td>シン・ブホン</td><td>v1.1 確定</td></tr>
+    <tr class="highlight"><td>W7</td><td>8/5</td><td><strong>応募送付 (W10 時点)</strong></td><td>シン・ブホン</td><td>応募送付完了</td></tr>
+    <tr><td>W8</td><td>8/12</td><td>Cloudflare 公開ページの最終点検</td><td>シン・ブホン + Cloudcode</td><td>8 ページ公開 OK</td></tr>
+    <tr><td>W8</td><td>8/15</td><td>8 チャネル広告運用計画 + 広告コピー作成</td><td>シン・ブホン</td><td>8 チャネルコピー完了</td></tr>
+    <tr><td>W9</td><td>8/22</td><td>Cloudflare R2 画像整理 + メールシーケンス 7 通作成</td><td>シン・ブホン + Cloudcode</td><td>メール 7 通 + 広告資料</td></tr>
+    <tr><td>W10</td><td>8/29</td><td>Phase 1 終了 + Phase 2A 開始検討会 (Yi Natsumi さん)</td><td>シン・ブホン + Yi Natsumi さん</td><td>Phase 2A 開始 OK</td></tr>
+  </table>
+
+  <div class="slide-footer">別添 ③ 6 ヶ月 PoC 実行計画 v1.0</div>
+  <div class="slide-num">4 / 10</div>
+</section>
+
+<!-- Slide 5: Phase 2A (W11-W18) -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">4</span>Phase 2A: W11-W18 (ファン確保)<span class="badge">9-10 月</span></h2>
+
+  <table>
+    <tr><th>週</th><th>日付</th><th>タスク</th><th>責任者</th><th>完了条件</th></tr>
+    <tr class="highlight"><td>W11</td><td>9/4</td><td><strong>8 チャネル広告開始</strong> (X + Instagram + Threads + YouTube + TikTok + 5ch + Note + メール)</td><td>シン・ブホン</td><td>8 チャネル運用 OK</td></tr>
+    <tr><td>W11</td><td>9/5</td><td>Cloudflare 公開 → 新規訪問者流入開始</td><td>シン・ブホン</td><td>Cloudflare Analytics PV</td></tr>
+    <tr><td>W12</td><td>9/12</td><td>1 次広告効果測定 (訪問者 + メールリスト + SNS フォロワー)</td><td>シン・ブホン + Cloudcode</td><td>累計流入 5,000 名達成</td></tr>
+    <tr><td>W13</td><td>9/19</td><td>メールシーケンス A/B テスト開始</td><td>シン・ブホン</td><td>A/B 結果比較</td></tr>
+    <tr><td>W14</td><td>9/26</td><td>広告 ROI 1 次分析 + 高 ROI チャネル広告費 ¥5 万追加</td><td>シン・ブホン</td><td>ROI ≥ 200% 拡張</td></tr>
+    <tr><td>W15</td><td>10/3</td><td>インフルエンサー協業 (X + Instagram の 2 名)</td><td>シン・ブホン + インフルエンサー</td><td>協業計 2 回</td></tr>
+    <tr><td>W16</td><td>10/10</td><td>メールリテンションキャンペーン開始 (月 2 回)</td><td>シン・ブホン + Cloudcode</td><td>メール開封率 30%</td></tr>
+    <tr><td>W17</td><td>10/17</td><td>キュレーター追加募集 (Phase 2B の 30 名直前)</td><td>シン・ブホン + Yi Natsumi さん</td><td>キュレーター 10 名内定</td></tr>
+    <tr class="highlight"><td>W18</td><td>10/28</td><td><strong>ファン 1,000 名達成検証</strong> + Phase 2B 開始検討</td><td>シン・ブホン + Yi Natsumi さん</td><td>ファン 1,000 名 + NPS ≥ 50</td></tr>
+  </table>
+
+  <div class="slide-footer">別添 ③ 6 ヶ月 PoC 実行計画 v1.0</div>
+  <div class="slide-num">5 / 10</div>
+</section>
+
+<!-- Slide 6: Phase 2B (W19-W26) -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">5</span>Phase 2B: W19-W26 (有料化検証)<span class="badge">11-12 月</span></h2>
+
+  <table>
+    <tr><th>週</th><th>日付</th><th>タスク</th><th>責任者</th><th>完了条件</th></tr>
+    <tr class="highlight"><td>W19</td><td>10/30</td><td><strong>Free Trial (月額 ¥500 の 14 日無料) 開始</strong></td><td>シン・ブホン + Stripe Connect</td><td>Stripe 有効化</td></tr>
+    <tr><td>W19</td><td>11/1</td><td>課金ページ公開 + Free Trial LP 作成</td><td>シン・ブホン + Cloudcode</td><td>LP + Trial CTR ≥ 10%</td></tr>
+    <tr><td>W20</td><td>11/7</td><td>1 次課金効果測定 (Free → Trial → Paid)</td><td>シン・ブホン</td><td>Trial 100 名達成</td></tr>
+    <tr><td>W21</td><td>11/14</td><td>キュレーター 30 名確保完了 + 報酬制度開始</td><td>シン・ブホン + キュレーター 30 名</td><td>キュレーター 30 名達成</td></tr>
+    <tr><td>W22</td><td>11/21</td><td>1 次課金分析 + 価格 A/B テスト開始 (¥500 vs ¥300)</td><td>シン・ブホン + Cloudcode</td><td>A/B 結果比較</td></tr>
+    <tr><td>W23</td><td>11/28</td><td>クリニック広告協業開始 (5-10 件)</td><td>シン・ブホン + クリニック 5-10 件</td><td>広告契約 5 件</td></tr>
+    <tr><td>W24</td><td>12/5</td><td>データライセンス (API trial) 検討 (Phase 2 オプション)</td><td>シン・ブホン + パートナー 2-3 件</td><td>API trial 2 件</td></tr>
+    <tr><td>W25</td><td>12/12</td><td>Phase 2B KPI 1 次検証 (CVR + LTV + 件数)</td><td>シン・ブホン + Cloudcode</td><td>KPI ≥ 80%</td></tr>
+    <tr><td>W26</td><td>12/19</td><td>Phase 2 (FY27) トリガー検討会 (Yi Natsumi さん)</td><td>シン・ブホン + Yi Natsumi さん + クラスメソッドコリア</td><td>Phase 2 OK</td></tr>
+    <tr class="highlight"><td>W26</td><td>12/31</td><td><strong>PoC 終了時点での 5 KPI 達成検証</strong> + 会社投資判断</td><td>シン・ブホン + Yi Natsumi さん</td><td>5 KPI 中 3+ 達成 = Phase 2 トリガー</td></tr>
+  </table>
+
+  <div class="slide-footer">別添 ③ 6 ヶ月 PoC 実行計画 v1.0</div>
+  <div class="slide-num">6 / 10</div>
+</section>
+
+<!-- Slide 7: KPI 추이 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">6</span>Phase 2A ・ 2B の KPI 推移 (月別)<span class="badge">ファン 1,000 + Paid 43</span></h2>
+
+  <div class="grid-2">
+    <div>
+      <h3>Phase 2A の KPI 推移 (ファン確保)</h3>
+      <table>
+        <tr><th>月</th><th>メール</th><th>SNS</th><th>会員</th><th>累計ファン</th></tr>
+        <tr><td>9 月 (W11-W14)</td><td>200</td><td>1,500</td><td>100</td><td class="num-cell">約 500</td></tr>
+        <tr class="highlight"><td>10 月 (W15-W18)</td><td class="num-cell">500</td><td class="num-cell">3,500</td><td class="num-cell">500</td><td class="num-cell">約 1,000</td></tr>
+      </table>
+
+      <h3 style="margin-top:18px">Phase 2B の KPI 推移 (有料化)</h3>
+      <table>
+        <tr><th>月</th><th>Free</th><th>Trial</th><th>Paid</th><th>広告</th><th>売上累計</th></tr>
+        <tr><td>11 月</td><td>1,000→1,200</td><td>100→150</td><td>10→25</td><td>0→2 件</td><td class="num-cell">¥5 万</td></tr>
+        <tr class="highlight"><td>12 月</td><td class="num-cell">1,200→1,500</td><td class="num-cell">150→200</td><td class="num-cell">15→30</td><td class="num-cell">2→5 件</td><td class="num-cell">¥200 万</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3>5 KPI 達成評価表 (W26 時点)</h3>
+      <table>
+        <tr><th>KPI</th><th>目標</th><th>合格基準</th></tr>
+        <tr><td>① ファン確保</td><td>1,000 名</td><td>Free 会員 1,000 名 (メール + SNS + 会員 unique 計)</td></tr>
+        <tr><td>② CVR Free→Paid</td><td>3% (中間)</td><td>Free → Paid 30 名課金 (Stripe 自動)</td></tr>
+        <tr><td>③ LTV (12 ヶ月)</td><td>¥6,000</td><td>¥500 × 12 月推定</td></tr>
+        <tr><td>④ AI ↔ GT 一致率</td><td>≥ 70%</td><td>キュレーター IAA 4 条件 AND</td></tr>
+        <tr><td>⑤ 累計レビュー</td><td>500-1,000 件</td><td>キュレーター 30 名 × 月 5 件</td></tr>
+        <tr class="highlight"><td>総合合格</td><td>3+ 達成</td><td>Phase 2 (FY27) トリガー完了</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ③ 6 ヶ月 PoC 実行計画 v1.0</div>
+  <div class="slide-num">7 / 10</div>
+</section>
+
+<!-- Slide 8: Cloudcode 자동화 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">7</span>月次運用 + Cloudcode 自動化 (34h/月削減)<span class="badge">87% 削減</span></h2>
+  <p class="lead">9 作業の Cloudcode 自動化 = 39 時間/月 → 5.4 時間/月 = 月 34 時間削減 (年間 ¥60 万人件費削減効果)。</p>
+
+  <table>
+    <tr><th>作業</th><th>Before (手作業)</th><th>After (Cloudcode)</th><th>月削減</th></tr>
+    <tr><td>キュレーター IAA 測定 (15 件)</td><td>6 時間</td><td>0.5 時間</td><td class="num-cell" style="color:var(--mint-dark)">5.5 時間</td></tr>
+    <tr><td>メールシーケンス更新 (7 通)</td><td>4 時間</td><td>1 時間</td><td class="num-cell" style="color:var(--mint-dark)">3 時間</td></tr>
+    <tr><td>応募シート + 別添更新</td><td>12 時間</td><td>1 時間</td><td class="num-cell" style="color:var(--mint-dark)">11 時間</td></tr>
+    <tr><td>デモページ更新 (10 ページ)</td><td>8 時間</td><td>1 時間</td><td class="num-cell" style="color:var(--mint-dark)">7 時間</td></tr>
+    <tr><td>広告効果分析自動化</td><td>2 時間</td><td>0.5 時間</td><td class="num-cell" style="color:var(--mint-dark)">1.5 時間</td></tr>
+    <tr><td>Stripe + Supabase 連携運用</td><td>3 時間</td><td>0.5 時間</td><td class="num-cell" style="color:var(--mint-dark)">2.5 時間</td></tr>
+    <tr><td>キュレーター報酬計算</td><td>2 時間</td><td>0.2 時間</td><td class="num-cell" style="color:var(--mint-dark)">1.8 時間</td></tr>
+    <tr><td>トラフィック + ROI 分析</td><td>1 時間</td><td>0.2 時間</td><td class="num-cell" style="color:var(--mint-dark)">0.8 時間</td></tr>
+    <tr><td>Yi Natsumi さん 定例会資料</td><td>1 時間</td><td>0.5 時間</td><td class="num-cell" style="color:var(--mint-dark)">0.5 時間</td></tr>
+    <tr class="highlight"><td>合計</td><td class="num-cell">39 時間/月</td><td class="num-cell">5.4 時間/月</td><td class="num-cell" style="color:var(--mint-dark)">34 時間/月 (87%)</td></tr>
+  </table>
+
+  <div style="margin-top:18px;padding:16px;background:var(--mint-bg);border-radius:10px;font-size:13px;border-left:4px solid var(--mint-dark)">
+    <strong>社会価値換算</strong>: 34 時間/月 × ¥1,500/時間 = <strong>¥5 万/月削減</strong> = 年間 ¥60 万 (会社人件費換算) = Cloudcode Max ¥3,000/月の <strong>17 倍の効果</strong>。
+  </div>
+
+  <div class="slide-footer">別添 ③ 6 ヶ月 PoC 実行計画 v1.0</div>
+  <div class="slide-num">8 / 10</div>
+</section>
+
+<!-- Slide 9: 위기 대응 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">8</span>危機対応 4 マイルストーン<span class="badge">トリガー明示</span></h2>
+
+  <table>
+    <tr><th>時点</th><th>リスク</th><th>対応トリガー</th><th>対応行動</th></tr>
+    <tr class="highlight"><td>W7 (7/22)</td><td>AI ↔ GT 一致率 &lt; 70%</td><td>デモ会結果</td><td>P1-1 / P1-2 プロンプトチューニング + N=15 → N=20 ground_truth 拡張</td></tr>
+    <tr class="highlight"><td>W14 (9/26)</td><td>広告 ROI &lt; 200%</td><td>9 月 KPI 1 次分析</td><td>高 ROI チャネル (X + Instagram) 広告費 ¥10 万追加</td></tr>
+    <tr class="highlight"><td>W18 (10/28)</td><td>ファン 1,000 名 &lt; 800 名</td><td>Phase 2A KPI 1 次検証</td><td>Phase 2A 期間 1 ヶ月延長 + インフルエンサー ¥5 万追加</td></tr>
+    <tr class="highlight"><td>W22 (11/21)</td><td>CVR &lt; 3%</td><td>Phase 2B KPI 1 次分析</td><td>価格 A/B テスト (¥500 → ¥300) + Free 価値強化 (10 件 → 20 件)</td></tr>
+  </table>
+
+  <h3 style="margin-top:20px">非常時の Phase 2 トリガー調整</h3>
+  <div class="grid-3">
+    <div class="card red">
+      <h4>シナリオ ① 保守</h4>
+      <div style="font-size:14px;color:var(--charcoal);font-weight:700">5 KPI 中 2 個達成</div>
+      <div style="font-size:12.5px;color:var(--charcoal-soft);margin-top:8px;line-height:1.6">Phase 2 (FY27) 投資 1 四半期延期 + PoC 1 ヶ月延長</div>
+    </div>
+    <div class="card gold">
+      <h4>シナリオ ② 中間</h4>
+      <div style="font-size:14px;color:var(--charcoal);font-weight:700">5 KPI 中 3 個達成</div>
+      <div style="font-size:12.5px;color:var(--charcoal-soft);margin-top:8px;line-height:1.6">Phase 2 (FY27) ¥300 万投資 (L2 美容医療深堀)</div>
+    </div>
+    <div class="card mint">
+      <h4>シナリオ ③ 積極</h4>
+      <div style="font-size:14px;color:var(--charcoal);font-weight:700">5 KPI 中 4-5 個達成</div>
+      <div style="font-size:12.5px;color:var(--charcoal-soft);margin-top:8px;line-height:1.6">Phase 2 (FY27) ¥500 万投資 (L2 + L3 同時開始)</div>
+    </div>
+  </div>
+
+  <div class="slide-footer">別添 ③ 6 ヶ月 PoC 実行計画 v1.0</div>
+  <div class="slide-num">9 / 10</div>
+</section>
+
+<!-- Slide 10: 결론 -->
+<section class="slide cover-bg">
+  <div style="margin:auto 0">
+    <div style="font-size:14px;letter-spacing:4px;opacity:.85;margin-bottom:20px;font-weight:600">実行軸 = 6 ヶ月 25 週の精緻なマイルストーン</div>
+    <h1 class="title" style="font-size:34px;line-height:1.4">
+      W2 (キュレーター内定) → W7 (デモ会) → W10 (応募送付) →<br>
+      W18 (ファン 1,000) → W26 (PoC 終了 + Phase 2 トリガー達成)
+    </h1>
+    <div style="font-size:15px;opacity:.92;margin-top:24px;line-height:1.8">
+      3 Phase (検証 / ファン / 有料) + Cloudcode 月 34h 削減 + 4 危機トリガー = <strong>6 ヶ月 PoC ¥200 万達成 (ROI 4 倍中間) の実行軸</strong>。5 KPI 中 3+ 達成時 = Phase 2 (FY27) トリガー完了。
+    </div>
+  </div>
+  <div style="position:absolute;bottom:36px;left:64px;font-size:12px;opacity:.7;font-weight:500">別添 ③ 6 ヶ月 PoC 実行計画 v1.0 (2026-06-02) ・ シン・ブホン</div>
+  <div class="slide-num" style="color:rgba(255,255,255,.5)">10 / 10</div>
+</section>
+
+</body>
+</html>
