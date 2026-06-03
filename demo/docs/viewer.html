@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📄 ドキュメントビューアー · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root {
+  --mint-50: #F0F9F4;
+  --mint-100: #DDF1E5;
+  --mint-200: #B8E0CE;
+  --mint-400: #7FCFB1;
+  --mint-600: #5BB89A;
+  --mint-800: #3D8B72;
+  --gold: #C8941A;
+  --gold-bg: #FAF4E7;
+  --charcoal-900: #1F2A30;
+  --charcoal-500: #5A6B75;
+  --warm-white: #FCFCFA;
+  --shadow-sm: 0 2px 8px rgba(31, 42, 48, 0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal-900);
+  min-height: 100vh;
+}
+.top-nav {
+  background: linear-gradient(135deg, var(--mint-50), var(--warm-white));
+  border-bottom: 2px solid var(--mint-100);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+}
+.top-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mint-800);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+.top-nav a:hover {
+  background: var(--mint-100);
+}
+.top-nav .file-tag {
+  margin-left: auto;
+  font-size: 11px;
+  background: var(--gold-bg);
+  color: var(--gold);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.viewer-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+.markdown-body {
+  background: white;
+  border: 1px solid var(--mint-100);
+  border-radius: 16px;
+  padding: 48px 56px;
+  box-shadow: var(--shadow-sm);
+}
+.markdown-body h1 {
+  border-bottom: 3px solid var(--mint-400);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  color: var(--charcoal-900);
+}
+.markdown-body h2 {
+  border-bottom: 1.5px solid var(--mint-100);
+  padding-bottom: 8px;
+  margin-top: 32px;
+  color: var(--mint-800);
+}
+.markdown-body h3 {
+  color: var(--charcoal-900);
+  margin-top: 24px;
+}
+.markdown-body blockquote {
+  border-left: 4px solid var(--mint-400);
+  background: var(--mint-50);
+  color: var(--charcoal-900);
+}
+.markdown-body table {
+  display: table;
+  width: 100%;
+  font-size: 13.5px;
+}
+.markdown-body th {
+  background: var(--mint-50);
+  color: var(--mint-800);
+}
+.markdown-body code {
+  background: var(--mint-50);
+  color: var(--mint-800);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.error-box {
+  background: #FFF3F3;
+  border: 1px solid #FFB8B8;
+  border-radius: 12px;
+  padding: 24px;
+  color: #C83838;
+  font-size: 14px;
+}
+.error-box strong { display: block; font-size: 16px; margin-bottom: 8px; }
+.loading {
+  text-align: center;
+  padding: 80px 0;
+  color: var(--charcoal-500);
+  font-size: 14px;
+}
+.loading::after {
+  content: '...';
+  animation: dots 1.4s infinite;
+}
+@keyframes dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
+@media (max-width: 800px) {
+  .viewer-container { padding: 16px 12px 40px; }
+  .markdown-body { padding: 24px 20px; }
+  .markdown-body table { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="./index.html">📚 資料インデックス</a>
+  <a href="../index.html">🏠 デモホーム</a>
+  <a href="../mtg_briefing_jp.html">📄 MTG ブリーフィング</a>
+  <span class="file-tag" id="fileTag">読み込み中...</span>
+</nav>
+
+<div class="viewer-container">
+  <article class="markdown-body" id="content">
+    <div class="loading">ドキュメントを読み込み中</div>
+  </article>
+</div>
+
+<script>
+// query string에서 file 추출
+const params = new URLSearchParams(window.location.search);
+const file = params.get('file');
+const contentEl = document.getElementById('content');
+const fileTagEl = document.getElementById('fileTag');
+
+if (!file) {
+  contentEl.innerHTML = `
+    <div class="error-box">
+      <strong>⚠️ ファイル指定が必要です</strong>
+      URL に <code>?file=ファイル名</code> パラメータを追加してください。<br>
+      例: <code>viewer.html?file=business_plan_5y_jp</code><br><br>
+      または <a href="./index.html" style="color: var(--mint-800); font-weight: 700;">📚 資料インデックス</a> から該当ファイルを選択してください。
+    </div>`;
+  fileTagEl.textContent = '未指定';
+} else {
+  // 보안: 파일명에 슬래시 또는 위 경로 문자 차단
+  const safeFile = file.replace(/[^a-zA-Z0-9_\-]/g, '');
+  if (safeFile !== file) {
+    contentEl.innerHTML = `<div class="error-box"><strong>⚠️ 無効なファイル名です</strong>許可されない文字が含まれています。</div>`;
+    fileTagEl.textContent = '無効';
+  } else {
+    fileTagEl.textContent = safeFile + '.md';
+    document.title = `📄 ${safeFile} · 韓国美容 本音レビュー`;
+    fetch(`./${safeFile}.md`)
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      })
+      .then(md => {
+        marked.setOptions({
+          gfm: true,
+          breaks: false,
+          headerIds: true,
+          mangle: false
+        });
+        contentEl.innerHTML = marked.parse(md);
+      })
+      .catch(err => {
+        contentEl.innerHTML = `
+          <div class="error-box">
+            <strong>⚠️ ファイル読み込みエラー</strong>
+            <code>${safeFile}.md</code> が見つかりません (${err.message})<br><br>
+            <a href="./index.html" style="color: var(--mint-800); font-weight: 700;">📚 資料インデックス</a> から有効なファイルを選択してください。
+          </div>`;
+      });
+  }
+}
+</script>
+</body>
+</html>
