@@ -46,3 +46,6 @@ scripts/_results/
 
 # Cloudflare Pages deployment artifacts (rebuilt locally each time)
 demo/*.zip
+
+# 1-회용 cleanup 스크립트 (anonymize, 한국어→일본어 일괄 변환)
+scripts/_anonymize_*.py
