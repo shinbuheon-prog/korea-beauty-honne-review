@@ -43,8 +43,8 @@
 
 | ファイル | 変更内容 |
 |---|---|
-| ai_contest_application_B_kbeauty_v0_1.md | §基本情報 / §概要 / §6 ヶ月 PoC ロードマップ / §W26 売上シミュレーション / §LTV/CAC 5 セクションの数値を保守的中間シナリオに統一 (CVR 3% / LTV ¥6,000 / W26 売上 ¥200 のみ / ROI 4 倍) |
-| business_case_jp.html | 投資 ¥47 のみ / 売上 ¥200 のみ / ROI 4 倍 (中間) に統一 |
+| ai_contest_application_B_kbeauty_v0_1.md | §基本情報 / §概要 / §6 ヶ月 PoC ロードマップ / §W26 売上シミュレーション / §LTV/CAC 5 セクションの数値を保守的中間シナリオに統一 (CVR 3% / LTV ¥6,000 / W26 売上 ¥200 万 / ROI 4 倍) |
+| business_case_jp.html | 投資 ¥47 万 / 売上 ¥200 万 / ROI 4 倍 (中間) に統一 |
 
 ### 1-4. v0.9 → v1.0 日本語完全統一
 
