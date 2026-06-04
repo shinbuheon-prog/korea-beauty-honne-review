@@ -102,7 +102,7 @@
 
 ---
 
-## §4. TOFU / MOFU / BOFU の核心メッセージ
+## §4. TOFU / MOFU / BOFU のコアメッセージ
 
 ### 4-1. TOFU (認知形成)
 
