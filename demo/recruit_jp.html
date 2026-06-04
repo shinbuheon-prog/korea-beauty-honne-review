@@ -340,6 +340,7 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
   .form-container { padding: 20px; }
 }
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 
@@ -584,6 +585,32 @@ form.addEventListener("submit", e => {
     });
     localStorage.setItem("recruit_submissions", JSON.stringify(stored));
   } catch (_) { /* ignore */ }
+
+  // Google Spreadsheet 자동 송신 (GAS Web App backend)
+  // GAS_URL 은 デプロイ 후 발급된 Web App URL 로 교체 (HOSTING.md 참조)
+  const GAS_URL = window.KBEAUTY_GAS_URL || "";
+  if (GAS_URL) {
+    fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        type: 'recruit',
+        payload: {
+          user_type: SEGMENT_LABEL[segment] || segment,
+          name: display_name,
+          email: email,
+          age_range: experience_count,
+          region: areas,
+          kbeauty_experience: experience_count,
+          motivation: message,
+          sns_link: sns,
+          receipt_alternative: PROOF_LABEL[proof_intent] || proof_intent,
+          comment: ""
+        }
+      })
+    }).catch(err => console.warn('Sheet 송신 실패 (mailto 백업으로 진행):', err));
+  }
 
   window.location.href = mailto;
 

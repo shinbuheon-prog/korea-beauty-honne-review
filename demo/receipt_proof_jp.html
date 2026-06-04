@@ -377,6 +377,7 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
   .match-table th, .match-table td { padding: 8px; font-size: 11px; }
 }
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 
@@ -649,12 +650,43 @@ function hideResults() {
   });
 }
 
+// GAS Web App backend (Google Spreadsheet 자동 송신)
+function getOrCreateUserId() {
+  let uid = localStorage.getItem("user_id");
+  if (!uid) {
+    uid = "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem("user_id", uid);
+  }
+  return uid;
+}
+function sendReceiptToSheet(sample, pattern) {
+  const GAS_URL = window.KBEAUTY_GAS_URL || "";
+  if (!GAS_URL) return;
+  fetch(GAS_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      type: 'receipt',
+      payload: {
+        user_id: getOrCreateUserId(),
+        selected_pattern: pattern + " · " + sample.id,
+        score_simulated: sample.verdict || "unknown",
+        comment: (sample.clinic || "") + " · " + (sample.procedure || "")
+      }
+    })
+  }).catch(err => console.warn('Sheet 송신 실패:', err));
+}
+
 async function runFlow(sampleId) {
   const sample = SAMPLES[activeProof].find(s => s.id === sampleId);
   if (!sample) return;
 
   hideResults();
   document.getElementById("processing").classList.add("show");
+
+  // GAS Sheet 송신 (백그라운드, 시뮬레이션 시작 시점)
+  sendReceiptToSheet(sample, activeProof);
 
   const steps = document.querySelectorAll(".process-step");
   for (let i = 0; i < steps.length; i++) {

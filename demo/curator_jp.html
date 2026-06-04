@@ -486,6 +486,7 @@ textarea:focus {
   .progress-bar { width: 100px; }
 }
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 
@@ -691,6 +692,41 @@ const PROOF_LABELS = { receipt: "📃 領収書", reservation_email: "📧 予�
 const STORAGE_KEY = "curator_labels_v1_3";
 
 // =========================================================================
+// GAS Web App backend (Google Spreadsheet 自動送信)
+// HOSTING.md デプロイ後 발급된 Web App URL を window.KBEAUTY_GAS_URL に設定
+// =========================================================================
+function getOrCreateCuratorId() {
+  let cid = localStorage.getItem("curator_id");
+  if (!cid) {
+    cid = "cur_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem("curator_id", cid);
+  }
+  return cid;
+}
+function sendToSheet(type, caseId, label) {
+  const GAS_URL = window.KBEAUTY_GAS_URL || "";
+  if (!GAS_URL) return;
+  fetch(GAS_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      type: type,
+      payload: {
+        curator_id: getOrCreateCuratorId(),
+        case_id: caseId,
+        grade: label.grade,
+        signals_json: JSON.stringify(label.signals || []),
+        items_checked_count: (label.items || []).length,
+        items_checked_json: JSON.stringify(label.items || []),
+        comment: label.comment || "",
+        duration_sec: label.duration_sec || 0
+      }
+    })
+  }).catch(err => console.warn('Sheet 送信 失敗 (localStorage バックアップ済):', err));
+}
+
+// =========================================================================
 // State
 // =========================================================================
 let labels = loadLabels();
@@ -807,6 +843,8 @@ function captureCurrent() {
   const comment = document.getElementById("comment").value.trim();
   labels[c.id] = { grade, signals, items, comment, timestamp: new Date().toISOString() };
   saveLabels();
+  // GAS Sheet 백그라운드 송신 (curator_cal = キュレーター練習)
+  sendToSheet('curator_cal', c.id, labels[c.id]);
   return true;
 }
 

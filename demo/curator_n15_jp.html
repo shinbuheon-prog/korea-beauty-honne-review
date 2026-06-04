@@ -486,6 +486,7 @@ textarea:focus {
   .progress-bar { width: 100px; }
 }
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 
@@ -1045,6 +1046,38 @@ const GRADE_LABELS = { 5: "検証本音", 4: "本音可能性高", 3: "中立", 
 const PROOF_LABELS = { receipt: "📃 領収書", reservation_email: "📧 予約メール", sns_screenshot: "📱 SNS スクショ" };
 const STORAGE_KEY = "curator_labels_v1_3_n15";
 
+// GAS Web App backend (Google Spreadsheet 자동 송신)
+function getOrCreateCuratorId() {
+  let cid = localStorage.getItem("curator_id");
+  if (!cid) {
+    cid = "cur_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem("curator_id", cid);
+  }
+  return cid;
+}
+function sendToSheet(type, caseId, label) {
+  const GAS_URL = window.KBEAUTY_GAS_URL || "";
+  if (!GAS_URL) return;
+  fetch(GAS_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      type: type,
+      payload: {
+        curator_id: getOrCreateCuratorId(),
+        case_id: caseId,
+        grade: label.grade,
+        signals_json: JSON.stringify(label.signals || []),
+        items_checked_count: (label.items || []).length,
+        items_checked_json: JSON.stringify(label.items || []),
+        comment: label.comment || "",
+        duration_sec: label.duration_sec || 0
+      }
+    })
+  }).catch(err => console.warn('Sheet 송신 실패:', err));
+}
+
 // =========================================================================
 // State
 // =========================================================================
@@ -1162,6 +1195,8 @@ function captureCurrent() {
   const comment = document.getElementById("comment").value.trim();
   labels[c.id] = { grade, signals, items, comment, timestamp: new Date().toISOString() };
   saveLabels();
+  // GAS Sheet 백그라운드 송신 (curator_n15 = 정식 판정)
+  sendToSheet('curator_n15', c.id, labels[c.id]);
   return true;
 }
 
