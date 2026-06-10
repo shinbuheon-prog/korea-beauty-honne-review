@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事前アンケート · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint-50: #F0F9F4; --mint-100: #DDF1E5; --mint-200: #B8E0CE; --mint-400: #7FCFB1;
+  --mint-600: #5BB89A; --mint-800: #3D8B72;
+  --charcoal-900: #1F2A30; --charcoal-700: #36454F; --charcoal-500: #5A6B75; --charcoal-300: #8A9BA5;
+  --warm-white: #FCFCFA; --warm-gray: #F4F3EE; --gold: #D9A441; --gold-light: #FEF8E7;
+  --shadow-sm: 0 2px 8px rgba(31,42,48,.06); --shadow-md: 0 8px 24px rgba(31,42,48,.08); --shadow-lg: 0 20px 60px rgba(31,42,48,.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--mint-50) 0%, var(--warm-white) 55%, var(--mint-100) 100%);
+  color: var(--charcoal-700); line-height: 1.7; min-height: 100vh;
+}
+header {
+  position: sticky; top: 0; z-index: 50; background: rgba(252,252,250,.92);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--mint-100); padding: 12px 16px;
+}
+.h-inner { max-width: 620px; margin: 0 auto; display: flex; align-items: center; gap: 9px; }
+.h-logo { width: 32px; height: 32px; border-radius: 50%; background: var(--mint-400); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+.h-logo svg { width: 17px; height: 17px; fill: white; }
+.h-title { font-size: 14px; font-weight: 900; color: var(--charcoal-900); line-height: 1.2; }
+.h-sub { font-size: 10px; color: var(--mint-800); font-weight: 600; }
+
+main { max-width: 620px; margin: 0 auto; padding: 18px 16px 60px; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--mint-800); font-weight: 700; text-decoration: none; margin-bottom: 14px; }
+
+.intro {
+  background: white; border: 1.5px solid var(--mint-200); border-radius: 18px;
+  padding: 22px; margin-bottom: 22px; box-shadow: var(--shadow-md);
+}
+.intro h1 { font-size: 21px; font-weight: 900; color: var(--charcoal-900); line-height: 1.4; margin-bottom: 10px; }
+.intro p { font-size: 13px; color: var(--charcoal-700); margin-bottom: 8px; }
+.intro .purpose {
+  background: var(--mint-50); border-left: 3px solid var(--mint-600); border-radius: 0 10px 10px 0;
+  padding: 12px 14px; font-size: 12.5px; color: var(--charcoal-700); margin-top: 12px;
+}
+.intro .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 11px; }
+.intro .meta-chip { background: var(--warm-gray); color: var(--charcoal-700); padding: 4px 11px; border-radius: 10px; font-weight: 600; }
+
+.pick-label { font-size: 12px; font-weight: 900; color: var(--mint-800); letter-spacing: 0.05em; text-transform: uppercase; margin: 6px 0 12px 2px; }
+
+.res-grid { display: grid; gap: 14px; }
+.res-card {
+  position: relative; display: block; background: white; border: 2px solid var(--mint-100);
+  border-radius: 18px; padding: 22px; text-decoration: none; color: inherit;
+  transition: all .2s; box-shadow: var(--shadow-sm);
+}
+.res-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--mint-400); }
+.res-card .res-top { display: flex; align-items: center; gap: 14px; }
+.res-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--mint-50); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+.res-card h2 { font-size: 16px; font-weight: 900; color: var(--charcoal-900); }
+.res-card .res-who { font-size: 11.5px; color: var(--mint-800); font-weight: 700; margin-top: 1px; }
+.res-card .res-desc { font-size: 12px; color: var(--charcoal-500); margin-top: 12px; line-height: 1.7; }
+.res-card .res-cta { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--mint-800); margin-top: 12px; }
+.res-card .res-form-no { position: absolute; top: 16px; right: 18px; font-size: 26px; font-weight: 900; color: var(--mint-100); line-height: 1; }
+
+.savenote {
+  display: flex; align-items: flex-start; gap: 10px; background: var(--gold-light); border: 1.5px solid #E8C547;
+  border-radius: 14px; padding: 13px 15px; margin-top: 20px; font-size: 12px; color: #8A6810; line-height: 1.6;
+}
+.savenote b { color: #B8881A; }
+
+footer { text-align: center; font-size: 10px; color: var(--charcoal-300); padding: 24px 16px 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <div class="h-logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.39 7.36H22l-6.18 4.49L18.21 21 12 16.45 5.79 21l2.39-7.15L2 9.36h7.61z"/></svg></div>
+    <div>
+      <div class="h-title">韓国美容 本音レビュー</div>
+      <div class="h-sub">事前アンケート (所要 約3分)</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <a href="index.html" class="back-link">← デモ一覧に戻る</a>
+
+  <div class="intro">
+    <h1>「韓国美容の本音が分からない」を解決するために</h1>
+    <p>このアンケートは、日本人のための<strong>韓国美容 本音レビュー サイト</strong>を制作するための事前調査です。</p>
+    <p>PR と本音の見分けがつかない、待ち時間や痛みが事前に分からない —— そんな不安をなくすサービスを目指しています。皆さんの「リアルな声」が、そのまま設計に反映されます。</p>
+    <div class="purpose">
+      🎯 <strong>目的</strong>：よく受ける施術・悩み・参考にする情報源を把握し、最初から「使えるレビューサイト」を作ること。<br>
+      ⏱️ 所要 約3分 / 回答は統計目的のみに使用します。
+    </div>
+    <div class="meta-row">
+      <span class="meta-chip">🔒 匿名OK</span>
+      <span class="meta-chip">🎁 回答者は β版に優先ご招待</span>
+      <span class="meta-chip">📊 回答は Google フォームに安全保存</span>
+    </div>
+  </div>
+
+  <div class="pick-label">▼ あなたに当てはまる方を選んでください</div>
+  <div class="res-grid">
+    <!-- Form ① 在住者 -->
+    <a class="res-card" id="form-resident" href="#" target="_blank" rel="noopener">
+      <span class="res-form-no">①</span>
+      <div class="res-top">
+        <div class="res-icon">🇰🇷</div>
+        <div>
+          <h2>韓国在住の方</h2>
+          <div class="res-who">コリアメンバー向けアンケート</div>
+        </div>
+      </div>
+      <div class="res-desc">韓国に住んでいて、現地のクリニック事情・おすすめエリア・体験を知っている方向け。あなたの「知識」を教えてください。</div>
+      <span class="res-cta">アンケート① に回答する →</span>
+    </a>
+
+    <!-- Form ② 旅行者 -->
+    <a class="res-card" id="form-traveler" href="#" target="_blank" rel="noopener">
+      <span class="res-form-no">②</span>
+      <div class="res-top">
+        <div class="res-icon">✈️</div>
+        <div>
+          <h2>日本在住・これから渡韓する方</h2>
+          <div class="res-who">日本人旅行者向けアンケート</div>
+        </div>
+      </div>
+      <div class="res-desc">日本に住んでいて、美容目的の渡韓を考えている / 家族・友人から相談される方向け。「よく聞かれる悩み」を教えてください。</div>
+      <span class="res-cta">アンケート② に回答する →</span>
+    </a>
+  </div>
+
+  <div class="savenote">
+    📊 <span><b>回答の保存について</b>：このアンケートは Google フォームを使用しており、回答は自動的に集計用スプレッドシートに安全に保存されます。送信後に「回答ありがとうございました」と表示されれば完了です。</span>
+  </div>
+</main>
+
+<footer>🌿 韓国美容 本音レビュー · Demo · クラスメソッドコリア株式会社</footer>
+
+<script>
+/* ============================================================
+   既存 Google フォーム 2 種への分岐 (居住地別)
+   - 收集は Google フォーム ネイティブ → 連携スプレッドシートに自動保存
+   - URL を差し替える場合はここだけ変更
+============================================================ */
+const SURVEY_FORMS = {
+  resident: "https://docs.google.com/forms/d/e/1FAIpQLSdkx631ntRijD9A2u_9WzHQKF5zjVEnaLvjzSmv48bg0YTpLQ/viewform", // ① コリアメンバー (韓国在住)
+  traveler: "https://docs.google.com/forms/d/e/1FAIpQLSfUOxXCIffji2A9sHhRG5uO1zpyu05F7il0QonVddMvRSpAJw/viewform"  // ② 日本人旅行者 (日本在住)
+};
+document.getElementById("form-resident").href = SURVEY_FORMS.resident;
+document.getElementById("form-traveler").href = SURVEY_FORMS.traveler;
+</script>
+</body>
+</html>

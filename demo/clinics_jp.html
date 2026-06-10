@@ -228,6 +228,23 @@ main {
 .metric-value.wait-warn { color: var(--gold); }
 .metric-value.wait-bad { color: var(--red); }
 
+/* === 予約方法 (③) === */
+.bk-support { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--charcoal-700); }
+.bk-jp { font-size: 15px; font-weight: 900; width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
+.bk-jp.doctor { background: var(--mint-100); color: var(--mint-800); }
+.bk-jp.staff { background: var(--mint-100); color: var(--mint-600); }
+.bk-jp.interpreter { background: var(--gold-light); color: #B8881A; }
+.bk-jp.none { background: var(--red-light); color: var(--red); }
+.bk-jp-text { font-weight: 600; }
+.bk-list { display: flex; flex-direction: column; gap: 8px; }
+.bk-chip { display: flex; align-items: center; gap: 10px; background: var(--warm-gray); border-radius: 11px; padding: 10px 12px; }
+.bk-ic { font-size: 17px; line-height: 1; }
+.bk-name { font-size: 13px; font-weight: 700; color: var(--charcoal-900); flex-shrink: 0; }
+.bk-langs { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
+.bk-lang { font-size: 10px; font-weight: 700; color: var(--mint-800); background: var(--mint-100); padding: 2px 8px; border-radius: 7px; }
+.bk-lang.ko { color: #B8881A; background: var(--gold-light); }
+.bk-note { font-size: 10.5px; color: var(--charcoal-500); margin-top: 10px; line-height: 1.55; }
+
 .specialties {
   display: flex;
   flex-wrap: wrap;
@@ -500,7 +517,7 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
   <div class="intro">
     <h2>「待ち時間 × 待機場所の質」 で選ぶ 新しい判断軸 (v1.3)</h2>
     <p>
-      Yi Natsumi CEO のご指摘 「同じ 1 時間でも 個室か ロビーかで 苦痛度が違う」 を反映し、
+      Yi Natsumi さん のご指摘 「同じ 1 時間でも 個室か ロビーかで 苦痛度が違う」 を反映し、
       待ち時間 (定量) × 待機場所の質 L1-L3 (定性) の <strong>苦痛総合</strong> で クリニックを並び替え 可能にしました。
       実 サービスでは Phase 2 で 50+ クリニック まで 拡張予定。
     </p>
@@ -731,6 +748,47 @@ const WAIT_ENV_LABEL = { L1: "L1 低苦痛", L2: "L2 中苦痛", L3: "L3 高苦�
 
 const LANG_LEVEL_RANK = { none: 0, interpreter: 1, staff: 2, doctor: 3 };
 
+// === 予約方法 (③) — 日本語対応 ◎/○/△/× + チャネル別 言語分岐 ===
+const JP_SUPPORT_BADGE = { doctor: "◎", staff: "○", interpreter: "△", none: "×" };
+const JP_SUPPORT_TEXT = {
+  doctor: "医師・スタッフが日本語対応", staff: "日本人スタッフが常駐",
+  interpreter: "通訳経由で対応", none: "翻訳アプリのみ (要注意)"
+};
+const BOOKING_CH = {
+  official:  { icon: "🌐", ja: "公式サイト予約" },
+  line:      { icon: "💬", ja: "公式LINE" },
+  instagram: { icon: "📷", ja: "Instagram DM" },
+  kakao:     { icon: "💛", ja: "カカオトーク" },
+  phone:     { icon: "☎️", ja: "電話予約" }
+};
+const LANG_TAG = { ja: "日本語", en: "English", ko: "韓国語" };
+// クリニック別 予約チャネル + 各チャネルの対応言語 (デモ用サンプル構成)
+const BOOKING = {
+  "c-001": [ { ch: "official", langs: ["ja","en"] }, { ch: "line", langs: ["ja"] }, { ch: "instagram", langs: ["ja"] } ],
+  "c-002": [ { ch: "official", langs: ["ja","en"] }, { ch: "line", langs: ["ja"] }, { ch: "instagram", langs: ["ja"] }, { ch: "phone", langs: ["ja"] } ],
+  "c-003": [ { ch: "official", langs: ["ja","en"] }, { ch: "line", langs: ["ja"] }, { ch: "phone", langs: ["ja"] } ],
+  "c-004": [ { ch: "official", langs: ["en"] }, { ch: "instagram", langs: ["ko"] }, { ch: "kakao", langs: ["ko"] } ],
+  "c-005": [ { ch: "official", langs: ["ja","en"] }, { ch: "line", langs: ["ja"] }, { ch: "kakao", langs: ["ja","ko"] }, { ch: "phone", langs: ["ja"] } ],
+  "c-006": [ { ch: "official", langs: ["ja"] }, { ch: "line", langs: ["ja"] } ],
+  "c-007": [ { ch: "official", langs: ["ja"] }, { ch: "line", langs: ["ja"] }, { ch: "phone", langs: ["ja"] } ]
+};
+function renderBooking(c) {
+  const list = BOOKING[c.id] || [];
+  const badge = JP_SUPPORT_BADGE[c.lang_level] || "△";
+  const chips = list.map(b => {
+    const m = BOOKING_CH[b.ch];
+    const langs = b.langs.map(l => `<span class="bk-lang ${l}">${LANG_TAG[l]}</span>`).join("");
+    return `<div class="bk-chip"><span class="bk-ic">${m.icon}</span><span class="bk-name">${m.ja}</span><span class="bk-langs">${langs}</span></div>`;
+  }).join("");
+  return `
+      <div class="modal-section">
+        <div class="modal-section-title">📅 予約方法</div>
+        <div class="bk-support">日本語対応 <span class="bk-jp ${c.lang_level}">${badge}</span> <span class="bk-jp-text">${JP_SUPPORT_TEXT[c.lang_level] || ""}</span></div>
+        <div class="bk-list">${chips}</div>
+        <div class="bk-note">※ 各チャネルの言語別リンクは実クリニック登録時に設定します (DB: booking_channel_jp / booking_channel_en)。Phase 1 は予約方法の<strong>案内のみ</strong>、予約統合は Phase 2 で対応。</div>
+      </div>`;
+}
+
 // === State ===
 let filterArea = "all";
 let filterLang = "all";
@@ -915,6 +973,8 @@ function openModal(id) {
           `).join("")}
         </div>
       </div>
+
+      ${renderBooking(c)}
 
       <div class="modal-section">
         <div class="modal-section-title">📝 直近 レビュー</div>

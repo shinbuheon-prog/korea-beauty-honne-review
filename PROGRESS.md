@@ -1,0 +1,97 @@
+# PROGRESS — Sprint 1 (정적 HTML 데모 확장)
+
+> 결정: **정적 HTML 데모 위에서 구현** (Next.js 전환은 Phase 2 / 9월~ 유지). 7/15 데모회 + 나츠미·나카자와 피드백 루프 대응 우선.
+> 시작 항목: **문진표 입구 신설** (프롬프트 ①)
+
+## Sprint 1 항목
+
+| # | 항목 | 프롬프트 | 상태 |
+|---|------|---------|------|
+| 1 | 문진표 입구 신설 (5대 고민 → AI 추천 시술 → 추천 병원) | ① | ✅ 완료 |
+| 2 | 두 개의 입구(Entry Point) — 메인에 진입 분기 버튼 | ① | ✅ 완료 |
+| 3 | 시술 종류 검색 필터 추가 (대시보드 v1_jp.html) | ② | ✅ 완료 |
+| 4 | 설문 응답 저장 = **기존 Google Forms 2종(거주지별)로 위임** + 결과 반영 루프 | ⑥ | ✅ 완료 |
+| 5 | UI 컴팩트화 (index.html — PoC 자료 접이식, 두 입구 부각) | — | ✅ 완료 |
+
+## 검증 완료 (브라우저 미리보기 · python http.server)
+
+- monshin_jp.html: 4-Step 플로우 정상, 매칭 엔진(증상 3개→시술 6 + 클리닉 5 本音点 내림차순), 일/영 토글 전체 동작, 콘솔 에러 0
+- index.html: 두 입구 분기 hero (施術を知っている→v1_jp / 悩みから相談→monshin), 모바일 1열 대응
+- v1_jp.html: 상단 문진표 유도 배너, 기존 대시보드 무손상
+- 미세 개선 후보(다음): 클리닉 랭킹 시 예산내 매칭 시술 우선 가중 (현재는 本音点만)
+- #3 시술 카테고리 필터: v1_jp.html에 施術カテゴリ 행(보톡스/필러/스킨부스터/레이저/리프팅/기타) + 並び替え 셀렉터(평점/대기/항목충실) 추가. procCategory() 시술명→카테고리 판정. grade 필터와 AND 결합, 0건 가드 포함. 샘플 분포: 보톡스3·리프팅2·스킨부스터1·기타4 (필러/레이저는 샘플 0건). 콘솔 에러 0.
+- #4 데이터 수집 백엔드: 진단 결과 GAS 코드는 **이미 존재**(`~/Desktop/gas-projects/kbeauty-collector/Code.gs`, 4 type) — 미배포·SPREADSHEET_ID 미설정 상태였음.
+  - 백엔드 고도화: Code.gs에 `survey`(02_korea_member_survey) + `monshin`(06_monshin_diagnosis_log) type 추가 → 총 6 엔드포인트. 문법 검사 통과.
+  - 신규 `demo/survey_jp.html`: 기획안 2-2 Korea 멤버 설문(거주지 必須 + 11문 + 제작목적 명시), GAS 'survey' POST + localStorage fallback, 성공 화면. 검증 완료.
+  - `demo/monshin_jp.html`: config.js 포함 + 진단 완료 시 'monshin' 익명 로그 1회(중복방지 가드). 검증 완료.
+  - `demo/index.html`: 설문 카드 추가.
+
+### #4 재확정 (Google Forms 발견 후)
+- 사용자가 **기존 Google Forms 2종**을 이미 작성 — 거주지별 분리: ① コリアメンバー向け(韓国在住), ② 日本人旅行者向け(日本在住).
+- Google Forms는 응답이 연결 Spreadsheet에 **자동 저장** → 설문용 GAS 배포 불필요. (GAS는 recruit/curator/receipt/monshin 수집용으로만 유지)
+- `demo/survey_jp.html`을 **거주지 분기 런처**로 재구성 (브랜드 도입부 + 폼①/② 연결). 커스텀 11문 폼은 git 이력에 보존.
+- `survey_insights_jp.md` 신설 — 앙케이트 결과를 추후 붙여넣어 monshin SYMPTOMS 순서·SYMPTOM_PROC·CLINICS 시드·FAQ로 반영하는 **피드백 루프 문서** (🟡 결과 대기).
+- 폼 URL: ① …YTpLQ/viewform(在住) / ② …SPAJw/viewform(旅行者). survey_jp.html SURVEY_FORMS 상수에 보관.
+
+### #5 UI 컴팩트화
+- index.html: 두 입구(施術を知っている / 悩みから相談)를 최상단 고정, 관계자용 PoC 자료 5종을 `<details>` 접이식으로 축약, 体験 섹션 라벨을 "본음 리뷰를 試す"로 제품 중심 재명명. 검증 완료.
+
+## ⚠️ 사용자 수동 작업 (GAS 배포 — recruit/curator/receipt/monshin 수집용, 설문엔 불필요)
+
+1. Google Spreadsheet 신규 생성 → URL의 ID 복사
+2. `kbeauty-collector/Code.gs`의 `SPREADSHEET_ID` 플레이스홀더를 실제 ID로 교체
+3. `cd ~/Desktop/gas-projects/kbeauty-collector && clasp push`
+4. GAS 편집기에서 `setupSheets()` 1회 실행(6 시트 생성) → 데плои → 새 배포 → Web App(실행: 본인 / 액세스: 全員)
+5. 발급된 `/exec` URL을 `demo/config.js`의 `KBEAUTY_GAS_URL`에 붙여넣기
+6. → 이후 recruit / survey / curator / receipt / monshin 응답이 Spreadsheet에 자동 수집됨
+
+## Sprint 2 항목
+
+| # | 항목 | 프롬프트 | 상태 |
+|---|------|---------|------|
+| 1 | 예약 방법 표시 (clinics 모달: 채널 + 언어별 + 日本語対応 ◎○△×) | ③ | ✅ 완료 |
+| 2 | 리뷰어 모집 페이지 정제 | ⑤ | 🟡 나츠미 확인 대기 (Slack 초안 송부) |
+| 3 | 다국어 토글 (일/영) | ④ | ⬜ 다음 |
+
+- #1: `clinics_jp.html` 모달에 「📅 予約方法」 섹션 — BOOKING 데이터(7클리닉×채널) + 언어태그(日/英/韓) + JP_SUPPORT_BADGE(lang_level→◎○△×). 검증: c-002 4채널 ○, c-004 ×(翻訳앱만). 콘솔 에러 0.
+- #2: 막힌 항목(별점 세분화·등급제) → `_handoff/2026-06-10_slack_natsumi_recruit_questions_jp.md` (A/B 즉답형 Slack 초안). 회신 후 recruit_jp.html 구현.
+- ④ 다국어: **지금 전면 구현 보류** 결정. JP-only 진행 + 신규 페이지는 data-i18n 구조 준비, 전면 토글은 Phase 2(Next.js + next-i18next). monshin 토글 + v1_en.html이 최소 EN 커버.
+
+## Sprint 3 준비 — 데이터 시딩 골격 (프롬프트⑦)
+
+- `scripts/seed/` 파이프라인 구축 (cost-free · 비파괴):
+  - templates/ 3종 CSV (clinic_list / influencer_list / reviews) — 나츠미 기입용
+  - `seed_to_demo.py`: CSV → `_out/{clinics,reviews}.generated.js`(SEED_CLINICS/SEED_REVIEWS) + influencers.json + 검증 리포트. 시술명→procedure id 자동 매핑, 日本語対応 ◎○△×→lang_level, 예약 채널 추출, 50건 미달 경고.
+  - input/·_out/ gitignore (개인정보·사이즈). README에 워크플로우·OCR(Tesseract 선택)·스크래핑 방침.
+  - 검증: 템플릿 샘플 3클리닉 변환 정상, 생성 JS가 데모 데이터 모델과 호환 확인.
+- 대기: 나츠미 실데이터(클리닉 URL/인플루언서/리뷰 100+) → input/ 투입 시 즉시 50건 시딩 가능.
+
+## QA 점검 (2026-06-10) — 공유 전 게이트 ✅
+
+- 전체 리포트: `QA_2026-06-10.md`
+- 17페이지 200 OK·깨진 링크 0 / 인터랙티브 8페이지 콘솔 에러 0 / 모바일 375pt 정상 / 신규 기능 회귀 정상.
+- 호칭 さん 일관성: HTML 데모 8개 파일 「Yi Natsumi CEO/단독」→「Yi Natsumi さん」 수정 완료(재검사 0건). config.js 주석·docs/*.md는 비치명 보류.
+
+## 산출물 파일
+
+- `demo/monshin_jp.html` — 문진표 4-Step 플로우 (신규)
+- `demo/v1_jp.html` — 상단에 두 입구 분기 hero 추가
+- `demo/index.html` — 문진표 데모 카드 추가
+
+## 데이터 모델 (기존 자산 재사용)
+
+- **CLINICS** (clinics_jp.html, c-001~c-007): name·area·specialties·avg_grade·review_count·lang_level·wait_environment(L1-3)
+- **REVIEWS** (v1_jp.html, cal-001~010): grade·procedure·area·price·signals
+- **증상→시술 매핑** (프롬프트 ① 초기값):
+  - 乾燥→スキンブースター/リジュラン · しわ→ボトックス/ウルセラ/シュリンク · たるみ→糸リフト/HIFU
+  - ニキビ→レーザートーニング/LDM · 毛穴→ポテンツァ/フラクセル · シミ→レーザートーニング/ピコトーニング · クマ→脂肪移植/クマフィラー
+
+## 디자인 토큰 (전 페이지 공통)
+
+mint-50~800 / charcoal-900~300 / warm-white·gray / gold·gold-light / red·red-light / 苦痛 L1-L3 (mint/gold/red)
+
+## 다음 세션 재개 포인트
+
+- [ ] monshin_jp.html 작성 완료 후 브라우저 동작 확인
+- [ ] index.html · v1_jp.html 진입 분기 연결
+- [ ] Sprint 1 #3 검색 필터 → #4 GAS 검증 순으로 진행

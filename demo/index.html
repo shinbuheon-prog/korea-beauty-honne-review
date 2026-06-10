@@ -157,6 +157,57 @@ main {
   font-weight: 700;
 }
 
+.entry-split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.entry-card {
+  position: relative;
+  background: white;
+  border: 2px solid var(--mint-100);
+  border-radius: 20px;
+  padding: 26px 22px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+.entry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--mint-400);
+}
+.entry-card.primary {
+  background: linear-gradient(135deg, var(--mint-50), white);
+  border-color: var(--mint-400);
+}
+.entry-card .entry-icon { font-size: 38px; line-height: 1; }
+.entry-card h2 { font-size: 17px; font-weight: 900; color: var(--charcoal-900); }
+.entry-card p { font-size: 12px; color: var(--charcoal-500); line-height: 1.65; flex: 1; }
+.entry-card .entry-cta { font-size: 12px; font-weight: 800; color: var(--mint-800); margin-top: 4px; }
+.entry-card .entry-badge {
+  position: absolute; top: 14px; right: 14px;
+  font-size: 9px; font-weight: 800; letter-spacing: 0.05em;
+  background: var(--mint-600); color: white; padding: 3px 9px; border-radius: 10px;
+}
+
+.collapse-section {
+  margin-top: 4px; border: 1.5px solid var(--mint-100); border-radius: 16px;
+  background: rgba(255,255,255,0.45); overflow: hidden;
+}
+.collapse-section > summary {
+  list-style: none; cursor: pointer; padding: 14px 18px; font-size: 13px; font-weight: 800;
+  color: var(--charcoal-700); display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.collapse-section > summary::-webkit-details-marker { display: none; }
+.collapse-section > summary .chev { color: var(--mint-800); transition: transform .2s; font-size: 12px; }
+.collapse-section[open] > summary .chev { transform: rotate(180deg); }
+.collapse-section .collapse-body { padding: 2px 14px 16px; }
+
 .timeline {
   margin-top: 32px;
   background: white;
@@ -199,6 +250,7 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
 @media (max-width: 800px) {
   .hero h1 { font-size: 26px; }
   .cards { grid-template-columns: 1fr; }
+  .entry-split { grid-template-columns: 1fr; }
   .timeline-row { grid-template-columns: 1fr; gap: 2px; }
 }
 </style>
@@ -214,10 +266,29 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
     <p>
       PR と本音を AI で見分ける、待ち時間 まで項目化する、日本人視点 のキュレーションプラットフォーム。
     </p>
-    <span class="demo-badge">⭐ Demo v1.4 · Yi Natsumi CEO 6/4 MTG D-1 · ROI 測定フレームワーク + デモグラフィック 追加</span>
+    <span class="demo-badge">⭐ Demo v1.4 · Yi Natsumi さん 6/4 MTG D-1 · ROI 測定フレームワーク + デモグラフィック 追加</span>
   </div>
 
-  <div class="section-label">📊 PoC 投資判断資料 (v1.4 NEW) · 6/4 MTG 当日確認</div>
+  <div class="section-label">🚪 まずはこちら · あなたに合った入口を選ぶ (Sprint 1 NEW)</div>
+  <div class="entry-split">
+    <a href="v1_jp.html" class="entry-card">
+      <div class="entry-icon">🔍</div>
+      <h2>施術・病院が決まっている</h2>
+      <p>施術名・エリアから検索して、本音レビューと待ち時間を比較。</p>
+      <span class="entry-cta">ダッシュボードへ →</span>
+    </a>
+    <a href="monshin_jp.html" class="entry-card primary">
+      <span class="entry-badge">NEW</span>
+      <div class="entry-icon">💬</div>
+      <h2>お悩みから相談したい</h2>
+      <p>5 大お悩み (ニキビ・毛穴・乾燥・しわ・たるみ) を選ぶと、AI が施術と病院をご提案。</p>
+      <span class="entry-cta">お悩み問診へ →</span>
+    </a>
+  </div>
+
+  <details class="collapse-section">
+    <summary>📊 PoC 投資判断資料 — 関係者向け 資料 5 種 (6/4 MTG) <span class="chev">▾</span></summary>
+    <div class="collapse-body">
   <div class="cards">
     <a href="business_case_jp.html" class="demo-card">
       <span class="badge">v1.4 NEW</span>
@@ -269,8 +340,10 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
       <span class="cta">資料 インデックス →</span>
     </a>
   </div>
+    </div>
+  </details>
 
-  <div class="section-label">🎯 担当者 + 関係者向け · プロダクトの中身を体験 (v1.4)</div>
+  <div class="section-label">🎯 プロダクトの中身を体験 — 本音レビューを試す</div>
   <div class="cards">
     <a href="v1_jp.html" class="demo-card">
       <div class="icon">📋</div>
@@ -361,6 +434,16 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
       </div>
       <span class="cta">応募 ページへ →</span>
     </a>
+
+    <a href="survey_jp.html" class="demo-card">
+      <span class="badge">Sprint 1 NEW</span>
+      <div class="icon">📝</div>
+      <h2>事前アンケート (居住地別)</h2>
+      <div class="desc">
+        <strong>在韓 / 在日</strong> で 2 種の Google フォームに分岐。回答は連携スプレッドシートに自動保存。結果は <strong>本音レビュー設計に反映</strong> (反映シート: survey_insights_jp.md)。
+      </div>
+      <span class="cta">アンケートへ →</span>
+    </a>
   </div>
 
   <div class="timeline">
@@ -375,7 +458,7 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
     </div>
     <div class="timeline-row now">
       <span class="timeline-when">6/4 (明日)</span>
-      <span>🎯 Yi Natsumi CEO MTG 11 時 · PoC 投資判断 + L1/L2/L3 UX 確認 + コアターゲット 確認</span>
+      <span>🎯 Yi Natsumi さん MTG 11 時 · PoC 投資判断 + L1/L2/L3 UX 確認 + コアターゲット 確認</span>
     </div>
     <div class="timeline-row">
       <span class="timeline-when">6/4〜</span>

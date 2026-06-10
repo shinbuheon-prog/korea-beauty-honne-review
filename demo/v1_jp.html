@@ -563,6 +563,15 @@ main {
 </header>
 
 <main>
+  <a href="monshin_jp.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(135deg,#F0F9F4,#DDF1E5);border:1.5px solid #B8E0CE;border-radius:16px;padding:14px 18px;margin-bottom:24px;transition:all .2s;box-shadow:0 2px 8px rgba(31,42,48,.06);">
+    <span style="font-size:28px;line-height:1;">💬</span>
+    <span style="flex:1;">
+      <span style="display:block;font-size:14px;font-weight:900;color:#1F2A30;">施術がお決まりでない方へ — お悩みから探す</span>
+      <span style="display:block;font-size:11.5px;color:#5A6B75;margin-top:2px;">ニキビ・毛穴・乾燥・しわ・たるみ から選ぶと、AI が施術と病院をご提案します。</span>
+    </span>
+    <span style="font-size:12px;font-weight:800;color:#3D8B72;white-space:nowrap;">問診へ →</span>
+  </a>
+
   <section style="margin-bottom: 32px;">
     <div class="section-title">サンプルレビュー (10 件) を AI で 5 段階に分類</div>
     <div class="section-desc">
@@ -587,6 +596,24 @@ main {
       <button class="filter-pill" data-filter="grade" data-value="2">⭐⭐ PR可能性</button>
       <button class="filter-pill" data-filter="grade" data-value="1">⭐ PR確定</button>
       <span class="result-count" id="result-count">— 件</span>
+    </div>
+    <div class="filters" style="margin-top:4px;">
+      <span class="filter-label">施術カテゴリ:</span>
+      <button class="filter-pill active" data-filter="cat" data-value="all">全て</button>
+      <button class="filter-pill" data-filter="cat" data-value="ボトックス">ボトックス</button>
+      <button class="filter-pill" data-filter="cat" data-value="フィラー">フィラー</button>
+      <button class="filter-pill" data-filter="cat" data-value="スキンブースター">スキンブースター</button>
+      <button class="filter-pill" data-filter="cat" data-value="レーザー">レーザー</button>
+      <button class="filter-pill" data-filter="cat" data-value="リフティング">リフティング</button>
+      <button class="filter-pill" data-filter="cat" data-value="その他">その他</button>
+      <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;">
+        <span class="filter-label">並び替え:</span>
+        <select id="sort-select" style="font-family:inherit;font-size:12px;font-weight:600;color:var(--charcoal-700);border:1.5px solid var(--mint-200);border-radius:10px;padding:6px 10px;background:white;cursor:pointer;">
+          <option value="grade">⭐ 評価が高い順</option>
+          <option value="wait">🕐 待ち時間 短い順</option>
+          <option value="items">📋 項目充実順</option>
+        </select>
+      </span>
     </div>
     <div class="review-grid" id="review-grid"></div>
   </section>
@@ -815,23 +842,43 @@ const STAGE_NAMES = {
 // =========================================================================
 let activeView = "list";
 let activeGrade = "all";
+let activeCategory = "all";
+let activeSort = "grade";
+
+// 施術名 → カテゴリ 判定 (Sprint 1 #3)
+function procCategory(p) {
+  const s = p || "";
+  if (/ボトックス/.test(s)) return "ボトックス";
+  if (/ヒアルロン|フィラー/.test(s)) return "フィラー";
+  if (/スキンブースター|リジュラン|水光/.test(s)) return "スキンブースター";
+  if (/ウルセラ|ハイフ|HIFU|シュリンク|糸リフト|リフト/.test(s)) return "リフティング";
+  if (/レーザー|トーニング|ピコ|フラクセル|ポテンツァ|LDM|ピーリング|シミ取り/.test(s)) return "レーザー";
+  return "その他";
+}
 
 // =========================================================================
 // Rendering — List view
 // =========================================================================
 function renderList() {
   const grid = document.getElementById("review-grid");
-  const filtered = activeGrade === "all"
-    ? REVIEWS
-    : REVIEWS.filter(r => String(r.grade) === activeGrade);
+  const filtered = REVIEWS.filter(r =>
+    (activeGrade === "all" || String(r.grade) === activeGrade) &&
+    (activeCategory === "all" || procCategory(r.procedure) === activeCategory)
+  );
 
   // ソート: 等級降順 → 待ち時間 短い順
   filtered.sort((a, b) => {
+    if (activeSort === "wait") return (a.wait_minutes ?? 9999) - (b.wait_minutes ?? 9999);
+    if (activeSort === "items") return b.items_filled - a.items_filled;
     if (b.grade !== a.grade) return b.grade - a.grade;
-    const aw = a.wait_minutes ?? 9999;
-    const bw = b.wait_minutes ?? 9999;
-    return aw - bw;
+    return (a.wait_minutes ?? 9999) - (b.wait_minutes ?? 9999);
   });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:34px;text-align:center;color:var(--charcoal-500);font-size:13px;">該当するレビューがありません（サンプル 10 件中）。フィルターを変更してください。</div>';
+    document.getElementById("result-count").textContent = "0 件";
+    return;
+  }
 
   grid.innerHTML = filtered.map(r => `
     <div class="review-card grade-${r.grade}" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.clinic} のレビュー詳細を開く">
@@ -1018,6 +1065,18 @@ document.querySelectorAll('.filter-pill[data-filter="grade"]').forEach(pill => {
     renderList();
   };
 });
+
+document.querySelectorAll('.filter-pill[data-filter="cat"]').forEach(pill => {
+  pill.onclick = () => {
+    document.querySelectorAll('.filter-pill[data-filter="cat"]').forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    activeCategory = pill.dataset.value;
+    renderList();
+  };
+});
+
+const sortSel = document.getElementById("sort-select");
+if (sortSel) sortSel.onchange = () => { activeSort = sortSel.value; renderList(); };
 
 document.addEventListener("click", e => {
   const card = e.target.closest(".review-card");
