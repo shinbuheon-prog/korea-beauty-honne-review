@@ -51,12 +51,17 @@ scripts/seed/
 ### reviews — 過去レビュー (OCR or 手入力)
 `clinic_name, procedure, price, rating(1-5), text, source_platform(IG/Q&A/ブログ/YouTube), source_url, visited_at(例 2026-05), wait_minutes`
 
-## デモへの反映
+## デモへの反映 (シード レディ — コード修正 0)
 
-生成された `SEED_CLINICS` / `SEED_REVIEWS` は既存の `CLINICS` / `REVIEWS` と同じ構造。
-- **暫定 (Phase 1)**: `_out/*.generated.js` の配列を該当 HTML の `CLINICS` / `REVIEWS` に追記マージ
-- **将来 (50件超で推奨)**: 各 HTML から `<script src="seed/_out/clinics.generated.js">` を読み、
-  `(window.SEED_CLINICS || []).concat(CLINICS)` で結合する形に切替 (大量データの保守性↑)
+`seed_to_demo.py` は `_out/` に加えて **`demo/seed_data.js`** を生成する。
+デモはこのファイルを自動で読み込む構成になっているため、**スクリプト実行だけで反映される**。
+
+- `demo/seed_data.js` の既定はスタブ(空配列) → シード未投入時は既存データのみで動作。
+- スクリプト実行で `window.SEED_CLINICS` / `window.SEED_REVIEWS` が実データに上書き。
+- **clinics_jp.html**: 既存グリッドの下に「🆕 新規登録クリニック (レビュー収集中)」セクションを自動表示
+  (評価・待ち時間はレビュー収集後に反映)。
+- ⚠️ **コミット注意**: `demo/seed_data.js` に実レビューを含めてコミットする際は、
+  投稿者名・URL 等の個人情報マスキングを必ず確認すること (未確認なら gitignore 推奨)。
 
 > **空ページ防止目標**: クリニック **50 件**。レポートが 50 件未満なら警告が出る。
 

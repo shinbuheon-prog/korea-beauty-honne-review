@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script src="seed_data.js"></script>
 <style>
 :root {
   --mint-50: #F0F9F4;
@@ -558,6 +559,7 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
   </div>
 
   <div class="clinic-grid" id="clinic-grid"></div>
+  <div id="seed-section"></div>
 </main>
 
 <div class="modal-bd" id="modal-bd">
@@ -1040,7 +1042,45 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeModal();
 });
 
+// === シード投入クリニック (seed_data.js) — レビュー未収集のため別枠表示 ===
+function renderSeedClinics() {
+  const seeds = window.SEED_CLINICS || [];
+  const host = document.getElementById("seed-section");
+  if (!host || seeds.length === 0) return;
+  const badge = { doctor: "◎", staff: "○", interpreter: "△", none: "×" };
+  host.innerHTML = `
+    <div style="margin:30px 0 12px;font-size:14px;font-weight:900;color:var(--charcoal-900);">
+      🆕 新規登録クリニック
+      <span style="font-size:11px;font-weight:700;color:var(--charcoal-500);">(${seeds.length} 件 · レビュー収集中)</span>
+    </div>
+    <div class="clinic-grid">
+      ${seeds.map(c => `
+        <div class="clinic-card" style="opacity:.97;">
+          <div class="card-top">
+            <div>
+              <div class="card-name">${c.name || "—"}</div>
+              <div class="card-area">📍 ${c.area || "—"}</div>
+            </div>
+            <div style="font-size:10px;font-weight:800;color:var(--gold);background:var(--gold-light);padding:4px 9px;border-radius:9px;white-space:nowrap;">データ収集中</div>
+          </div>
+          <div class="specialties" style="margin-top:10px;">
+            ${(c.specialties || []).map(s => `<span class="spec-tag">${s}</span>`).join("")}
+          </div>
+          <div class="lang-row">
+            <span class="lang-icon">🗣️</span>
+            <span class="lang-text">${c.lang_text || "—"}</span>
+            <span class="lang-level ${c.lang_level || 'none'}">日本語 ${badge[c.lang_level] || "△"}</span>
+          </div>
+          <div style="font-size:11px;color:var(--charcoal-500);margin-top:8px;">
+            📅 予約チャネル ${(c.booking_channels || []).length} 件 · ⭐ 評価はレビュー収集後に表示
+          </div>
+        </div>
+      `).join("")}
+    </div>`;
+}
+
 render();
+renderSeedClinics();
 </script>
 </body>
 </html>

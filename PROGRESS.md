@@ -64,7 +64,8 @@
   - `seed_to_demo.py`: CSV → `_out/{clinics,reviews}.generated.js`(SEED_CLINICS/SEED_REVIEWS) + influencers.json + 검증 리포트. 시술명→procedure id 자동 매핑, 日本語対応 ◎○△×→lang_level, 예약 채널 추출, 50건 미달 경고.
   - input/·_out/ gitignore (개인정보·사이즈). README에 워크플로우·OCR(Tesseract 선택)·스크래핑 방침.
   - 검증: 템플릿 샘플 3클리닉 변환 정상, 생성 JS가 데모 데이터 모델과 호환 확인.
-- 대기: 나츠미 실데이터(클리닉 URL/인플루언서/리뷰 100+) → input/ 투입 시 즉시 50건 시딩 가능.
+- 대기: 나츠미상 실데이터(클리닉 URL/인플루언서/리뷰 100+) → input/ 투입 시 즉시 50건 시딩 가능.
+- **시딩 레디 데모 완료**: `demo/seed_data.js`(스텁, 자동 로드) + `seed_to_demo.py`가 이 파일 생성. clinics_jp.html이 `window.SEED_CLINICS`를 「🆕 新規登録クリニック(レビュー収集中)」 섹션에 자동 표시(기존 7클리닉 렌더 무영향, 회귀 0). → 나츠미상 데이터 도착 시 `python seed_to_demo.py` 1회로 코드 수정 없이 반영. (monshin/v1_jp 시딩 연동은 후속)
 
 ## QA 점검 (2026-06-10) — 공유 전 게이트 ✅
 

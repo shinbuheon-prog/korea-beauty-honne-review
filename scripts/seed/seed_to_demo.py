@@ -228,6 +228,19 @@ def main():
     with open(os.path.join(OUT_DIR, "influencers.generated.json"), "w", encoding="utf-8") as f:
         json.dump(influencers, f, ensure_ascii=False, indent=2)
 
+    # デモが直接読み込む結合ファイル (demo/seed_data.js) を生成
+    # ※ 既定スタブを上書きする。実レビューを含む場合はコミット前に個人情報を確認。
+    demo_seed = os.path.join(BASE, "..", "..", "demo", "seed_data.js")
+    if os.path.isdir(os.path.dirname(demo_seed)):
+        with open(demo_seed, "w", encoding="utf-8") as f:
+            f.write("// 自動生成 — scripts/seed/seed_to_demo.py / デモが読み込む実データ\n")
+            f.write("window.SEED_CLINICS = ")
+            json.dump(clinics, f, ensure_ascii=False, indent=2)
+            f.write(";\n")
+            f.write("window.SEED_REVIEWS = ")
+            json.dump(reviews, f, ensure_ascii=False, indent=2)
+            f.write(";\n")
+
     # 검증 리포트
     lines = []
     lines.append("=== K-Beauty シーディング 検証レポート ===")
