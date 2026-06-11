@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問診 蓄積データ分析 · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--mint-50:#F0F9F4;--mint-100:#DDF1E5;--mint-200:#B8E0CE;--mint-400:#7FCFB1;--mint-600:#5BB89A;--mint-800:#3D8B72;--charcoal-900:#1F2A30;--charcoal-700:#36454F;--charcoal-500:#5A6B75;--charcoal-300:#8A9BA5;--warm-white:#FCFCFA;--warm-gray:#F4F3EE;--gold:#D9A441;--gold-light:#FEF8E7;--shadow-sm:0 2px 8px rgba(31,42,48,.06);--shadow-md:0 8px 24px rgba(31,42,48,.08);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Noto Sans JP",system-ui,sans-serif;background:linear-gradient(135deg,var(--mint-50),var(--warm-white) 55%,var(--mint-100));color:var(--charcoal-700);line-height:1.7;min-height:100vh}
+header{position:sticky;top:0;z-index:50;background:rgba(252,252,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--mint-100);padding:12px 16px}
+.h-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:9px}
+.h-logo{width:32px;height:32px;border-radius:50%;background:var(--mint-400);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
+.h-logo svg{width:17px;height:17px;fill:#fff}
+.h-title{font-size:14px;font-weight:900;color:var(--charcoal-900)}
+.h-sub{font-size:10px;color:var(--mint-800);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.back-link{display:inline-flex;gap:4px;font-size:12px;color:var(--mint-800);font-weight:700;text-decoration:none;margin-bottom:14px}
+.demo-badge{display:inline-block;padding:4px 11px;background:var(--gold-light);color:#B8881A;font-size:10px;font-weight:700;border-radius:12px;border:1px solid #E8C547;margin-bottom:14px}
+h1.page-h{font-size:21px;font-weight:900;color:var(--charcoal-900);margin-bottom:4px}
+.page-desc{font-size:12.5px;color:var(--charcoal-500);margin-bottom:18px}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:20px}
+.kpi{background:#fff;border:1.5px solid var(--mint-100);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow-sm)}
+.kpi .n{font-size:24px;font-weight:900;color:var(--mint-800);line-height:1}
+.kpi .l{font-size:10.5px;color:var(--charcoal-500);font-weight:700;margin-top:4px}
+.card{background:#fff;border:1.5px solid var(--mint-100);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.card h2{font-size:14px;font-weight:900;color:var(--charcoal-900);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{font-size:12px;font-weight:700;color:var(--charcoal-900);width:130px;flex-shrink:0;text-align:right}
+.bar-track{flex:1;background:var(--warm-gray);border-radius:7px;height:22px;position:relative;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--mint-400),var(--mint-600));border-radius:7px;transition:width .4s}
+.bar-fill.gold{background:linear-gradient(90deg,#F0D98A,var(--gold))}
+.bar-val{font-size:11px;font-weight:800;color:var(--charcoal-700);width:42px;text-align:right}
+.empty{background:#fff;border:1.5px dashed var(--mint-200);border-radius:16px;padding:28px;text-align:center;color:var(--charcoal-500);font-size:13px}
+.btn{border:none;border-radius:12px;padding:12px 20px;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;background:var(--mint-600);color:#fff;margin-top:14px}
+.btn:hover{background:var(--mint-800)}
+.btn-ghost{background:#fff;color:var(--charcoal-500);border:1.5px solid var(--mint-100)}
+.reflect{background:var(--mint-50);border-left:3px solid var(--mint-600);border-radius:0 10px 10px 0;padding:13px 15px;font-size:12px;color:var(--charcoal-700);margin-top:6px;line-height:1.7}
+.reflect b{color:var(--mint-800)}
+footer{text-align:center;font-size:10px;color:var(--charcoal-300);padding:24px 16px}
+</style>
+</head>
+<body>
+<header><div class="h-inner">
+  <div class="h-logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.39 7.36H22l-6.18 4.49L18.21 21 12 16.45 5.79 21l2.39-7.15L2 9.36h7.61z"/></svg></div>
+  <div><div class="h-title">韓国美容 本音レビュー</div><div class="h-sub">問診 蓄積データ分析（運営者用）</div></div>
+</div></header>
+
+<main>
+  <a href="index.html" class="back-link">← デモ一覧に戻る</a><br>
+  <span class="demo-badge">📊 問診ログ集計 → アルゴリズム高度化の入口</span>
+  <h1 class="page-h">お悩み問診の蓄積データ</h1>
+  <p class="page-desc">利用者の問診（症状・予算・滞在・推奨結果）を蓄積し、人気のお悩み／施術／クリニックを把握。結果は <code>survey_insights_jp.md</code> の反映ループで <code>SYMPTOM_PROC</code>・<code>CLINICS</code> に反映していく。</p>
+  <div id="body"></div>
+</main>
+<footer>🌿 韓国美容 本音レビュー · Demo · データは端末内 localStorage(monshin_logs) を集計</footer>
+
+<script>
+const SYM={kanso:"乾燥",shiwa:"しわ",tarumi:"たるみ",nikibi:"ニキビ",keana:"毛穴",shimi:"シミ",kuma:"クマ"};
+const PROC={skinbooster:"スキンブースター",rejuran:"リジュラン",botox:"ボトックス",ulthera:"ウルセラ",shrink:"シュリンク",thread:"糸リフト",laser_toning:"レーザートーニング",ldm:"LDM",potenza:"ポテンツァ",fraxel:"フラクセル",pico_toning:"ピコトーニング",fat_graft:"脂肪移植",kuma_filler:"クマ用ヒアルロン酸"};
+const CLINIC={"c-001":"江南区・スキンクリニック","c-002":"清潭洞・美容皮膚科","c-003":"狎鴎亭・整形外科","c-004":"弘大エリア・美容皮膚科","c-005":"明洞・観光客向け","c-006":"江南区・大型工場系","c-007":"清潭洞・プライベート系"};
+const BUD={b1:"〜5万円",b2:"〜10万円",b3:"〜20万円",b4:"20万円〜"};
+const STAY={day:"日帰り","1n":"1泊2日","2n":"2泊3日","3n":"3泊以上"};
+
+function logs(){ try{return JSON.parse(localStorage.getItem("monshin_logs")||"[]")}catch(_){return[]} }
+
+function tally(arr){ const m={}; arr.forEach(k=>m[k]=(m[k]||0)+1); return m; }
+function barBlock(title,icon,counts,labelMap,gold){
+  const ent=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...ent.map(e=>e[1]));
+  if(!ent.length) return "";
+  return `<div class="card"><h2>${icon} ${title}</h2>`+ent.map(([k,v])=>`
+    <div class="bar-row">
+      <span class="bar-label">${labelMap[k]||k}</span>
+      <span class="bar-track"><span class="bar-fill ${gold?'gold':''}" style="width:${(v/max*100).toFixed(0)}%"></span></span>
+      <span class="bar-val">${v}</span>
+    </div>`).join("")+`</div>`;
+}
+
+function render(){
+  const L=logs(); const body=document.getElementById("body");
+  if(!L.length){
+    body.innerHTML=`<div class="empty">まだ問診データがありません。<br>「お悩み問診」を使うとここに蓄積されます。<br>
+      <button class="btn" onclick="seedSample()">▶ サンプルデータを生成（デモ）</button></div>`;
+    return;
+  }
+  const symAll=[].concat(...L.map(x=>x.symptoms||[]));
+  const procAll=[].concat(...L.map(x=>x.recommended_procs||[]));
+  const clinicAll=L.map(x=>x.top_clinic).filter(Boolean);
+  const budAll=L.map(x=>x.budget).filter(Boolean);
+  const stayAll=L.map(x=>x.stay).filter(Boolean);
+
+  let html=`<div class="kpi-row">
+    <div class="kpi"><div class="n">${L.length}</div><div class="l">総 問診数</div></div>
+    <div class="kpi"><div class="n">${new Set(symAll).size}</div><div class="l">お悩み 種類</div></div>
+    <div class="kpi"><div class="n">${new Set(clinicAll).size}</div><div class="l">推奨 クリニック数</div></div>
+  </div>`;
+  html+=barBlock("人気のお悩み TOP","🔥",tally(symAll),SYM);
+  html+=barBlock("推奨された施術 TOP","🧴",tally(procAll),PROC);
+  html+=barBlock("推奨 上位クリニック TOP","🏥",tally(clinicAll),CLINIC,true);
+  html+=barBlock("予算分布","💰",tally(budAll),BUD);
+  html+=barBlock("滞在日数 分布","📅",tally(stayAll),STAY);
+
+  // 高度化への接続ガイド
+  const topSym=Object.entries(tally(symAll)).sort((a,b)=>b[1]-a[1])[0];
+  const topClinic=Object.entries(tally(clinicAll)).sort((a,b)=>b[1]-a[1])[0];
+  html+=`<div class="card"><h2>🔁 アルゴリズム高度化への反映</h2>
+    <div class="reflect">
+      ・最多のお悩み <b>${topSym?SYM[topSym[0]]:"—"}</b> → monshin の <b>SYMPTOM_PROC 並び順</b>・問診STEP1の表示順を上位へ。<br>
+      ・最多推奨 <b>${topClinic?CLINIC[topClinic[0]]:"—"}</b> → 初期シード／<b>CLINICS の優先度</b>に反映。<br>
+      ・自由記述(アンケート②)の推奨施術と突き合わせ → <b>SYMPTOM_PROC_WEIGHT</b> を補正。<br>
+      <span style="font-size:11px;color:var(--charcoal-500)">※ 反映手順は <code>survey_insights_jp.md</code> 参照。</span>
+    </div>
+    <button class="btn btn-ghost" onclick="if(confirm('蓄積データを消去しますか？')){localStorage.removeItem('monshin_logs');render();}">蓄積データを消去</button>
+  </div>`;
+  body.innerHTML=html;
+}
+
+// デモ用サンプル生成（多様な問診を投入）
+function seedSample(){
+  const S=[
+    {symptoms:["kanso"],budget:"b1",stay:"day",freq:"first",recommended_procs:["skinbooster","rejuran"],top_clinic:"c-002"},
+    {symptoms:["shiwa","tarumi"],budget:"b3",stay:"1n",freq:"y1",recommended_procs:["shrink","ulthera","thread"],top_clinic:"c-001"},
+    {symptoms:["nikibi","keana"],budget:"b2",stay:"day",freq:"first",recommended_procs:["ldm","laser_toning","fraxel","potenza"],top_clinic:"c-002"},
+    {symptoms:["shimi"],budget:"b1",stay:"2n",freq:"y23",recommended_procs:["pico_toning","laser_toning"],top_clinic:"c-005"},
+    {symptoms:["tarumi"],budget:"b4",stay:"3n",freq:"reg",recommended_procs:["thread","ulthera","shrink"],top_clinic:"c-007"},
+    {symptoms:["kanso","shiwa"],budget:"b2",stay:"1n",freq:"y1",recommended_procs:["skinbooster","botox","rejuran"],top_clinic:"c-002"},
+    {symptoms:["kuma"],budget:"b3",stay:"day",freq:"first",recommended_procs:["kuma_filler","fat_graft"],top_clinic:"c-003"},
+    {symptoms:["keana"],budget:"b2",stay:"day",freq:"y1",recommended_procs:["potenza","fraxel"],top_clinic:"c-002"},
+    {symptoms:["shiwa"],budget:"b1",stay:"day",freq:"first",recommended_procs:["botox"],top_clinic:"c-002"},
+    {symptoms:["kanso"],budget:"b1",stay:"1n",freq:"y23",recommended_procs:["skinbooster","rejuran"],top_clinic:"c-001"}
+  ];
+  const ts=new Date().toISOString();
+  localStorage.setItem("monshin_logs",JSON.stringify(S.map(s=>({timestamp:ts,...s}))));
+  render();
+}
+render();
+</script>
+</body>
+</html>

@@ -81,6 +81,14 @@
 - ✅ curator_n15/curator_jp: 메타 「본음→本音」 + GAS 주석만 일본어화. **리뷰 캘리브레이션 샘플(한국어/혼합)은 의도적 유지**(큐레이터 평가용 다언어 데이터, 예: curator_n15:637).
 - ⬜ 남은 것(비노출/소량): receipt_proof/recruit/v1_en 일부 + 코드 주석. (필요 시)
 
+## 증상→추천→축적→예약 고도화 (검수 후 P1·P2·P3)
+
+- **검수 결과**: 추천 알고리즘 ✅ / 데이터 축적 🟡(로깅만) / 예약 연동 🟠(일반 페이지 링크) → 3개 권장 구현.
+- **P1 예약 연동 완성**: monshin 클리닉 카드에 「予約方法を見る」 주 CTA → `clinics_jp.html?clinic=<id>` 딥링크. clinics가 param 읽어 **해당 클리닉 모달 자동 오픈 + 予約方法 스크롤**. 검증: c-002 자동 오픈 OK.
+- **P2 축적 데이터 분석**: `demo/monshin_insights_jp.html` 신규 — monshin_logs 집계(인기 고민·시술·클리닉·예산·체류 분포) + **고도화 반영 가이드**(최다 고민→SYMPTOM_PROC, 최다 클리닉→CLINICS). index 관계자 섹션에 카드 추가. 샘플 생성 버튼 포함.
+- **P3 알고리즘 고도화 훅**: `SYMPTOM_PROC_WEIGHT`(증상별 시술 관련도) 추가 + recommendProcedures 정렬에 **회복×체류 적합도(recoveryFit) + 가중치** 반영. 검증: 당일치기 たるみ→糸リフト 최하단, 3박→가중치순 최상단.
+- 검증: 콘솔 에러 0, 일본어 100%.
+
 ## 산출물 파일
 
 - `demo/monshin_jp.html` — 문진표 4-Step 플로우 (신규)

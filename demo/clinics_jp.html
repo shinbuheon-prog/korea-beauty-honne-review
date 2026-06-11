@@ -1081,6 +1081,18 @@ function renderSeedClinics() {
 
 render();
 renderSeedClinics();
+
+// monshin からの予約導線: ?clinic=<id> でモーダル自動オープン → 予約方法へスクロール
+(function () {
+  const cid = new URLSearchParams(location.search).get("clinic");
+  if (cid && CLINICS.find(x => x.id === cid)) {
+    openModal(cid);
+    setTimeout(() => {
+      const sec = [...document.querySelectorAll(".modal-section-title")].find(t => t.textContent.includes("予約方法"));
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 250);
+  }
+})();
 </script>
 </body>
 </html>

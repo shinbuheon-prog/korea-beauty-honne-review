@@ -222,6 +222,8 @@ main { max-width: 600px; margin: 0 auto; padding: 18px 16px 120px; }
   padding: 9px; border-radius: 10px; border: 1.5px solid var(--mint-200); color: var(--mint-800);
 }
 .clinic-cta a:hover { background: var(--mint-50); }
+.clinic-cta a.cta-book { background: var(--mint-600); color: white; border-color: var(--mint-600); }
+.clinic-cta a.cta-book:hover { background: var(--mint-800); }
 
 .warn-box {
   background: var(--gold-light); border: 1.5px solid #E8C547; border-radius: 14px;
@@ -365,7 +367,7 @@ const I18N = {
     budget_ok: "✓ 予算内", budget_over: "△ 予算超",
     for_label: "対応する悩み：", covers: "対応施術：",
     honne: "本音点", reviews: "件", lang_label: "日本語",
-    cta_review: "詳細レビューを見る", cta_compare: "クリニック比較",
+    cta_book: "予約方法を見る", cta_review: "詳細レビューを見る", cta_compare: "クリニック比較",
     warn_recovery: "選んだ施術には<b>回復期間が数日かかるもの</b>が含まれます。当日帰り・1泊では、施術当日の腫れ・赤みにご注意ください。回復の短い施術（ボトックス・スキンブースター等）から検討するのもおすすめです。",
     final_h: "気になるクリニックが複数ありますか？",
     final_p: "1日に2〜3院まわる場合は、待ち時間と苦痛の累積を事前にシミュレーションできます。",
@@ -394,7 +396,7 @@ const I18N = {
     budget_ok: "✓ In budget", budget_over: "△ Over budget",
     for_label: "For: ", covers: "Treatments: ",
     honne: "honne", reviews: " reviews", lang_label: "JP support",
-    cta_review: "See detailed reviews", cta_compare: "Compare clinics",
+    cta_book: "See booking options", cta_review: "See detailed reviews", cta_compare: "Compare clinics",
     warn_recovery: "Some selected treatments <b>need a few days of recovery</b>. For day-trips or 1-night stays, watch for swelling/redness on the treatment day. Consider quick-recovery options (Botox, skin boosters) first.",
     final_h: "Interested in several clinics?",
     final_p: "If you visit 2–3 clinics in one day, simulate the cumulative wait time and discomfort in advance.",
@@ -457,6 +459,17 @@ const SYMPTOM_PROC = {
   keana:  ["potenza", "fraxel"],
   shimi:  ["laser_toning", "pico_toning"],
   kuma:   ["fat_graft", "kuma_filler"]
+};
+
+// P3: 症状別 施術 関連度の重み (1.0=第一選択)。蓄積データ(survey_insights)で更新していく拡張点。
+const SYMPTOM_PROC_WEIGHT = {
+  kanso:  { skinbooster: 1.0, rejuran: 0.85 },
+  shiwa:  { botox: 1.0, ulthera: 0.80, shrink: 0.75 },
+  tarumi: { thread: 1.0, ulthera: 0.90, shrink: 0.80 },
+  nikibi: { ldm: 1.0, laser_toning: 0.85 },
+  keana:  { potenza: 1.0, fraxel: 0.85 },
+  shimi:  { pico_toning: 1.0, laser_toning: 0.85 },
+  kuma:   { kuma_filler: 1.0, fat_graft: 0.80 }
 };
 
 // クリニック マスター（clinics_jp.html の CLINICS と整合 / procs を付与）
@@ -593,20 +606,29 @@ function selectSingle(key, val) {
 function recommendProcedures() {
   const budget = BUDGETS.find(b => b.id === state.budget) || BUDGETS[BUDGETS.length - 1];
   // 症状カバレッジ集計
+  const stay = STAYS.find(s => s.id === state.stay);
+  const shortStay = !!(stay && stay.short);
   const procScore = {};
   state.symptoms.forEach(sym => {
     (SYMPTOM_PROC[sym] || []).forEach(pid => {
-      if (!procScore[pid]) procScore[pid] = { id: pid, symptoms: [] };
+      if (!procScore[pid]) procScore[pid] = { id: pid, symptoms: [], weight: 0 };
       procScore[pid].symptoms.push(sym);
+      procScore[pid].weight += (SYMPTOM_PROC_WEIGHT[sym] && SYMPTOM_PROC_WEIGHT[sym][pid]) || 0.6;
     });
   });
   let list = Object.values(procScore).map(p => {
     const proc = PROCEDURES[p.id];
-    return { ...p, proc, inBudget: proc.min <= budget.ceil, coverage: p.symptoms.length };
+    // P3: 滞在が短いのに回復が長い施術は減点（コアターゲット保護）
+    const recoveryFit = (shortStay && !proc.recoveryShort) ? 0 : 1;
+    return { ...p, proc, inBudget: proc.min <= budget.ceil, coverage: p.symptoms.length, recoveryFit };
   });
   // 並べ替え: 予算内 → カバレッジ多 → 価格安
   list.sort((a, b) =>
-    (b.inBudget - a.inBudget) || (b.coverage - a.coverage) || (a.proc.min - b.proc.min));
+    (b.inBudget - a.inBudget) ||
+    (b.recoveryFit - a.recoveryFit) ||   // P3: 回復×滞在 適合を優先
+    (b.weight - a.weight) ||             // P3: 症状適合度の重み
+    (b.coverage - a.coverage) ||
+    (a.proc.min - b.proc.min));
   return list;
 }
 function recommendClinics(procIds) {
@@ -701,8 +723,8 @@ function renderResults() {
         </div>
         <div class="clinic-procs"><b>${t("covers")}</b>${matchedNames}</div>
         <div class="clinic-cta">
+          <a href="clinics_jp.html?clinic=${c.id}" class="cta-book">${t("cta_book")} →</a>
           <a href="v1_jp.html">${t("cta_review")} →</a>
-          <a href="clinics_jp.html">${t("cta_compare")} →</a>
         </div>
       </div>`;
   });
