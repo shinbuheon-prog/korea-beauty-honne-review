@@ -317,7 +317,7 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
     <div class="control-group">
       <span class="control-label">🏥 クリニック 選択</span>
       <select id="clinic-select">
-        <option value="">-- 클리닉을 추가 --</option>
+        <option value="">-- クリニックを追加 --</option>
       </select>
     </div>
     <button class="compare-add" id="add-btn">＋ 比較に追加</button>
@@ -464,7 +464,7 @@ const CLINICS = [
 let selectedIds = []; // 表示中の クリニック id 配列 (max 3)
 
 // ============================================================================
-// Color scale: 30 분 → 250 분 → mint → gold → red
+// Color scale: 30 分 → 250 分 → mint → gold → red
 // ============================================================================
 function waitColor(min) {
   // 0-60: mint range
@@ -514,7 +514,7 @@ function generateInsights(clinic) {
     最短: <strong>${min} 分</strong> (${WEEKDAYS[minPos.d]} ${TIME_SLOTS[minPos.t]}) /
     最長: <strong>${max} 分</strong> (${WEEKDAYS[maxPos.d]} ${TIME_SLOTS[maxPos.t]}) /
     ヒートマップ推計平均: <strong>${avg} 分</strong><br>
-    平日 平均 ${weekdayAvg} 분 vs 週末 平均 ${weekendAvg} 분 = <strong>週末は 平日の ${ratio} 倍</strong>
+    平日 平均 ${weekdayAvg} 分 vs 週末 平均 ${weekendAvg} 分 = <strong>週末は 平日の ${ratio} 倍</strong>
     ${ratio >= 1.5 ? ' ⚠️ 週末を 避けるのが ベター' : (ratio >= 1.2 ? ' 🤔 週末は 多少 混む' : ' ✨ 曜日 影響 少なめ')}
   `;
 }
@@ -600,7 +600,7 @@ function renderHeatmaps() {
 function refreshSelect() {
   const select = document.getElementById("clinic-select");
   const remaining = CLINICS.filter(c => !selectedIds.includes(c.id));
-  select.innerHTML = '<option value="">-- 클리닉 추가 --</option>'
+  select.innerHTML = '<option value="">-- クリニック追加 --</option>'
     + remaining.map(c => `<option value="${c.id}">${c.name} (平均 ${c.avg_wait} 分)</option>`).join("");
   document.getElementById("add-btn").disabled = selectedIds.length >= 3;
 }

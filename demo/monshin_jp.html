@@ -407,7 +407,7 @@ let LANG = "ja";
 const t = (k) => (I18N[LANG][k] !== undefined ? I18N[LANG][k] : I18N.ja[k]);
 
 /* ============================================================
-   データ（既存 demo の CLINICS / 増상→施術 マッピングと整合）
+   データ（既存 demo の CLINICS / 症状→施術 マッピングと整合）
 ============================================================ */
 const SYMPTOMS = [
   { id: "kanso",  icon: "🏜️", ja: "乾燥",   en: "Dryness",      sub_ja: "うるおい不足・小じわ", sub_en: "Dehydration" },
@@ -448,7 +448,7 @@ const PROCEDURES = {
     eff_ja: "ヒアルロン酸でくぼみクマを補正", eff_en: "Hyaluronic acid for hollow dark circles", min: 80000, max: 150000, dur_ja: "約30分", dur_en: "~30 min", pain: 2, recoveryShort: true }
 };
 
-// 増상 → 施術 マッピング（プロンプト① 初期値）
+// 症状 → 施術 マッピング（プロンプト① 初期値）
 const SYMPTOM_PROC = {
   kanso:  ["skinbooster", "rejuran"],
   shiwa:  ["botox", "ulthera", "shrink"],
@@ -515,7 +515,7 @@ const ENV_LABEL = {
 const state = { step: 1, symptoms: [], budget: null, stay: null, freq: null };
 let diagnosisLogged = false;
 
-// 익명 진단 로그 → GAS (type: monshin) + localStorage. 진단 1회당 1번.
+// 匿名の診断ログ → GAS (type: monshin) + localStorage。診断 1 回につき 1 回。
 function logDiagnosis() {
   if (diagnosisLogged) return;
   const procs = recommendProcedures();
@@ -592,7 +592,7 @@ function selectSingle(key, val) {
 ============================================================ */
 function recommendProcedures() {
   const budget = BUDGETS.find(b => b.id === state.budget) || BUDGETS[BUDGETS.length - 1];
-  // 増상カバレッジ集計
+  // 症状カバレッジ集計
   const procScore = {};
   state.symptoms.forEach(sym => {
     (SYMPTOM_PROC[sym] || []).forEach(pid => {
