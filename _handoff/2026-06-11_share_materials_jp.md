@@ -3,6 +3,32 @@
 > Slack 添付用。「待ち時間」認識合わせ + 現在までのデモ・資料リンク。
 > ※ ライブURLは GitHub から自動デプロイ。最新 push 反映を一度ご確認ください（問診/予約ページは今回新規）。
 
+## ★ 添付メッセージ（最終版・そのまま貼り付け）
+
+```
+資料を添付します📎
+
+▼ 機能アップデート紹介（スライド5枚・PDF添付）
+　「問診 → 推奨 → 予約」の一気通貫と「待ち時間」の定義をまとめました。
+
+▼ ライブデモ（最新版）
+全体：https://korea-beauty-honne-review.pages.dev/index.html
+・お悩み問診：https://korea-beauty-honne-review.pages.dev/monshin_jp.html
+・相談予約フロー：https://korea-beauty-honne-review.pages.dev/booking_jp.html
+・クリニック比較(待ち時間×待機場所)：https://korea-beauty-honne-review.pages.dev/clinics_jp.html
+・待ち時間ヒートマップ：https://korea-beauty-honne-review.pages.dev/heatmap_jp.html
+ソース(GitHub)：https://github.com/shinbuheon-prog/korea-beauty-honne-review
+
+▼ 今回のアップデート要約
+・お悩み問診 → AI が施術＋本音点の高いクリニックを推奨（日/英）
+・施術カテゴリ検索／事前アンケート（在韓・在日の2フォーム）
+・予約方法表示 ＋ 3-Step 相談予約フロー（本音点を運ぶ）
+・問診データ分析（アルゴリズム高度化の入口）／日本語化・UI整理
+・待ち時間＝受付〜施術開始(苦痛総合) ／ トータル所要＝プランナーで自動算出
+
+ご確認よろしくお願いします🙏
+```
+
 ## 🔗 ライブデモ（最新版）
 
 **全体トップ**：https://korea-beauty-honne-review.pages.dev/index.html
