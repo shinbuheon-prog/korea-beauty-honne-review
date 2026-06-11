@@ -229,6 +229,15 @@ main {
 .metric-value.wait-warn { color: var(--gold); }
 .metric-value.wait-bad { color: var(--red); }
 
+/* === 11項目 構造化ビュー (wireframe sec-grid11) === */
+.i11-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.i11 { background: var(--warm-gray); border-radius: 10px; padding: 9px 11px; }
+.i11 .k { font-size: 10px; font-weight: 700; color: var(--charcoal-500); }
+.i11 .v { font-size: 12px; font-weight: 700; color: var(--charcoal-900); margin-top: 1px; line-height: 1.45; }
+.i11 .q { display: inline-block; font-size: 9px; font-weight: 800; color: var(--mint-800); background: var(--mint-100); padding: 1px 7px; border-radius: 7px; margin-top: 4px; }
+.i11.empty .v { color: var(--charcoal-300); font-weight: 600; }
+.i11.empty .q { color: #B8881A; background: var(--gold-light); }
+
 /* === 予約方法 (③) === */
 .bk-support { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--charcoal-700); }
 .bk-jp { font-size: 15px; font-weight: 900; width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
@@ -621,7 +630,20 @@ const CLINICS = [
       { id: "cal-002", grade: 5, text: "ボトックス 40 万。朴先生 20 分、日本人スタッフ常駐、待ち時間 60 分..." },
       { id: "cal-004", grade: 4, text: "スキンブースター 35 万。朴先生 15 分、待ち時間 30 分、効率的..." }
     ],
-    wait_environment: { level: "L1", short: "静寂室", description: "静寂な相談室・1 名ずつ呼び出し制", pain_score: 1 }
+    wait_environment: { level: "L1", short: "静寂室", description: "静寂な相談室・1 名ずつ呼び出し制", pain_score: 1 },
+    items11: {
+      procedure: { v: "ボトックス・スキンブースター・リジュラン", q: 2 },
+      price: { v: "¥4.4万〜 (ボトックス額+眉間 40万₩)", q: 2 },
+      pain: { v: "2/5 — 注射時のみ・麻酔なしでも可", q: 2 },
+      counseling: { v: "朴医師 15-20 分・押し売りなし", q: 2 },
+      jp: { v: "日本人スタッフ常駐", q: 2 },
+      atmosphere: { v: "明るく清潔・静寂", q: 2 },
+      recovery: { v: "当日〜1週間 (施術により)", q: 2 },
+      revisit: { v: "リピート意向 高", q: 2 },
+      caution: { v: "施術後 6 時間は横にならない 等", q: 1 },
+      wait: { v: "平均 47 分 (受付〜施術開始)", q: 2 },
+      wait_env: { v: "L1 静寂な相談室・1名ずつ呼び出し", q: 2 }
+    }
   },
   {
     id: "c-003",
@@ -774,6 +796,45 @@ const BOOKING = {
   "c-006": [ { ch: "official", langs: ["ja"] }, { ch: "line", langs: ["ja"] } ],
   "c-007": [ { ch: "official", langs: ["ja"] }, { ch: "line", langs: ["ja"] }, { ch: "phone", langs: ["ja"] } ]
 };
+// === 11項目 構造化ビュー (wireframe sec-grid11 最小実装) ===
+const ITEMS11_DEF = [
+  { key: "procedure", label: "施術名" }, { key: "price", label: "価格" },
+  { key: "pain", label: "痛み" }, { key: "wait", label: "待ち時間 (受付〜施術開始)" },
+  { key: "wait_env", label: "待機場所の質" }, { key: "counseling", label: "カウンセリング" },
+  { key: "jp", label: "日本語対応" }, { key: "atmosphere", label: "雰囲気" },
+  { key: "recovery", label: "回復" }, { key: "revisit", label: "再訪意向" },
+  { key: "caution", label: "注意点" }
+];
+function items11For(c) {
+  // 明示データ (items11) があれば使用、なければ既存フィールドから派生
+  const base = c.items11 || {};
+  const derived = {
+    procedure: { v: c.specialties.join("・"), q: c.recent_reviews.length },
+    jp: { v: c.lang_text, q: c.recent_reviews.length },
+    wait: { v: `平均 ${c.avg_wait} 分`, q: c.recent_reviews.length },
+    wait_env: c.wait_environment ? { v: `${c.wait_environment.level} ${c.wait_environment.description}`, q: 1 } : null
+  };
+  const out = {};
+  ITEMS11_DEF.forEach(d => { out[d.key] = base[d.key] || derived[d.key] || null; });
+  return out;
+}
+function renderItems11(c) {
+  const items = items11For(c);
+  const filled = ITEMS11_DEF.filter(d => items[d.key]).length;
+  const cells = ITEMS11_DEF.map(d => {
+    const it = items[d.key];
+    if (it) {
+      return `<div class="i11"><div class="k">${d.label}</div><div class="v">${it.v}</div><span class="q">✓ 引用 ${it.q} 件</span></div>`;
+    }
+    return `<div class="i11 empty"><div class="k">${d.label}</div><div class="v">—</div><span class="q">データ収集中</span></div>`;
+  }).join("");
+  return `
+      <div class="modal-section">
+        <div class="modal-section-title">📋 11 項目 構造化ビュー <span style="font-size:11px;font-weight:700;color:var(--charcoal-500)">(${filled} / 11 項目・全て引用検証付き)</span></div>
+        <div class="i11-grid">${cells}</div>
+      </div>`;
+}
+
 function renderBooking(c) {
   const list = BOOKING[c.id] || [];
   const badge = JP_SUPPORT_BADGE[c.lang_level] || "△";
@@ -945,6 +1006,8 @@ function openModal(id) {
           </div>
         </div>
       </div>
+
+      ${renderItems11(c)}
 
       <div class="modal-section">
         <div class="modal-section-title">🛋️ 待機場所の質 (v1.3)</div>

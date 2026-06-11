@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>파운딩 파트너 제안 · 韓国美容 本音리뷰 플랫폼 (초안 v0.1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--mint-50:#F0F9F4;--mint-100:#DDF1E5;--mint-200:#B8E0CE;--mint-400:#7FCFB1;--mint-600:#5BB89A;--mint-800:#3D8B72;--ch900:#1F2A30;--ch700:#36454F;--ch500:#5A6B75;--ch300:#8A9BA5;--warm:#FCFCFA;--gray:#F4F3EE;--gold:#D9A441;--goldL:#FEF8E7;--goldD:#B8881A;--red:#C44536;--redL:#FCEFED;--shadow:0 8px 30px rgba(31,42,48,.1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{font-family:"Noto Sans KR","Noto Sans JP",system-ui,sans-serif;color:var(--ch700);background:#e9ecef;line-height:1.6;font-feature-settings:"palt"}
+.slide{width:1280px;height:720px;margin:30px auto;background:#fff;box-shadow:var(--shadow);padding:52px 64px;page-break-after:always;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:10px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--mint-800);text-transform:uppercase;margin-bottom:12px}
+.stitle{font-size:29px;font-weight:900;color:var(--ch900);padding-bottom:13px;border-bottom:4px solid var(--mint-400);margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.stitle .num{background:linear-gradient(135deg,var(--mint-600),var(--mint-800));color:#fff;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;flex-shrink:0}
+.snum{position:absolute;bottom:18px;right:32px;color:var(--ch300);font-size:13px;font-weight:700}
+.sfoot{position:absolute;bottom:18px;left:32px;color:var(--ch300);font-size:11.5px;font-weight:600}
+.draft{position:absolute;top:18px;right:32px;font-size:11px;font-weight:800;color:var(--goldD);background:var(--goldL);border:1px solid #E8C547;border-radius:10px;padding:4px 12px}
+.kpi-row{display:flex;gap:18px}
+.kpi{flex:1;background:var(--warm);border:1.5px solid var(--mint-100);border-radius:16px;padding:22px;text-align:center}
+.kpi .n{font-size:34px;font-weight:900;color:var(--mint-800);line-height:1.1}
+.kpi .l{font-size:13px;color:var(--ch500);font-weight:700;margin-top:8px;line-height:1.5}
+.kpi.red .n{color:var(--red)}
+.lead{font-size:16px;color:var(--ch700);line-height:1.8}
+.callout{background:var(--mint-50);border-left:4px solid var(--mint-600);border-radius:0 12px 12px 0;padding:16px 20px;font-size:15.5px;color:var(--ch700);line-height:1.75}
+.callout b{color:var(--mint-800)}
+.callout.gold{background:var(--goldL);border-left-color:var(--gold)}
+.callout.gold b{color:var(--goldD)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}
+.grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;flex:1}
+.card{background:var(--warm);border:1.5px solid var(--mint-100);border-radius:16px;padding:20px}
+.card h3{font-size:17px;font-weight:900;color:var(--ch900);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card p{font-size:13.5px;color:var(--ch500);line-height:1.7}
+.card .big{font-size:26px;font-weight:900;color:var(--mint-800)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--ch900);color:#fff;text-align:left;padding:11px 14px;font-weight:700;font-size:13px}
+td{padding:11px 14px;border-bottom:1px solid var(--mint-100);vertical-align:top}
+tr:nth-child(even) td{background:var(--mint-50)}
+.flow{display:flex;align-items:stretch;gap:0;margin:8px 0}
+.fstep{flex:1;background:var(--mint-50);border:2px solid var(--mint-200);border-radius:14px;padding:16px 12px;text-align:center}
+.fstep .ic{font-size:30px;margin-bottom:6px}
+.fstep .ft{font-size:14.5px;font-weight:900;color:var(--ch900)}
+.fstep .fd{font-size:11.5px;color:var(--ch500);margin-top:4px;line-height:1.45}
+.farrow{display:flex;align-items:center;font-size:24px;color:var(--mint-600);font-weight:900;padding:0 8px}
+.cover{background:linear-gradient(135deg,var(--mint-50) 0%,#fff 55%,var(--mint-100) 100%);justify-content:center}
+.cover h1{font-size:44px;font-weight:900;color:var(--ch900);line-height:1.3;letter-spacing:-.01em}
+.cover h1 .ac{color:var(--mint-800)}
+.fw{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1}
+.fw .rule{background:var(--warm);border:1.5px solid var(--mint-100);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.fw .rn{background:var(--mint-600);color:#fff;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex-shrink:0}
+.fw h4{font-size:16px;font-weight:900;color:var(--ch900);margin-bottom:5px}
+.fw p{font-size:13px;color:var(--ch500);line-height:1.65}
+.road{display:flex;gap:14px;flex:1;align-items:stretch}
+.rphase{flex:1;border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.rphase .rp{font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:8px}
+.rphase h4{font-size:18px;font-weight:900;color:var(--ch900);margin-bottom:8px}
+.rphase p{font-size:13px;color:var(--ch700);line-height:1.7}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;border-radius:0}@page{size:1280px 720px;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="slide cover">
+  <span class="draft">초안 v0.1 · 내부 검토용</span>
+  <div class="eyebrow">파운딩 파트너 제안 · 2026-06</div>
+  <h1>검증된 일본인 고객을,<br><span class="ac">귀원의 진료실</span>로.</h1>
+  <p class="lead" style="margin-top:20px;max-width:900px">韓国美容 <b>本音(혼네)리뷰 플랫폼</b> — AI가 광고성 리뷰(PR)와 진짜 후기(本音)를 판별하고, 대기시간·고통지표까지 구조화해 일본인 고객의 「후회 없는 시술」을 만드는 큐레이션 플랫폼입니다.</p>
+  <div class="kpi-row" style="margin-top:30px">
+    <div class="kpi"><div class="n">8-12만</div><div class="l">연간 방한 일본인<br>미용 목적 고객 (명/년)</div></div>
+    <div class="kpi"><div class="n">¥120-180억</div><div class="l">일본인 한국미용<br>시장 규모 (추정)</div></div>
+    <div class="kpi red"><div class="n">22-28%</div><div class="l">시술 후 「후회」 비율<br>= 클리닉의 손실</div></div>
+  </div>
+  <div class="sfoot">클래스메소드코리아 주식회사 · 신규사업 | 시장 수치: 한국관광공사 2024 × 미용목적률 추정 + 자체 조사</div>
+</section>
+
+<!-- 2. 시장 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">1</span>시장 — 역대 최대의 방한 수요, 그 중심에 K-뷰티</h2>
+  <div class="kpi-row" style="margin-bottom:22px">
+    <div class="kpi"><div class="n">476만 명</div><div class="l">2026 Q1 방한 외국인<br>(역대 최대 · +23% YoY)</div></div>
+    <div class="kpi"><div class="n">3,000만</div><div class="l">정부 2030 방한 관광객<br>목표 (콘텐츠 투어리즘 전략)</div></div>
+    <div class="kpi"><div class="n">8-12만 명</div><div class="l">일본인 미용 목적 방한<br>(연간 추정)</div></div>
+  </div>
+  <div class="callout">K팝·드라마·<b>K뷰티</b>가 여행 동기가 되는 「콘텐츠 투어리즘」 시대 — 수요를 데이터화해 <b>예약과 이동으로 연결</b>하는 플레이어가 성장하고 있습니다 (Forbes Korea, 2026-06). 일본인 고객은 그중 가장 구매력 높고 재방문율 높은 세그먼트입니다.</div>
+  <div class="snum">2 / 10</div>
+</section>
+
+<!-- 3. 문제 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">2</span>문제 — 「후회하는 고객」은 클리닉에게도 비용입니다</h2>
+  <div class="kpi-row" style="margin-bottom:20px">
+    <div class="kpi red"><div class="n">62%</div><div class="l">「PR인지 본음인지<br>판별 불능」 (자체 조사 N=50)</div></div>
+    <div class="kpi red"><div class="n">22-28%</div><div class="l">시술 후 「재방문 안 함 /<br>후회」 응답률</div></div>
+    <div class="kpi red"><div class="n">3.5시간</div><div class="l">방한 전 정보 검색에<br>쓰는 평균 시간 (1인)</div></div>
+  </div>
+  <div class="grid2" style="flex:0 0 auto">
+    <div class="card"><h3>😞 고객의 손실</h3><p>인스타·Q&A의 광고성 후기를 믿고 방문 → 기대와 다른 시술·대기 2시간 → 후회 → 「한국 미용은 못 믿겠다」</p></div>
+    <div class="card"><h3>🏥 클리닉의 손실</h3><p>미스매치 고객 응대 비용 · 부정 후기로 인한 평판 하락 · 일본어 CS 부담 · <b>정직하게 운영해도 광고 클리닉에 묻힘</b></p></div>
+  </div>
+  <div class="callout gold" style="margin-top:18px"><b>기대치가 정렬된 고객</b>이 오면 — 만족도↑ 재방문↑ 소개↑. 우리는 「잘 맞는 고객만 보내는」 인프라를 만들고 있습니다.</div>
+  <div class="snum">3 / 10</div>
+</section>
+
+<!-- 4. 솔루션 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">3</span>솔루션 — AI 본음 검증 + 11항목 구조화 + 고통지표</h2>
+  <div class="grid2" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <table>
+        <tr><th>기능</th><th>내용</th></tr>
+        <tr><td><b>본음 5단계 판정</b></td><td>AI가 리뷰를 ⭐⭐⭐⭐⭐(검증 본음)〜⭐(PR 확정)으로 분류. 큐레이터 2명 IAA ≥ 80% 더블체크</td></tr>
+        <tr><td><b>11항목 구조화</b></td><td>시술명·가격·통증·상담·일본어대응·분위기·회복·재방문·주의점·<b>대기시간·대기장소 질</b> — 전 항목 원문 인용 검증</td></tr>
+        <tr><td><b>고통종합지표</b></td><td>대기시간 × 대기장소 질(개실/대부방/로비) = 체감 대기 고통. <b>업계 유일 지표</b></td></tr>
+        <tr><td><b>하시고 플래너</b></td><td>1일 2-3원 연속 방문의 누적 부하 시뮬레이션 (일본인 특유의 「클리닉 순례」 대응)</td></tr>
+      </table>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+      <h3>📱 이미 동작하는 데모</h3>
+      <p style="margin-bottom:14px">문진 → AI 추천 → 클리닉 상세(11항목 인용 검증) → 예약 플로우까지 전 동선 구현 완료.</p>
+      <p style="font-size:12.5px;color:var(--mint-800);font-weight:700">korea-beauty-honne-review.pages.dev<br>(시연 화면은 미팅에서 라이브로)</p>
+      <p style="margin-top:14px;font-size:12px">※ 본 슬라이드에 데모 스크린샷 3장 삽입 예정<br>(클리닉 상세 / 문진 결과 / 예약 플로우)</p>
+    </div>
+  </div>
+  <div class="snum">4 / 10</div>
+</section>
+
+<!-- 5. 유저 퍼널 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">4</span>유저 퍼널 — 입력부터 예약까지 끊김 없는 송객 동선</h2>
+  <div class="flow" style="flex:0 0 auto;margin-top:10px">
+    <div class="fstep"><div class="ic">💬</div><div class="ft">고민 문진</div><div class="fd">니키비/모공/건조/<br>주름/처짐 선택</div></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><div class="ic">🤖</div><div class="ft">AI 추천</div><div class="fd">시술 + 본음점 높은<br>클리닉 매칭</div></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><div class="ic">📋</div><div class="ft">검증 정보 확인</div><div class="fd">11항목 인용 +<br>대기·고통지표</div></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><div class="ic">📅</div><div class="ft">예약 방법 안내</div><div class="fd">HP/LINE/DM<br>언어별 채널</div></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><div class="ic">✅</div><div class="ft">상담 예약</div><div class="fd">3-Step 예약<br>(본음점 동반)</div></div>
+  </div>
+  <div class="callout" style="margin-top:24px">포인트: 유저는 <b>신뢰를 확인한 뒤에만</b> 예약 단계로 이동합니다 (Trust-before-Convert). 그래서 귀원에 도착하는 고객은 <b>가격·통증·대기시간을 이미 알고 오는, 기대치가 정렬된 고객</b>입니다.</div>
+  <div class="callout gold" style="margin-top:14px">일본어 100% UI · 일본인 타깃 특화 (관동권 30대 여성 / 2-3회차 방한 중심)</div>
+  <div class="snum">5 / 10</div>
+</section>
+
+<!-- 6. 트래블이지 벤치마킹 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">5</span>벤치마킹 — 트래블이지(KoreaTravelEasy) 모델의 의료 버전</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1fr;flex:0 0 auto">
+    <div class="card"><h3>🧳 트래블이지가 증명한 것</h3><p>외국인 대상 <b>통합 예약 + 단일 결제 + 바우처</b> 모델 (2016~). 수익 = 판매수수료 + 기획전 + 기업/단체. <b>B2C + B2B + B2G 3축</b> 구조로 확장.</p></div>
+    <div class="card"><h3>🏥 우리가 더하는 것</h3><p>트래블이지가 다루지 않는 <b>의료·시술 영역</b>을, ①신뢰 검증(본음) ②기대치 정렬(11항목) ③합법적 단계 설계로 개척.</p></div>
+  </div>
+  <div style="margin-top:18px">
+    <table>
+      <tr><th style="width:18%">단계</th><th style="width:42%">예약 연동 방식</th><th>법규 대응</th></tr>
+      <tr><td><b>Phase 1 (현재)</b></td><td>정보 제공 + 예약 채널 안내 (수수료 없음)</td><td>의료법상 알선 아님 — 안전 운영</td></tr>
+      <tr><td><b>Phase 2</b></td><td>등록 유치업자와 제휴 (rev-share)</td><td>외국인환자 유치업 등록 사업자 경유</td></tr>
+      <tr><td><b>Phase 3</b></td><td>자체 유치업 등록 검토 → 직접 예약·정산</td><td>법인 요건 충족 후</td></tr>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:16px"><b>처음부터 합법적 단계 설계</b> — 귀원이 규제 리스크 없이 참여할 수 있는 구조입니다.</div>
+  <div class="snum">6 / 10</div>
+</section>
+
+<!-- 7. 클리닉이 얻는 것 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">6</span>파트너 클리닉이 얻는 것 — 광고가 아닌 4가지 자산</h2>
+  <div class="grid4">
+    <div class="card"><h3>👥 ① 검증된 일본인 고객</h3><p>문진→AI 추천 퍼널을 통과한, <b>기대치가 정렬된 고객</b>의 송객. 미스매치·노쇼·부정후기 리스크가 낮은 고객층.</p></div>
+    <div class="card"><h3>📊 ② 대기시간·고통 데이터 리포트</h3><p>요일×시간대 대기 분포, 대기환경 평가, 일본인 고객의 불만 포인트 — <b>경쟁 어디에도 없는 운영 개선 데이터</b>를 정기 리포트로.</p></div>
+    <div class="card"><h3>🏅 ③ 본음 인증 배지</h3><p>큐레이터 더블체크(IAA ≥ 80%)를 통과한 클리닉 표시. <b>「검증을 통과한 곳」이라는 신뢰 프리미엄.</b></p></div>
+    <div class="card"><h3>🎫 ④ 예약 연동 베타 우선권</h3><p>Phase 2 예약 기능(유치업 제휴)의 우선 도입 + 일본어 CS 부담 경감 (사전 정보 제공으로 문의 감소).</p></div>
+  </div>
+  <div class="snum">7 / 10</div>
+</section>
+
+<!-- 8. 중립성 방화벽 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">7</span>중립성 방화벽 — 신뢰가 곧 매체 가치입니다</h2>
+  <div class="fw">
+    <div class="rule"><span class="rn">1</span><div><h4>광고는 평가에 일절 무영향</h4><p>본음 등급·본음점·노출 순위 알고리즘은 광고 계약과 완전 분리. <b>광고비로 랭킹을 살 수 없습니다.</b></p></div></div>
+    <div class="rule"><span class="rn">2</span><div><h4>광고 지면은 분리·명시</h4><p>PR 라벨 + 리뷰 영역과 시각적으로 분리된 전용 지면. 리뷰 옆에 광고를 두지 않습니다.</p></div></div>
+    <div class="rule"><span class="rn">3</span><div><h4>파트너도 PR 판정을 받습니다</h4><p>파트너 클리닉의 스테마·바이럴 리뷰도 동일하게 검출·표시. 계약서에 명문화합니다.</p></div></div>
+    <div class="rule"><span class="rn">4</span><div><h4>협찬 리뷰 금지 유지</h4><p>영수증 인증 + 큐레이터 검증 체계는 광고와 무관하게 동작합니다.</p></div></div>
+  </div>
+  <div class="callout" style="margin-top:18px">역설적으로, 이 엄격함이 귀원의 가치가 됩니다 — <b>「본음 플랫폼에 게재될 수 있는 클리닉」</b> 그 자체가 일본인 고객에게 가장 강한 신뢰 신호이기 때문입니다.</div>
+  <div class="snum">8 / 10</div>
+</section>
+
+<!-- 9. 로드맵 + 운영주체 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">8</span>로드맵 & 운영 주체</h2>
+  <div class="road" style="flex:0 0 auto">
+    <div class="rphase" style="background:var(--mint-50);border:2px solid var(--mint-200)">
+      <div class="rp" style="color:var(--mint-800)">NOW · 2026 하반기</div>
+      <h4>PoC — 신뢰 인프라 검증</h4>
+      <p>리뷰어 모집(6/18~) · 데모회(7/15) · 팬 1,000명 · AI 정확도 검증 · <b>파운딩 파트너 3-5원</b></p>
+    </div>
+    <div class="rphase" style="background:var(--goldL);border:2px solid #F4DDA7">
+      <div class="rp" style="color:var(--goldD)">2026.9~ · Phase 2</div>
+      <h4>본격 플랫폼 구축</h4>
+      <p>Next.js 웹 정식판 · 유치업 제휴 예약 연동 · 데이터 리포트 정기화 · 리뷰 300건+</p>
+    </div>
+    <div class="rphase" style="background:var(--gray);border:2px solid var(--mint-100)">
+      <div class="rp" style="color:var(--ch500)">FY27 · Phase 3+</div>
+      <h4>확장</h4>
+      <p>유료 멤버십 · 예약 직접 연동 검토 · 카테고리/언어 횡전개 (¥1,500-3,000만 매출 트랙)</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:20px"><b>운영 주체: 클래스메소드코리아 주식회사 (신규사업)</b> — AWS 프리미어 파트너 클래스메소드 그룹의 한국 법인. 기술(AI/클라우드)·일본 본사 네트워크·한일 양국 거점이라는 신규사업 기반 위에서 운영합니다.</div>
+  <div class="snum">9 / 10</div>
+</section>
+
+<!-- 10. 제안 -->
+<section class="slide">
+  <span class="draft">초안 v0.1</span>
+  <h2 class="stitle"><span class="num">9</span>제안 — 파운딩 파트너 3-5원 모집</h2>
+  <div class="grid2" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <table>
+        <tr><th>구분</th><th>내용</th></tr>
+        <tr><td><b>대상</b></td><td>일본인 고객 비중을 높이고 싶은 강남·청담·압구정·명동권 클리닉 3-5원</td></tr>
+        <tr><td><b>파일럿 조건</b></td><td>초기 1-2원 <b>무료</b> / 이후 반액 — PoC 기간(~2026.12) 한정</td></tr>
+        <tr><td><b>제공</b></td><td>송객 퍼널 등재 + 데이터 리포트 + 본음 인증 심사 + 예약 베타 우선권</td></tr>
+        <tr><td><b>클리닉 측 협력</b></td><td>기본 정보 제공(시술·가격대·예약 채널) + 월 1회 피드백 미팅</td></tr>
+        <tr><td><b>다음 단계</b></td><td>30분 미팅 → 데모 시연 → 파일럿 합의서(중립성 방화벽 포함)</td></tr>
+      </table>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;background:var(--mint-50);border-color:var(--mint-200)">
+      <h3>지금 참여할 이유</h3>
+      <p style="margin-bottom:12px">① 파일럿 무료/반액은 <b>PoC 기간 한정</b><br>② 첫 파트너가 데이터 리포트 설계에 참여<br>③ 본음 인증 1기 = 카테고리 선점</p>
+      <p style="font-size:13px;color:var(--ch500)">문의: 클래스메소드코리아 신규사업 담당<br>シン・ブホン (Shin Buheon)<br>shin.buheon@classmethod.kr</p>
+    </div>
+  </div>
+  <div class="snum">10 / 10</div>
+  <div class="sfoot">韓国美容 本音리뷰 플랫폼 · 클래스메소드코리아 신규사업 · 초안 v0.1 (사내 검토용 — 대외 사용 전 법무 검토 필요)</div>
+</section>
+
+</body>
+</html>
