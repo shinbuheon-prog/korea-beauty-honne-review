@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="キュレーター キャリブレーション (正式 N=15) — 본음 5段階 + 11項目 + シグナル ラベリング + 一致率自動計算">
+<meta name="description" content="キュレーター キャリブレーション (正式 N=15) — 本音 5段階 + 11項目 + シグナル ラベリング + 一致率自動計算">
 <title>キュレーター キャリブレーション · 韓国美容 本音レビュー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1046,7 +1046,7 @@ const GRADE_LABELS = { 5: "検証本音", 4: "本音可能性高", 3: "中立", 
 const PROOF_LABELS = { receipt: "📃 領収書", reservation_email: "📧 予約メール", sns_screenshot: "📱 SNS スクショ" };
 const STORAGE_KEY = "curator_labels_v1_3_n15";
 
-// GAS Web App backend (Google Spreadsheet 자동 송신)
+// GAS Web App backend (Google Spreadsheet 自動送信)
 function getOrCreateCuratorId() {
   let cid = localStorage.getItem("curator_id");
   if (!cid) {
@@ -1075,7 +1075,7 @@ function sendToSheet(type, caseId, label) {
         duration_sec: label.duration_sec || 0
       }
     })
-  }).catch(err => console.warn('Sheet 송신 실패:', err));
+  }).catch(err => console.warn('Sheet 送信失敗:', err));
 }
 
 // =========================================================================
@@ -1195,7 +1195,7 @@ function captureCurrent() {
   const comment = document.getElementById("comment").value.trim();
   labels[c.id] = { grade, signals, items, comment, timestamp: new Date().toISOString() };
   saveLabels();
-  // GAS Sheet 백그라운드 송신 (curator_n15 = 정식 판정)
+  // GAS Sheet バックグラウンド送信 (curator_n15 = 正式判定)
   sendToSheet('curator_n15', c.id, labels[c.id]);
   return true;
 }

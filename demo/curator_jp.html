@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="キュレーター キャリブレーション (N=10) — 본음 5段階 + 11項目 + シグナル ラベリング + 一致率自動計算">
+<meta name="description" content="キュレーター キャリブレーション (N=10) — 本音 5段階 + 11項目 + シグナル ラベリング + 一致率自動計算">
 <title>キュレーター キャリブレーション · 韓国美容 本音レビュー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -693,7 +693,7 @@ const STORAGE_KEY = "curator_labels_v1_3";
 
 // =========================================================================
 // GAS Web App backend (Google Spreadsheet 自動送信)
-// HOSTING.md デプロイ後 발급된 Web App URL を window.KBEAUTY_GAS_URL に設定
+// HOSTING.md デプロイ後 発行された Web App URL を window.KBEAUTY_GAS_URL に設定
 // =========================================================================
 function getOrCreateCuratorId() {
   let cid = localStorage.getItem("curator_id");
@@ -843,7 +843,7 @@ function captureCurrent() {
   const comment = document.getElementById("comment").value.trim();
   labels[c.id] = { grade, signals, items, comment, timestamp: new Date().toISOString() };
   saveLabels();
-  // GAS Sheet 백그라운드 송신 (curator_cal = キュレーター練習)
+  // GAS Sheet バックグラウンド送信 (curator_cal = キュレーター練習)
   sendToSheet('curator_cal', c.id, labels[c.id]);
   return true;
 }

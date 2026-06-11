@@ -77,7 +77,9 @@
 
 - ✅ 핵심 7페이지(index/v1_jp/clinics/monshin/survey/heatmap/planner) 노출 텍스트 자연 일본어화 (커밋 0b7ba79). v1_jp cal-006 한국어 리뷰는 의도된 다언어 샘플로 유지.
 - ✅ **curator_guide_jp.html 전면 일본어화 완료** (205건→0). Python 순서 치환(4 pass) + 오역(만→万) 수정 + CJK 간 불필요 공백 제거로 자연스러운 일본어화. 브라우저 검증: 한국어 0·콘솔 0·시나리오/라이브러리 탭 동작·JSON 렌더 정상. (임시 스크립트는 삭제)
-- ⬜ 후속: PoC 슬라이드(ai_contest/mtg_briefing/business_case/marketing/execution_plan ~49건) + 큐레이터(n15/jp/program ~15건) + receipt/recruit + 코드 주석.
+- ✅ PoC 슬라이드(ai_contest/mtg_briefing/business_case/marketing/execution_plan) + curator_program 일본어화 완료. NFC 정규화 + 라인당 ≤15자 가드(의도 리뷰 보호) + CJK 공백 정리. ai_contest/mtg_briefing 한국어 0·콘솔 0·렌더 무손상 검증.
+- ✅ curator_n15/curator_jp: 메타 「본음→本音」 + GAS 주석만 일본어화. **리뷰 캘리브레이션 샘플(한국어/혼합)은 의도적 유지**(큐레이터 평가용 다언어 데이터, 예: curator_n15:637).
+- ⬜ 남은 것(비노출/소량): receipt_proof/recruit/v1_en 일부 + 코드 주석. (필요 시)
 
 ## 산출물 파일
 
