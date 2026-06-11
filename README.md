@@ -53,12 +53,16 @@
 |---|---|---|
 | [scripts/w2_ai_test.py](scripts/w2_ai_test.py) | W2 (deferred) | P1-1 + P1-2 一致率測定 — **Anthropic 有料 API 必要、現在 deferred** (cost-free 方針) |
 
-### 🚀 動くデモ — demo/ (cost-free, API 0 呼び出し, **8 ページ** v1.3)
+### 🚀 動くデモ — demo/ (cost-free, API 0 呼び出し, **12+ ページ** v1.4 / Phase 2)
 
 | ファイル | カテゴリ | 役割 |
 |---|---|---|
 | [demo/index.html](demo/index.html) | エントリー | **8 デモ + ロードマップ** |
-| [demo/v1_jp.html](demo/v1_jp.html) | 担当者/関係者 | メインデモ JP (10 件 + 5 段階 + 待ち時間) |
+| [demo/v1_jp.html](demo/v1_jp.html) | 担当者/関係者 | メインデモ JP (10 件 + 5 段階 + 待ち時間 + 施術カテゴリ検索) |
+| [demo/monshin_jp.html](demo/monshin_jp.html) **Sprint1** | エンドユーザー | **お悩み問診** 5 大悩み → AI 施術/クリニック マッチング (日/英) |
+| [demo/booking_jp.html](demo/booking_jp.html) **Phase2** | エンドユーザー | **3-Step 相談予約** (日時 → 施術 → 確認・決済 mock) KoreaTravelEasy 連携 |
+| [demo/survey_jp.html](demo/survey_jp.html) **Sprint1** | Korea メンバー | 居住地別 2 種 Google フォームへ分岐 (在韓/在日) |
+| [demo/monshin_insights_jp.html](demo/monshin_insights_jp.html) **運営** | 運営者 | 問診ログ集計 → アルゴリズム高度化の入口 |
 | [demo/v1_en.html](demo/v1_en.html) | 担当者/関係者 | メインデモ EN (海外ゲスト向け) |
 | [demo/clinics_jp.html](demo/clinics_jp.html) v1.3 | 担当者/関係者 | クリニックマスター + **待機場所 L1-L3 + 苦痛総合** |
 | [demo/heatmap_jp.html](demo/heatmap_jp.html) v1.3 | 担当者/関係者 | **曜日×時間帯 ヒートマップ** (担당자 ① 반영) |

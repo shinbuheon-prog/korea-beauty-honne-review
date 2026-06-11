@@ -787,7 +787,8 @@ function renderBooking(c) {
         <div class="modal-section-title">📅 予約方法</div>
         <div class="bk-support">日本語対応 <span class="bk-jp ${c.lang_level}">${badge}</span> <span class="bk-jp-text">${JP_SUPPORT_TEXT[c.lang_level] || ""}</span></div>
         <div class="bk-list">${chips}</div>
-        <div class="bk-note">※ 各チャネルの言語別リンクは実クリニック登録時に設定します (DB: booking_channel_jp / booking_channel_en)。Phase 1 は予約方法の<strong>案内のみ</strong>、予約統合は Phase 2 で対応。</div>
+        <a href="booking_jp.html?clinic=${c.id}" style="display:block;text-align:center;background:var(--mint-600);color:#fff;text-decoration:none;font-weight:900;padding:12px;border-radius:12px;margin-top:12px;font-size:13.5px;">📅 この内容で予約に進む →</a>
+        <div class="bk-note">※ 各チャネルの言語別リンクは実クリニック登録時に設定 (DB: booking_channel_jp / booking_channel_en)。予約フローは KoreaTravelEasy 連携（Phase 2）。</div>
       </div>`;
 }
 

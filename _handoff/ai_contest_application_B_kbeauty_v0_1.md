@@ -454,6 +454,10 @@
 | 1 | メイン (5 段階 + 11 項目) | `v1_jp.html` | 第一印象 |
 | 2 | 苦痛ヒートマップ | `heatmap_jp.html` | 差別化の可視化 |
 | 3 | 1 日プランナー | `planner_jp.html` | UX の差別化 |
+| ★ | **お悩み問診 → AI 施術/クリニック マッチング** | `monshin_jp.html` | **エンドユーザー導線 (Sprint1) — 症状入力→推奨** |
+| ★ | **3-Step 相談予約フロー** | `booking_jp.html` | **推奨→予約まで一気通貫 (Phase2) — KoreaTravelEasy 連携** |
+| ★ | 事前アンケート (居住地別 2 種フォーム) | `survey_jp.html` | データ収集 (在韓/在日) |
+| ★ | 問診データ分析 (運営者) | `monshin_insights_jp.html` | データ駆動でアルゴリズム高度化 |
 | 4 | クリニック比較 | `compare_jp.html` | 競合比較軸 |
 | 5 | シグナルラボ | `signal_lab_jp.html` | 学習用 |
 | 6 | はしご累計シミュレーション | `hashigo_demo_jp.html` | 累計苦痛 |

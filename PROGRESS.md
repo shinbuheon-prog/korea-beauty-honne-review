@@ -89,6 +89,14 @@
 - **P3 알고리즘 고도화 훅**: `SYMPTOM_PROC_WEIGHT`(증상별 시술 관련도) 추가 + recommendProcedures 정렬에 **회복×체류 적합도(recoveryFit) + 가중치** 반영. 검증: 당일치기 たるみ→糸リフト 최하단, 3박→가중치순 최상단.
 - 검증: 콘솔 에러 0, 일본어 100%.
 
+## Phase 2 (정적 데모) — 예약 트랜잭션 플로우
+
+- 신규 [demo/booking_jp.html](demo/booking_jp.html): 와이어프레임 §4의 **3-Step 상담 예약**(日時 → 施術·연락처 → 확인·결제 mock). 本音点 신뢰 운반, `?clinic=<id>` 프리필, 예약번호(KB-XXXXXX) 발급, 当日待ち時間目安, localStorage(`booking_submissions`) + GAS `type:'booking'`.
+- 연결 퍼널 완성: **monshin(추천) → 予約方法を見る → clinics(予약방법) → 予約に進む → booking(3스텝) → 確定**. clinics 모달에 「予約に進む」 CTA 추가, index 体験 섹션에 예약 카드 추가.
+- GAS: Code.gs에 `07_booking_request` type 추가(총 7 엔드포인트).
+- 검증: c-002/c-007 퍼널 정상, 예약번호 발급(KB-794384), 콘솔 0, 한국어 0.
+- **Phase 2 경계**(미구현/훅만): 실제 결제 트랜잭션(KoreaTravelEasy SDK)·단말 간 집계(GAS 배포)·픽션 클리닉 실 URL. 본격 Next.js+Supabase MVP는 9월 트랙 유지.
+
 ## 산출물 파일
 
 - `demo/monshin_jp.html` — 문진표 4-Step 플로우 (신규)
