@@ -73,6 +73,12 @@
 - 17페이지 200 OK·깨진 링크 0 / 인터랙티브 8페이지 콘솔 에러 0 / 모바일 375pt 정상 / 신규 기능 회귀 정상.
 - 호칭 さん 일관성: HTML 데모 8개 파일 「Yi Natsumi CEO/단독」→「Yi Natsumi さん」 수정 완료(재검사 0건). config.js 주석·docs/*.md는 비치명 보류.
 
+## 일본어 검수 (한국어 혼재 제거)
+
+- ✅ 핵심 7페이지(index/v1_jp/clinics/monshin/survey/heatmap/planner) 노출 텍스트 자연 일본어화 (커밋 0b7ba79). v1_jp cal-006 한국어 리뷰는 의도된 다언어 샘플로 유지.
+- ✅ **curator_guide_jp.html 전면 일본어화 완료** (205건→0). Python 순서 치환(4 pass) + 오역(만→万) 수정 + CJK 간 불필요 공백 제거로 자연스러운 일본어화. 브라우저 검증: 한국어 0·콘솔 0·시나리오/라이브러리 탭 동작·JSON 렌더 정상. (임시 스크립트는 삭제)
+- ⬜ 후속: PoC 슬라이드(ai_contest/mtg_briefing/business_case/marketing/execution_plan ~49건) + 큐레이터(n15/jp/program ~15건) + receipt/recruit + 코드 주석.
+
 ## 산출물 파일
 
 - `demo/monshin_jp.html` — 문진표 4-Step 플로우 (신규)
