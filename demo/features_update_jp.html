@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>機能アップデート紹介 · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--mint-50:#F0F9F4;--mint-100:#DDF1E5;--mint-200:#B8E0CE;--mint-400:#7FCFB1;--mint-600:#5BB89A;--mint-800:#3D8B72;--charcoal-900:#1F2A30;--charcoal-700:#36454F;--charcoal-500:#5A6B75;--charcoal-300:#8A9BA5;--warm-white:#FCFCFA;--warm-gray:#F4F3EE;--gold:#D9A441;--gold-light:#FEF8E7;--red:#C44536;--shadow:0 8px 30px rgba(31,42,48,.1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{font-family:"Noto Sans JP",system-ui,sans-serif;color:var(--charcoal-700);background:#e9ecef;line-height:1.6;font-feature-settings:"palt"}
+.slide{width:1280px;height:720px;margin:30px auto;background:#fff;box-shadow:var(--shadow);padding:54px 64px;page-break-after:always;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:10px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--mint-800);text-transform:uppercase;margin-bottom:14px}
+h1.title{font-size:46px;font-weight:900;line-height:1.25;color:var(--charcoal-900);letter-spacing:-.01em}
+h1.title .ac{color:var(--mint-800)}
+.sub{font-size:18px;color:var(--charcoal-500);margin-top:16px;max-width:920px}
+.slide-title{font-size:30px;font-weight:900;color:var(--charcoal-900);padding-bottom:14px;border-bottom:4px solid var(--mint-400);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.slide-title .num{background:linear-gradient(135deg,var(--mint-600),var(--mint-800));color:#fff;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;flex-shrink:0}
+.snum{position:absolute;bottom:20px;right:32px;color:var(--charcoal-300);font-size:13px;font-weight:700}
+.sfoot{position:absolute;bottom:20px;left:32px;color:var(--charcoal-300);font-size:12px;font-weight:600}
+.cover{background:linear-gradient(135deg,var(--mint-50) 0%,#fff 55%,var(--mint-100) 100%);justify-content:center}
+.cover .logo{width:64px;height:64px;border-radius:50%;background:var(--mint-400);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:var(--shadow)}
+.cover .logo svg{width:34px;height:34px;fill:#fff}
+.chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.chip{background:#fff;border:1.5px solid var(--mint-200);border-radius:14px;padding:12px 18px;font-size:14px;font-weight:800;color:var(--mint-800);box-shadow:0 2px 8px rgba(31,42,48,.05)}
+
+/* 導線 flow */
+.flow{display:flex;align-items:stretch;gap:0;flex:1}
+.fstep{flex:1;background:var(--mint-50);border:2px solid var(--mint-200);border-radius:16px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.fstep .ic{font-size:38px;margin-bottom:10px}
+.fstep .ft{font-size:17px;font-weight:900;color:var(--charcoal-900)}
+.fstep .fd{font-size:12.5px;color:var(--charcoal-500);margin-top:5px;line-height:1.5}
+.farrow{display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--mint-600);font-weight:900;padding:0 8px;flex-shrink:0}
+.flow-cap{margin-top:24px;font-size:15px;color:var(--charcoal-700);background:var(--mint-50);border-left:4px solid var(--mint-600);border-radius:0 12px 12px 0;padding:14px 18px}
+.flow-cap b{color:var(--mint-800)}
+
+/* feature cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:18px;flex:1}
+.fcard{background:var(--warm-white);border:1.5px solid var(--mint-100);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--mint-400)}
+.fcard .ci{font-size:32px}
+.fcard h3{font-size:18px;font-weight:900;color:var(--charcoal-900)}
+.fcard p{font-size:13px;color:var(--charcoal-500);line-height:1.6}
+.fcard .tag{margin-top:auto;font-size:10.5px;font-weight:800;color:var(--mint-800);background:var(--mint-100);padding:3px 9px;border-radius:8px;align-self:flex-start}
+.fcard.p2{border-top-color:var(--gold)}
+.fcard.p2 .tag{color:#B8881A;background:var(--gold-light)}
+
+/* 待ち時間 def */
+.def-row{display:flex;gap:22px;flex:1}
+.def{flex:1;border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.def.a{background:var(--mint-50);border:2px solid var(--mint-200)}
+.def.b{background:var(--gold-light);border:2px solid #F4DDA7}
+.def .dn{font-size:13px;font-weight:800;letter-spacing:.05em;margin-bottom:8px}
+.def.a .dn{color:var(--mint-800)}.def.b .dn{color:#B8881A}
+.def .dt{font-size:24px;font-weight:900;color:var(--charcoal-900);margin-bottom:6px}
+.def .dsub{font-size:15px;color:var(--charcoal-700);margin-bottom:14px}
+.def .duse{font-size:14px;color:var(--charcoal-700);background:rgba(255,255,255,.6);border-radius:12px;padding:13px 15px;line-height:1.6;margin-top:auto}
+.def .duse b{color:var(--charcoal-900)}
+.policy{margin-top:22px;font-size:15px;color:var(--charcoal-700);background:var(--charcoal-900);color:#fff;border-radius:14px;padding:16px 20px;line-height:1.7}
+.policy b{color:var(--mint-400)}
+
+/* 現状 */
+.two-col{display:flex;gap:28px;flex:1}
+.col-l,.col-r{flex:1;display:flex;flex-direction:column;gap:12px}
+.road-item{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.road-item .rd{font-weight:900;color:var(--mint-800);min-width:62px}
+.road-item.now{background:var(--mint-50);border-radius:10px;padding:8px 12px;font-weight:800;color:var(--charcoal-900)}
+.link-card{background:var(--warm-gray);border-radius:12px;padding:14px 16px;font-size:14px}
+.link-card .lt{font-weight:900;color:var(--charcoal-900);margin-bottom:6px}
+.link-card a{color:var(--mint-800);font-size:13px;word-break:break-all;text-decoration:none}
+.upd{font-size:14px;color:var(--charcoal-700);line-height:1.9}
+.upd b{color:var(--mint-800)}
+
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;border-radius:0}@page{size:1280px 720px;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- Slide 1 Cover -->
+<section class="slide cover">
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.39 7.36H22l-6.18 4.49L18.21 21 12 16.45 5.79 21l2.39-7.15L2 9.36h7.61z"/></svg></div>
+  <div class="eyebrow">機能アップデート紹介 · 2026-06</div>
+  <h1 class="title">お悩み問診 → 推奨 → <span class="ac">予約</span> まで<br>一気通貫の体験を追加しました</h1>
+  <div class="sub">韓国美容 本音レビュー Platform · Sprint 1 ＋ Phase 2 アップデート。「PR/本音が分からない」「待ち時間が読めない」を、入力から予約まで途切れず解決。</div>
+  <div class="chips"><span class="chip">🆕 新機能 6+</span><span class="chip">💬 お悩み問診 → AI 推奨</span><span class="chip">📅 3-Step 相談予約</span><span class="chip">🌐 日本語 UI</span></div>
+  <div class="sfoot">韓国美容 本音レビュー · クラスメソッドコリア</div>
+</section>
+
+<!-- Slide 2 導線 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">1</span>新しいユーザー導線（一気通貫）</h2>
+  <div class="flow">
+    <div class="fstep"><div class="ic">🔀</div><div class="ft">2つの入口</div><div class="fd">施術を知っている／<br>お悩みから相談</div></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><div class="ic">💬</div><div class="ft">お悩み問診</div><div class="fd">5大悩みを選ぶ<br>(ニキビ/毛穴/乾燥…)</div></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><div class="ic">🤖</div><div class="ft">AI が推奨</div><div class="fd">施術 ＋ 本音点の高い<br>クリニックを提案</div></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><div class="ic">📅</div><div class="ft">予約方法</div><div class="fd">本音点を運びながら<br>チャネル案内</div></div>
+    <div class="farrow">→</div>
+    <div class="fstep"><div class="ic">✅</div><div class="ft">3-Step 予約</div><div class="fd">日時→施術→確認<br>予約番号を発行</div></div>
+  </div>
+  <div class="flow-cap">これまで <b>5つの情報源に散在</b> していた「悩み・施術・クリニック・待ち時間・予約」を、<b>1本の導線</b>でつなぎました。</div>
+  <div class="snum">2 / 5</div>
+</section>
+
+<!-- Slide 3 機能ハイライト -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">2</span>追加した主な機能</h2>
+  <div class="cards">
+    <div class="fcard"><div class="ci">💬</div><h3>お悩み問診</h3><p>症状を選ぶと AI が施術と本音評価の高いクリニックをマッチング（日/英）。</p><span class="tag">Sprint 1</span></div>
+    <div class="fcard"><div class="ci">🔍</div><h3>施術カテゴリ検索</h3><p>ダッシュボードにボトックス/レーザー/リフティング等の絞り込み＋並び替え。</p><span class="tag">Sprint 1</span></div>
+    <div class="fcard"><div class="ci">📝</div><h3>事前アンケート</h3><p>在韓／在日で2種の Google フォームに分岐。回答は自動集計。</p><span class="tag">Sprint 1</span></div>
+    <div class="fcard p2"><div class="ci">📅</div><h3>予約方法 ＋ 3-Step 予約</h3><p>クリニック別の予約チャネル表示 → 日時・施術・確認の3ステップ予約フロー。</p><span class="tag">Phase 2</span></div>
+    <div class="fcard p2"><div class="ci">📊</div><h3>問診データ分析</h3><p>問診ログを集計し人気のお悩み／施術／クリニックを把握 → アルゴリズム高度化へ。</p><span class="tag">Phase 2</span></div>
+    <div class="fcard"><div class="ci">🌐</div><h3>日本語化 ＋ UI 圧縮</h3><p>韓国語混在を自然な日本語へ。本音レビュー中心に画面を整理。</p><span class="tag">品質</span></div>
+  </div>
+  <div class="snum">3 / 5</div>
+</section>
+
+<!-- Slide 4 待ち時間 -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">3</span>「待ち時間」の定義（認識合わせ）</h2>
+  <div class="def-row">
+    <div class="def a">
+      <div class="dn">① 苦痛指標に使う</div>
+      <div class="dt">待ち時間</div>
+      <div class="dsub">受付 〜 施術開始まで（＝待たされている時間）</div>
+      <div class="duse">「待機場所の質（個室／大部屋／ロビー）」と掛け合わせて <b>"苦痛総合"</b> を算出。<br>待っている間がいちばんつらい部分を指標化。</div>
+    </div>
+    <div class="def b">
+      <div class="dn">② 別概念</div>
+      <div class="dt">トータル所要時間</div>
+      <div class="dsub">受付 〜 退院までの滞在全体</div>
+      <div class="duse"><b>1日プランナー（はしご）</b>の累積計算に使用。<br>フォームでは聞かず、<b>プランナーで自動算出</b>。</div>
+    </div>
+  </div>
+  <div class="policy">📋 <b>アンケート方針</b>：待ち時間＝任意（「受付〜施術開始」の一言を添える／◯分の代わりに <b>~30分・30〜60分…の選択式</b>でもOK）　|　トータル所要＝フォームでは聞かない　|　年齢＝任意</div>
+  <div class="snum">4 / 5</div>
+</section>
+
+<!-- Slide 5 現状 + リンク -->
+<section class="slide">
+  <h2 class="slide-title"><span class="num">4</span>現状サマリー ＆ デモ</h2>
+  <div class="two-col">
+    <div class="col-l">
+      <div style="font-size:15px;font-weight:900;color:var(--charcoal-900);margin-bottom:6px">🗺️ ロードマップ上の現在地</div>
+      <div class="road-item now"><span class="rd">今ここ</span><span>W3 デモ画面 拡張（問診・予約・分析を追加）</span></div>
+      <div class="road-item"><span class="rd">6/18〜</span><span>W4 SNS 開設 ＋ レビュアー募集開始</span></div>
+      <div class="road-item"><span class="rd">7/15</span><span>デモ会（担当者 ＋ 関係者）</span></div>
+      <div class="road-item"><span class="rd">9月〜</span><span>Phase 2 Web 本格構築（Next.js ＋ Supabase）</span></div>
+      <div class="upd" style="margin-top:14px"><b>今回のアップデート</b><br>Sprint1: 問診 ＋ 2入口 ＋ 施術検索 ＋ アンケート<br>Phase2: 予約方法 ＋ 3-Step予約 ＋ 問診分析 / 日本語化</div>
+    </div>
+    <div class="col-r">
+      <div class="link-card"><div class="lt">▶ ライブデモ（全体）</div><a href="https://korea-beauty-honne-review.pages.dev/index.html">korea-beauty-honne-review.pages.dev</a></div>
+      <div class="link-card"><div class="lt">💬 お悩み問診</div><a href="https://korea-beauty-honne-review.pages.dev/monshin_jp.html">.../monshin_jp.html</a></div>
+      <div class="link-card"><div class="lt">📅 相談予約フロー</div><a href="https://korea-beauty-honne-review.pages.dev/booking_jp.html">.../booking_jp.html</a></div>
+      <div class="link-card"><div class="lt">🏥 クリニック比較（待ち時間×待機場所）</div><a href="https://korea-beauty-honne-review.pages.dev/clinics_jp.html">.../clinics_jp.html</a></div>
+      <div class="link-card"><div class="lt">⌨️ ソース（GitHub）</div><a href="https://github.com/shinbuheon-prog/korea-beauty-honne-review">github.com/shinbuheon-prog/korea-beauty-honne-review</a></div>
+    </div>
+  </div>
+  <div class="sfoot">韓国美容 本音レビュー · 2026-06-11 · 印刷(P)で PDF 化可能</div>
+  <div class="snum">5 / 5</div>
+</section>
+
+</body>
+</html>
