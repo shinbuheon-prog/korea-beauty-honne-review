@@ -63,4 +63,4 @@
 | 品質 | 韓国語混在の除去（自然な日本語へ）・敬称統一 |
 
 ---
-*この資料の元ファイル: `_handoff/2026-06-11_share_materials_jp.md`*
+*この資料の元ファイル: `_handoff/comms/2026-06-11_share_materials_jp.md`*

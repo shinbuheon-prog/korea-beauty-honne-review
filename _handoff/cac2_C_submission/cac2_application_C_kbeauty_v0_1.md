@@ -163,7 +163,7 @@
 | ソース(コミット履歴=検証の証跡) | https://github.com/shinbuheon-prog/korea-beauty-honne-review |
 | AI 検証済みレビュー実物(匿名化 N 件) | demo/v1_jp.html(5 段階分類の実データ) |
 | クリニック向け提案デッキ(韓 11 枚) | demo/partner_deck_kr.html |
-| 中立性ファイアウォールポリシー | _handoff/2026-06-11_neutrality_firewall_policy_jp.md |
+| 中立性ファイアウォールポリシー | _handoff/strategy/2026-06-11_neutrality_firewall_policy_jp.md |
 | 事業性・設計構造レビュー(医療法分析) | business_design_review_2026-06-11.md |
 | BM 差別化書(レビューを売らず検証を売る・5層構造) | _handoff/cac2_C_submission/cac2_bm_differentiation_2026-06-15.md |
 | ベンチマーク・BM 分析(6サービス) | _handoff/cac2_C_submission/cac2_benchmark_bm_2026-06-15.md |

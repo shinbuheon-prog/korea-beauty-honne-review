@@ -54,7 +54,7 @@
 | 3 | 다국어 토글 (일/영) | ④ | ⬜ 다음 |
 
 - #1: `clinics_jp.html` 모달에 「📅 予約方法」 섹션 — BOOKING 데이터(7클리닉×채널) + 언어태그(日/英/韓) + JP_SUPPORT_BADGE(lang_level→◎○△×). 검증: c-002 4채널 ○, c-004 ×(翻訳앱만). 콘솔 에러 0.
-- #2: 막힌 항목(별점 세분화·등급제) → `_handoff/2026-06-10_slack_natsumi_recruit_questions_jp.md` (A/B 즉답형 Slack 초안). 회신 후 recruit_jp.html 구현.
+- #2: 막힌 항목(별점 세분화·등급제) → `_handoff/comms/2026-06-10_slack_natsumi_recruit_questions_jp.md` (A/B 즉답형 Slack 초안). 회신 후 recruit_jp.html 구현.
 - ④ 다국어: **지금 전면 구현 보류** 결정. JP-only 진행 + 신규 페이지는 data-i18n 구조 준비, 전면 토글은 Phase 2(Next.js + next-i18next). monshin 토글 + v1_en.html이 최소 EN 커버.
 
 ## Sprint 3 준비 — 데이터 시딩 골격 (프롬프트⑦)
@@ -101,7 +101,7 @@
 
 - **사업 주체 확정**: 클래스메소드코리아 신규사업 관점.
 - 리뷰: `business_design_review_2026-06-11.md` (치명 허점 2건 — 의료법 유치업 / 중립성-광고 모순)
-- ① 중립성 방화벽 1페이저: `_handoff/2026-06-11_neutrality_firewall_policy_jp.md` — 4룰 + 나츠미상 확인 체크박스 (합의 대기)
+- ① 중립성 방화벽 1페이저: `_handoff/strategy/2026-06-11_neutrality_firewall_policy_jp.md` — 4룰 + 나츠미상 확인 체크박스 (합의 대기)
 - ② 클리닉 상세 11항목 뷰어 구현: clinics_jp.html 모달에 「📋 11項目 構造化ビュー」 — c-002 풀데이터(11/11 인용), 기타 클리닉은 파생 4건+データ収集中 정직 표시. 검증 완료.
 - ③ 파트너 덱 초안: `demo/partner_deck_kr.html` — **한국어 10장** (시장/문제/솔루션/퍼널/트래블이지 벤치마킹+합법 3단계/4가지 자산/방화벽/로드맵·운영주체/제안). 「초안 v0.1·내부 검토용」 워터마크. DOM 검증 완료(스크린샷은 렌더러 타임아웃, 콘솔 0).
 - 대기: 방화벽 나츠미상 합의 → 덱 스크린샷 3장 삽입(슬라이드4) → 법무 검토 → pptx化 → 대외 사용.

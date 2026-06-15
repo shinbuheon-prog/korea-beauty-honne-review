@@ -1,7 +1,7 @@
 # CAC2 参考分析 → 応募強化インサイト (2026-06-15)
 
 > **元ネタ**: `Desktop/AIコンテスト/CAC2026_1회차 레퍼런스`(第1回応募作・汗プロ新規事業・文書セット01-06)+ `Desktop/AIコンテスト/복기_2026`(7優秀作の既存分析 analysis/checklist)。3エージェント並列分析を統合。
-> **対象**: `_handoff/cac2_application_C_kbeauty_v0_1.md`(→ v0.2 へ改訂)/ `demo/partner_deck_kr.html` / 事業計画。
+> **対象**: `_handoff/cac2_C_submission/cac2_application_C_kbeauty_v0_1.md`(→ v0.2 へ改訂)/ `demo/partner_deck_kr.html` / 事業計画。
 
 ## 0. 最重要の再補正(誤読を防ぐ)
 

@@ -83,7 +83,7 @@
 **판정**: 미정합  
 **우선도**: High
 
-`_handoff/2026-06-01_meeting_proposal_jp.md:56-58` の 실제 요일은 다음과 같습니다.
+`_handoff/meetings/2026-06-01_meeting_proposal_jp.md:56-58` の 실제 요일은 다음과 같습니다.
 
 | 날짜 | 문서 표기 | 실제 요일 |
 |---|---|---|
@@ -301,16 +301,16 @@ v1.1 → v1.2 → v1.3 の 역사 문서는 보존되어 있습니다. 문제는
 ### 수정 필요
 
 1. **High**: 송부 전 날짜 요일 수정  
-   `_handoff/2026-06-01_meeting_proposal_jp.md:56-58`, `:105`, `:160`, `:245`
+   `_handoff/meetings/2026-06-01_meeting_proposal_jp.md:56-58`, `:105`, `:160`, `:245`
 
 2. **Medium**: 20 분 협의표가 실제로는 25 분  
-   `_handoff/2026-06_meeting_agenda_jp.md:130` 은 5 건 × 4 분이라고 쓰지만 `:136-140` 은 각 5 분입니다. 당일 30 분을 지키려면 각 4 분으로 고쳐야 합니다.
+   `_handoff/meetings/2026-06_meeting_agenda_jp.md:130` 은 5 건 × 4 분이라고 쓰지만 `:136-140` 은 각 5 분입니다. 당일 30 분을 지키려면 각 4 분으로 고쳐야 합니다.
 
 3. **Medium**: 사전 자료 5-10 분과 목록 합계 불일치  
    `_handoff/2026-06_meeting_agenda_jp:23-26` の 개별 시간 합계는 12 분입니다. 필수는 brief HTML 1 개 5 분, 나머지는 optional 로 분리하는 편이 현실적입니다.
 
 4. **Low**: v3 비교표에 60 분 MTG 잔존  
-   `_handoff/2026-06-01_meeting_proposal_jp.md:256`
+   `_handoff/meetings/2026-06-01_meeting_proposal_jp.md:256`
 
 ```diff
 - 「60 分 MTG, 候補日 3 안」
@@ -334,7 +334,7 @@ v3 메인 버전은 정보량이 많습니다. 담당자가 URL 1 개, 일정 �
 - Python syntax: `python -m py_compile scripts/w2_ai_test.py` 성공
 - UTF-8 strict decode: workspace 50 파일 성공, U+FFFD 없음
 - local demo link scan: 성공
-- demo mirror hash: `demo/mtg_briefing_jp.html` 과 `_handoff/mtg_briefing_jp.html` 동일
+- demo mirror hash: `demo/mtg_briefing_jp.html` 과 `_handoff/meetings/mtg_briefing_jp.html` 동일
 - secret pattern scan: 실제 credential 패턴 없음
 - 날짜 검증: PowerShell `Get-Date` 로 2026-06-09/11/13 요일 확인
 

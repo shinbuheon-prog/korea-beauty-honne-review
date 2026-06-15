@@ -64,7 +64,7 @@
 
 ---
 
-## 4. SNS 初稿投稿 5 件 (`_handoff/sns_first_posts_w4_jp.md`) は別途確認
+## 4. SNS 初稿投稿 5 件 (`_handoff/strategy/sns_first_posts_w4_jp.md`) は別途確認
 
 本セッションでは未読。W3 (6/11-6/17) で再点検し、必要なら 同様の polish を実施。
 
@@ -89,4 +89,4 @@
 
 > 投稿コピーは、30 代の在住日本人女性が SNS で接する自然な丁寧度に合わせています。
 > 強い口語 (マジ / めっちゃ) は信頼軸とぶつかるため避けつつ、敬語固まりすぎず読みやすさを優先しました。
-> ネイティブ通読チェックを別ドキュメント (`_handoff/japanese_polish_notes_v1_3.md`) に記録しています。
+> ネイティブ通読チェックを別ドキュメント (`_handoff/archive_v1/japanese_polish_notes_v1_3.md`) に記録しています。

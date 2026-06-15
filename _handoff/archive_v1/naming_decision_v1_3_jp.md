@@ -62,13 +62,13 @@
 | `prompts/p1-4_sns_tone_manual.md:44, 137, 205` | 各プラットフォーム ハンドルを `@honne_kbeauty` に統一 |
 | `prompts/p1-5_reviewer_recruitment_copy.md` | 末尾の 「(運営: …)」 直前に 「韓国美容 本音レビュー (ホネレビ)」 を追加 |
 | `demo/index.html`, `demo/v1_jp.html`, `demo/recruit_jp.html` | サブヘッダーに 略称「ホネレビ」 を 1 度だけ表記 |
-| `_handoff/sns_first_posts_w4_jp.md` | 初稿投稿 5 件で略称を 1 度ずつ自然に登場させる |
+| `_handoff/strategy/sns_first_posts_w4_jp.md` | 初稿投稿 5 件で略称を 1 度ずつ自然に登場させる |
 | `framework_v1.md`, `README.md` | 表記揺れ確認 (現状すべて 「韓国美容 本音レビュー」 で揺れなし) |
 
 > **修正対象外** (送付済資料につき不変):
-> - `_handoff/2026-06-01_meeting_proposal_jp.md`
-> - `_handoff/mtg_briefing_jp.html` / `demo/mtg_briefing_jp.html`
-> - `_handoff/2026-06_meeting_agenda_jp.md`
+> - `_handoff/meetings/2026-06-01_meeting_proposal_jp.md`
+> - `_handoff/meetings/mtg_briefing_jp.html` / `demo/mtg_briefing_jp.html`
+> - `_handoff/meetings/2026-06_meeting_agenda_jp.md`
 > - `_handoff/presentation/` 配下の 9 スライド
 
 ---

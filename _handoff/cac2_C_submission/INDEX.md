@@ -37,7 +37,7 @@ adoption_insights(11適用要素 A〜K)
 
 ## 3. 関連(このフォルダ外)
 - デモ: `demo/partner_deck_kr.html`(パートナー向け14枚)、`demo/booking_jp.html`・`demo/review_invite_jp.html`(自動招待動線)
-- 中立性ポリシー: `_handoff/2026-06-11_neutrality_firewall_policy_jp.md`
+- 中立性ポリシー: `_handoff/strategy/2026-06-11_neutrality_firewall_policy_jp.md`
 - 医療法レビュー: `business_design_review_2026-06-11.md`(ルート)
 - 進捗ログ: `PROGRESS.md`(ルート)
 

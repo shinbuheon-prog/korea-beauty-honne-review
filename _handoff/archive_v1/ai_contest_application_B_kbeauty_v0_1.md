@@ -480,7 +480,7 @@
 | # | 項目 | ファイル | 内容 |
 |---|---|---|---|
 | 1 | N=15 calibration ground_truth | `prompts/calibration_*.json` (3 ファイル merge) | 本音 5 段階 + 11 項目 + L ラベル + 引用元 |
-| 2 | Codex 検証レポート | `_handoff/codex_review_report_2026-06-01.md` | Critical 4 件中 3 件修正 |
+| 2 | Codex 検証レポート | `_handoff/archive_v1/codex_review_report_2026-06-01.md` | Critical 4 件中 3 件修正 |
 | 3 | preflight 検証通過 | `preflight_validate.py` 出力 | UTF-8 + JSON + Python + HTML すべて合格 |
 
 ### アウトプットサンプル (Claude Cowork スケジュールタスク 自動生成出力)

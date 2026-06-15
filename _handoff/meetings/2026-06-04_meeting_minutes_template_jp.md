@@ -178,9 +178,9 @@
 - **メインデモ**: https://korea-beauty-honne-review.pages.dev/v1_jp.html
 - **キュレーター 正式判定**: https://korea-beauty-honne-review.pages.dev/curator_n15_jp.html
 - **GitHub 進捗 (private)**: https://github.com/shinbuheon-prog/korea-beauty-honne-review
-- **後続戦略**: `_handoff/phase_strategy_v1_3_followup_jp.md`
-- **キュレーター 運営**: `_handoff/curator_n15_operations_jp.md`
-- **命名 決定**: `_handoff/naming_decision_v1_3_jp.md`
+- **後続戦略**: `_handoff/strategy/phase_strategy_v1_3_followup_jp.md`
+- **キュレーター 運営**: `_handoff/curator/curator_n15_operations_jp.md`
+- **命名 決定**: `_handoff/archive_v1/naming_decision_v1_3_jp.md`
 
 ---
 

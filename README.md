@@ -101,16 +101,16 @@
 
 | ファイル | 役割 |
 |---|---|
-| [_handoff/2026-06_meeting_agenda_jp.md](_handoff/2026-06_meeting_agenda_jp.md) | **認識合わせ MTG アジェンダ** (60 分 / LINE 4 패턴자료 형식 차용) |
-| [_handoff/mtg_briefing_jp.html](_handoff/mtg_briefing_jp.html) | **MTG 단일 페이지 ブリーフィング** (9 섹션 + 임베디드 Mermaid + 데모 iframe 4 종) |
+| [_handoff/meetings/2026-06_meeting_agenda_jp.md](_handoff/meetings/2026-06_meeting_agenda_jp.md) | **認識合わせ MTG アジェンダ** (60 分 / LINE 4 패턴자료 형식 차용) |
+| [_handoff/meetings/mtg_briefing_jp.html](_handoff/meetings/mtg_briefing_jp.html) | **MTG 단일 페이지 ブリーフィング** (9 섹션 + 임베디드 Mermaid + 데모 iframe 4 종) |
 | [demo/mtg_briefing_jp.html](demo/mtg_briefing_jp.html) | (위와 동일 — Cloudflare Pages 공개 URL 용 mirror) |
-| [_handoff/2026-06-01_meeting_proposal_jp.md](_handoff/2026-06-01_meeting_proposal_jp.md) | **미팅 제안 메시지 v3** (월요일 6/1 송부용 + 候補日 3 안 + 1 件 확인) |
-| [_handoff/2026-05-28_v1.2_gamma_slide_outline_jp.md](_handoff/2026-05-28_v1.2_gamma_slide_outline_jp.md) | スライド構成案 (9 枚, Phase 0-4 + 7月デモ逆算反映) |
-| [_handoff/phase_strategy_to_july_demo_jp.md](_handoff/phase_strategy_to_july_demo_jp.md) | **Phase 戦略 + 7 月デモ逆算 ソース文書** (NotebookLM/Gemini に追加) |
-| [_handoff/2026-05-28_v1.2_confirmation_request_jp.md](_handoff/2026-05-28_v1.2_confirmation_request_jp.md) | 担当者送付メール/Chat 雛形 |
-| [_handoff/2026-05-28_v1.2_presentation_prompts.md](_handoff/2026-05-28_v1.2_presentation_prompts.md) | 他ツール (Gemini / NotebookLM / ChatGPT / Gamma / Canva) 用プロンプト集 |
-| [_handoff/2026-05-28_v1.2_slack_message_jp.md](_handoff/2026-05-28_v1.2_slack_message_jp.md) | Slack JP メッセージ (メイン/短縮 + デモ URL 4 件 + 返信パターン 4 種) |
-| [_handoff/sns_first_posts_w4_jp.md](_handoff/sns_first_posts_w4_jp.md) | **W4 (6/18-) SNS 第 1 週 投稿 draft** (X 5 + Threads 3 + Instagram 2) |
+| [_handoff/meetings/2026-06-01_meeting_proposal_jp.md](_handoff/meetings/2026-06-01_meeting_proposal_jp.md) | **미팅 제안 메시지 v3** (월요일 6/1 송부용 + 候補日 3 안 + 1 件 확인) |
+| [_handoff/archive_v1/2026-05-28_v1.2_gamma_slide_outline_jp.md](_handoff/archive_v1/2026-05-28_v1.2_gamma_slide_outline_jp.md) | スライド構成案 (9 枚, Phase 0-4 + 7月デモ逆算反映) |
+| [_handoff/strategy/phase_strategy_to_july_demo_jp.md](_handoff/strategy/phase_strategy_to_july_demo_jp.md) | **Phase 戦略 + 7 月デモ逆算 ソース文書** (NotebookLM/Gemini に追加) |
+| [_handoff/comms/2026-05-28_v1.2_confirmation_request_jp.md](_handoff/comms/2026-05-28_v1.2_confirmation_request_jp.md) | 担当者送付メール/Chat 雛形 |
+| [_handoff/archive_v1/2026-05-28_v1.2_presentation_prompts.md](_handoff/archive_v1/2026-05-28_v1.2_presentation_prompts.md) | 他ツール (Gemini / NotebookLM / ChatGPT / Gamma / Canva) 用プロンプト集 |
+| [_handoff/comms/2026-05-28_v1.2_slack_message_jp.md](_handoff/comms/2026-05-28_v1.2_slack_message_jp.md) | Slack JP メッセージ (メイン/短縮 + デモ URL 4 件 + 返信パターン 4 種) |
+| [_handoff/strategy/sns_first_posts_w4_jp.md](_handoff/strategy/sns_first_posts_w4_jp.md) | **W4 (6/18-) SNS 第 1 週 投稿 draft** (X 5 + Threads 3 + Instagram 2) |
 | [_handoff/presentation/v1.2_jp.html](_handoff/presentation/v1.2_jp.html) | **インタラクティブ HTML プレゼン** (9 スライド · ミント×チャコール · 印刷で PDF 変換可) |
 
 **HTML プレゼンの使い方**:

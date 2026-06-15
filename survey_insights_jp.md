@@ -24,7 +24,7 @@
 | ②Q2 すすめる施術・アドバイス（自由記述） | `demo/monshin_jp.html` SYMPTOM_PROC | 増症→施術マッピングの補正（実際の推奨と一致させる） |
 | 予算感 / 訪韓頻度 | `monshin` STEP2-3 選択肢の既定値・文言 | 多数派をデフォルト/上位表示に |
 | よく聞かれる質問（FAQ） | `demo/monshin_jp.html` 文言 · 新規 FAQ セクション | 不安解消コピー・FAQ コンテンツ化 |
-| 参考インフルエンサー | Phase 1 W4 SNS リーチ先 · `_handoff/sns_first_posts_w4_jp.md` | 募集・拡散の優先アカウント |
+| 参考インフルエンサー | Phase 1 W4 SNS リーチ先 · `_handoff/strategy/sns_first_posts_w4_jp.md` | 募集・拡散の優先アカウント |
 
 ---
 

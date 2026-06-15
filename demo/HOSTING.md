@@ -199,5 +199,5 @@ Cloudflare Pages の Analytics (無料) で:
 
 1. Cloudflare Pages セットアップ (本書 §2) — 5-10 分
 2. デモ 3 URL 取得 + 動作確認
-3. Slack 送付メッセージ (`_handoff/2026-05-28_v1.2_slack_message_jp.md`) を URL 込みで更新
+3. Slack 送付メッセージ (`_handoff/comms/2026-05-28_v1.2_slack_message_jp.md`) を URL 込みで更新
 4. 担当者送付 (Slack §A メッセージ + URL)
