@@ -144,6 +144,7 @@
 | クリニック向け提案デッキ(韓 11 枚) | demo/partner_deck_kr.html |
 | 中立性ファイアウォールポリシー | _handoff/2026-06-11_neutrality_firewall_policy_jp.md |
 | 事業性・設計構造レビュー(医療法分析) | business_design_review_2026-06-11.md |
+| 競合・市場分析書(SWOT+想定Q&A+模倣障壁) | _handoff/cac2_05_competitive_market_jp.md |
 | 出典一覧 | _handoff/cac2_06_sources_jp.md |
 
 ---
