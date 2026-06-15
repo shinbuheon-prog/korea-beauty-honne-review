@@ -165,11 +165,11 @@
 | クリニック向け提案デッキ(韓 11 枚) | demo/partner_deck_kr.html |
 | 中立性ファイアウォールポリシー | _handoff/2026-06-11_neutrality_firewall_policy_jp.md |
 | 事業性・設計構造レビュー(医療法分析) | business_design_review_2026-06-11.md |
-| BM 差別化書(レビューを売らず検証を売る・5層構造) | _handoff/cac2_bm_differentiation_2026-06-15.md |
-| ベンチマーク・BM 分析(6サービス) | _handoff/cac2_benchmark_bm_2026-06-15.md |
-| ROI 試算書(投資内訳+5ヵ年シナリオ3本+ROI段階改善) | _handoff/cac2_04_roi_jp.md |
-| 競合・市場分析書(SWOT+想定Q&A+模倣障壁) | _handoff/cac2_05_competitive_market_jp.md |
-| 出典一覧 | _handoff/cac2_06_sources_jp.md |
+| BM 差別化書(レビューを売らず検証を売る・5層構造) | _handoff/cac2_C_submission/cac2_bm_differentiation_2026-06-15.md |
+| ベンチマーク・BM 分析(6サービス) | _handoff/cac2_C_submission/cac2_benchmark_bm_2026-06-15.md |
+| ROI 試算書(投資内訳+5ヵ年シナリオ3本+ROI段階改善) | _handoff/cac2_C_submission/cac2_04_roi_jp.md |
+| 競合・市場分析書(SWOT+想定Q&A+模倣障壁) | _handoff/cac2_C_submission/cac2_05_competitive_market_jp.md |
+| 出典一覧 | _handoff/cac2_C_submission/cac2_06_sources_jp.md |
 
 ---
 *v0.2 — 正式告知後に要項へ合わせて改訂。数値は 2026-06-15 時点。ブランド名「Honne」は仮称(確定は別途)。*
