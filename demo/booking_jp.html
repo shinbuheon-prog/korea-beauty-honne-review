@@ -129,7 +129,9 @@ footer{text-align:center;font-size:10px;color:var(--charcoal-300);padding:20px 1
     <div class="resno" id="resno">KB-000000</div>
     <div class="sub" id="done-detail">—</div>
     <div class="pay-note" style="text-align:left">📌 当日の待ち時間目安：<strong id="wait-est">—</strong> ／ クリニックより日本語で確認のご連絡をします。</div>
+    <div class="pay-note" style="text-align:left;background:var(--mint-50);border:1.5px solid var(--mint-200);margin-top:10px">🔔 <strong>施術後、検証レビュー依頼が自動で届きます</strong>（領収書認証で本人確認 → AI＋キュレーター検証 → 検証済みのみ公開）。<br><span style="font-size:12px;color:#64748b">「高評価を」ではなく「ありのままの体験」を依頼します（中立性）。本デモでは下のボタンで動線をご確認いただけます。</span></div>
     <div class="done-actions">
+      <a href="review_invite_jp.html" id="invite-link">🔔 施術後レビュー依頼の動線を見る →</a>
       <a href="planner_jp.html">✈️ 1日プランナーで他の予約も整える →</a>
       <a href="index.html">デモ一覧に戻る →</a>
     </div>
@@ -214,6 +216,11 @@ function confirmBooking(){
   try{const s=JSON.parse(localStorage.getItem("booking_submissions")||"[]");s.push(record);localStorage.setItem("booking_submissions",JSON.stringify(s));}catch(_){}
   const GAS=window.KBEAUTY_GAS_URL||"";
   if(GAS){fetch(GAS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"booking",payload:record})}).catch(()=>{});}
+  // 施術後レビュー自動招待（モック：施術予定+3hにトリガー想定）。Phase2でGAS時間トリガー送信
+  const invite={res_no:n,clinic_id:cid||"c-002",clinic:clinic.name,proc:state.proc,scheduled_at:`${state.date} ${state.slot}`,invite_after_h:3,status:"scheduled",channel:"email/LINE(同意ベース)",ts:new Date().toISOString()};
+  try{const q=JSON.parse(localStorage.getItem("review_invites")||"[]");q.push(invite);localStorage.setItem("review_invites",JSON.stringify(q));}catch(_){}
+  if(GAS){fetch(GAS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"review_invite",payload:invite})}).catch(()=>{});}
+  try{document.getElementById("invite-link").href=`review_invite_jp.html?res=${encodeURIComponent(n)}&clinic=${encodeURIComponent(cid||"c-002")}&cn=${encodeURIComponent(clinic.name)}`;}catch(_){}
   // 完了画面
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
   document.querySelector(".clinic-head").style.display="none";

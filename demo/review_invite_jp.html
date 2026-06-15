@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>施術後 検証レビュー依頼 · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--mint-50:#F0F9F4;--mint-100:#DDF1E5;--mint-200:#B8E0CE;--mint-400:#7FCFB1;--mint-600:#5BB89A;--mint-800:#3D8B72;--charcoal-900:#1F2A30;--charcoal-700:#36454F;--charcoal-500:#5A6B75;--warm-white:#FCFCFA;--gold:#D9A441;--gold-light:#FEF8E7;--red:#C44536;--shadow-sm:0 2px 8px rgba(31,42,48,.06);--shadow-md:0 8px 24px rgba(31,42,48,.08);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Noto Sans JP",system-ui,sans-serif;background:linear-gradient(135deg,var(--mint-50),var(--warm-white) 55%,var(--mint-100));color:var(--charcoal-700);line-height:1.7;min-height:100vh}
+header{position:sticky;top:0;z-index:50;background:rgba(252,252,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--mint-100);padding:12px 16px}
+.h-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:9px}
+.h-logo{width:32px;height:32px;border-radius:50%;background:var(--mint-400);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow-sm)}
+.h-title{font-size:14px;font-weight:900;color:var(--charcoal-900)}
+.h-sub{font-size:10px;color:var(--mint-800);font-weight:600}
+main{max-width:600px;margin:0 auto;padding:18px 16px 60px}
+.demo-badge{display:inline-block;padding:4px 11px;background:var(--gold-light);color:#B8881A;font-size:10px;font-weight:700;border-radius:12px;border:1px solid #E8C547;margin-bottom:14px}
+.card{background:#fff;border:1.5px solid var(--mint-100);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.hero{text-align:center;background:linear-gradient(135deg,#fff,var(--mint-50));border:1.5px solid var(--mint-200)}
+.hero .ico{font-size:34px}
+.hero h1{font-size:19px;font-weight:900;color:var(--charcoal-900);margin:6px 0}
+.hero .sub{font-size:13px;color:var(--charcoal-500)}
+.resbox{display:inline-flex;flex-direction:column;align-items:center;background:var(--mint-50);border:1.5px solid var(--mint-200);border-radius:12px;padding:8px 18px;margin-top:10px}
+.resbox .l{font-size:10px;color:var(--charcoal-500);font-weight:700}
+.resbox .n{font-size:18px;font-weight:900;color:var(--mint-800);letter-spacing:.5px}
+h2.sec{font-size:14px;font-weight:900;color:var(--charcoal-900);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.flow{list-style:none;counter-reset:s}
+.flow li{position:relative;padding:8px 0 8px 38px;border-bottom:1px dashed var(--mint-100);font-size:13px}
+.flow li:last-child{border-bottom:0}
+.flow li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--mint-600);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.flow li b{color:var(--charcoal-900)}
+.neutral{background:var(--gold-light);border:1.5px solid #E8C547;border-radius:12px;padding:11px 14px;font-size:12.5px;color:#7a5e12;margin-bottom:14px}
+.cta{display:block;text-align:center;background:var(--mint-600);color:#fff;font-weight:900;font-size:15px;text-decoration:none;border-radius:14px;padding:15px;box-shadow:var(--shadow-md);transition:.15s}
+.cta:hover{background:var(--mint-800)}
+.cta .s{display:block;font-size:11px;font-weight:600;opacity:.9;margin-top:2px}
+.sub-link{display:block;text-align:center;font-size:12px;color:var(--mint-800);font-weight:700;text-decoration:none;margin-top:14px}
+footer{max-width:600px;margin:0 auto;padding:18px 16px;font-size:11px;color:var(--charcoal-500);text-align:center}
+footer a{color:var(--mint-800)}
+</style>
+</head>
+<body>
+<header><div class="h-inner">
+  <div class="h-logo">🌿</div>
+  <div><div class="h-title">韓国美容 本音レビュー</div><div class="h-sub">施術後 検証レビュー依頼（自動招待）</div></div>
+</div></header>
+
+<main>
+  <span class="demo-badge">🔔 Phase 2 · 自動レビュー招待フロー（デモ）</span>
+
+  <div class="card hero">
+    <div class="ico">🌸</div>
+    <h1>施術お疲れさまでした</h1>
+    <div class="sub">ご来院ありがとうございました。<br><b>あなたの「ありのままの体験」</b>を、検証付きでお聞かせください。</div>
+    <div class="resbox"><span class="l">ご予約番号</span><span class="n" id="resno">KB-—</span></div>
+    <div class="sub" id="clinic-line" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">📋 検証レビューの流れ</h2>
+    <ol class="flow">
+      <li><b>領収書で本人確認</b> — 実際に来院・施術された方のみ投稿できます（サクラ防止）</li>
+      <li><b>11項目を入力</b> — 施術・価格・痛み・待ち時間・対応など、体験した項目だけでOK</li>
+      <li><b>AI＋キュレーター検証</b> — AI 5段階判定 → キュレーター2名 IAA≥80% ダブルチェック</li>
+      <li><b>検証済みのみ公開</b> — PR/本音を判定。あなたの本音が次の誰かの安心になります</li>
+    </ol>
+  </div>
+
+  <div class="neutral">⚖️ <b>「高評価をください」とは決してお願いしません。</b>良い体験も、そうでなかった体験も、ありのままが価値です。領収書認証は<b>本人確認のため</b>に使い、評価内容には一切影響しません（中立性）。</div>
+
+  <a class="cta" id="go" href="receipt_proof_jp.html">領収書認証へ進む<span class="s">→ 本人確認のあと、検証レビューを入力します</span></a>
+  <a class="sub-link" href="index.html">後で行う（デモ一覧に戻る） →</a>
+</main>
+
+<footer>
+  🌿 <strong>韓国美容 本音レビュー</strong> · クラスメソッドコリア新規事業 · 本デモは自動招待動線のモック（実送信は Phase 2 / GAS 時間トリガー）<br>
+  <a href="index.html">← デモエントリーへ</a>
+</footer>
+
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var res=p.get("res"), clinic=p.get("clinic"), cn=p.get("cn");
+  if(res){document.getElementById("resno").textContent=res;}
+  if(cn){document.getElementById("clinic-line").textContent="🏥 "+cn;}
+  // 領収書認証へ予約コンテキストを引き継ぐ
+  var go=document.getElementById("go");
+  var qs=[];if(res)qs.push("res="+encodeURIComponent(res));if(clinic)qs.push("clinic="+encodeURIComponent(clinic));
+  if(qs.length)go.href="receipt_proof_jp.html?"+qs.join("&");
+  // 招待→着地のログ（モック）
+  try{var GAS=window.KBEAUTY_GAS_URL||"";if(GAS&&res){fetch(GAS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"review_invite",payload:{res_no:res,clinic_id:clinic,status:"landed",ts:new Date().toISOString()}})}).catch(function(){});}}catch(_){ }
+})();
+</script>
+</body>
+</html>
