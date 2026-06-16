@@ -240,22 +240,29 @@ txt(s,0.55,cy+ch+0.2,SW-1.1,0.4,[[("라이브 데모: korea-beauty-honne-review.
 
 # ============ S8-1 PoC 투자·회수 (비즈니스 케이스) ============
 s=slide()
-header(s,"·","PoC 투자·회수 (6개월) — 회사 투자판단의 정량 근거",GOLDD)
-# 큰 ROI 플로우 바
-rect(s,0.55,1.55,SW-1.1,0.95,fill=MINT800,round=True)
-txt(s,0.7,1.55,SW-1.4,0.95,[[("투자 ¥47만   →   매출 ¥200만   =   ROI 4배   ",20,WHITE,True),("(중간 시나리오·추천 / 인건비는 사내 리소스)",13,MINT100,False)]],align=PP_ALIGN.CENTER,anchor=MSO_ANCHOR.MIDDLE)
-# 3 시나리오 + 5 KPI 카드
-card(s,0.55,2.85,5.9,1.95,"📊 3 시나리오 (Free→Paid 전환율)",
-     ["보수 (CVR 2%) → 매출 ¥100만 = ROI 2배","중간 (CVR 3%·추천) → 매출 ¥200만 = ROI 4배","적극 (CVR 4.3%) → 매출 ¥300만 = ROI 6배"],
-     fill=GOLDL,line=GOLD,hc=GOLDD,hsz=15,bsz=12.5)
-card(s,6.85,2.85,5.9,1.95,"🎯 Phase 2 트리거 = 5 KPI",
-     ["① 팬 1,000명  ② CVR 3%  ③ LTV ¥6,000 (LTV/CAC 6.7배)","④ AI↔검증 일치율 ≥70%  ⑤ 누적 리뷰 500-1,000건","5 KPI 중 3+ 달성 = Phase 2 투자판단 트리거"],
-     fill=MINT50,line=MINT400,hsz=15,bsz=12.5)
-# 투자/회수 구성 + 의의
-card(s,0.55,5.0,SW-1.1,1.0,"💰 투자·회수 구성",
-     ["투자 ¥47만 = Cloudcode Max + 마케팅 + 큐레이터 보수(인건비 제외)   /   회수 = 과금 + 클리닉 광고 + 큐레이터 셰어 + 데이터 라이선스 + 파트너 미디어",
-      "PoC ¥200만 = Phase 2(FY27) 연 ¥1,500-3,000만 매출의 직전 검증.   → 상세 별첨: business_case_jp.html"],
-     fill=GRAY,line=MINT100,hsz=14,bsz=12)
+header(s,"·","비즈니스 케이스 핵심 (PoC 6개월) — 회사 투자판단의 정량 근거",GOLDD)
+# 큰 ROI 플로우 바 (원화 병기)
+rect(s,0.55,1.4,SW-1.1,0.85,fill=MINT800,round=True)
+txt(s,0.7,1.4,SW-1.4,0.85,[[("투자 ¥47만(약 450만원)   →   매출 ¥200만(약 1,900만원)   =   ROI 4배",19,WHITE,True),("  (중간·추천)",13,MINT100,False)]],align=PP_ALIGN.CENTER,anchor=MSO_ANCHOR.MIDDLE)
+# 4 카드 (2x2)
+card(s,0.55,2.5,5.9,1.55,"📊 3 시나리오 (Free→Paid 전환율)",
+     ["보수 (CVR 2%) ¥100만(약 950만원) = ROI 2배","중간 (CVR 3%·추천) ¥200만(약 1,900만원) = ROI 4배 ★","적극 (CVR 4.3%) ¥300만(약 2,900만원) = ROI 6배"],
+     fill=GOLDL,line=GOLD,hc=GOLDD,hsz=14.5,bsz=12)
+card(s,6.85,2.5,5.9,1.55,"🎯 Phase 2 트리거 = 5 KPI (3+ 달성)",
+     ["① 팬 1,000명  ② CVR 3%  ③ LTV ¥6,000(CAC ¥900·6.7배)","④ AI↔검증 일치율 ≥70%","⑤ 누적 검증 리뷰 500-1,000건 = 후발 모방 불가 자산"],
+     fill=MINT50,line=MINT400,hsz=14.5,bsz=12)
+card(s,0.55,4.2,5.9,1.55,"💸 투자 내역 — ¥47만(약 450만원)",
+     ["Cloudcode Max ¥9만 (API 과금 0)","마케팅/팬 획득 ¥30만 · 큐레이터 보수 ¥8만","인건비는 사내 리소스로 투자 외 처리"],
+     fill=REDL,line=RED,hc=RED,hsz=14.5,bsz=12)
+card(s,6.85,4.2,5.9,1.55,"💰 회수 5원천 — ¥200만(약 1,900만원)",
+     ["클리닉 인증·광고 ¥60만 · 월 ¥500 구독","큐레이터 셰어 ¥10만 · 데이터 라이선스 · 파트너 미디어","단일 매출원 의존 회피 (다각화)"],
+     fill=MINT50,line=MINT600,hsz=14.5,bsz=12)
+# 의의 포인트 바
+rect(s,0.55,5.9,SW-1.1,0.95,fill=GOLDL,line=GOLD,line_w=1.5,round=True)
+txt(s,0.75,5.98,SW-1.5,0.8,[
+  [("🚀 의의: ",13,GOLDD,True),("PoC ¥200만(약 1,900만원) = Phase 2(FY27) 연 ¥1,500-3,000만(약 1.4~2.9억원)의 직전 검증 → 5개년 ROI 6→8→10배 구조 개선.",12.5,CH700,False)],
+  [("※ PoC 재무는 일본 운영 기준 엔화(¥) · 환산 ¥1≈9.5원   |   상세 별첨: business_case_jp.html",11,CH500,False)],
+],anchor=MSO_ANCHOR.MIDDLE)
 
 # ============ S9 마무리 ============
 s=slide()
