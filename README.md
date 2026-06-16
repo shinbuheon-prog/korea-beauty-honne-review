@@ -1,129 +1,104 @@
-# 韓国美容 本音レビュー Platform
+# K-Beauty 속마음 리뷰 · 韓国美容 本音(ホンネ)レビュー
 
-> 韓国美容クリニックの「本音」レビューを AI で識別・キュレーションする日本人向けプラットフォーム
+> 방한 일본인의 미용시술을 위해, **AI가 광고성 리뷰(PR)와 진짜 후기(속마음/本音)를 검증**하고
+> 대기시간·통증·11항목까지 구조화해 **「후회 없는 시술」**을 만드는 신뢰 큐레이션 플랫폼.
+> 사업주체: **클래스메소드코리아 신규사업** · 제2회 Classmethod AI Contest **C부문(창출)** 응모.
 
-## ステータス
+---
 
-**Phase 0 (2026-05-28)** — 担当者フィードバック反映済 / Phase 1 着手準備中
+## 🎯 한눈에 보기 — 배경 → 문제 → 솔루션 → 비즈니스 → 확장
 
-| Phase | 期間 | アウトプット |
+| 단계 | 핵심 | 근거·내용 |
+|------|------|----------|
+| **① 배경** | 역대 최대 방한 + 일본인 미용 1위 | 2024 외국인환자 **일본 441,112명(37.7%·1위)** / 피부과·성형 **모두 일본 1위(각 43.7%)** / 일본인의 **84%가 피부·성형** (KHIDI 2024) |
+| **② 문제** | 「신뢰의 공백」 | PR/본음 **판별 불가 62%** · 시술 후 **후회 22-28%** · 방한 전 정보검색 **3.5h/인** · 대기/통증 정보 부재 (자체조사 N=50) |
+| **③ 솔루션** | AI 본음 검증 인프라 | **본음 5단계 판정** + 큐레이터 IAA ≥ 80% 더블체크 + **11항목 구조화** + **통증종합지표** + 클리닉 순례 플래너 |
+| **④ 비즈니스** | 「리뷰가 아니라 검증을 판다」 | **5층 BM**(본음인증 SaaS·데이터·송객·리뷰어경제·B2C) + **중립성 방화벽**(광고순위 미판매) + **성과보수**(내원 시 과금) |
+| **⑤ 확장** | K-뷰티 전반의 신뢰 인프라 | 피부·성형 → **한방(일본 78.8% 1위)**·웰니스·헬스케어 → 메이크업·네일 / 언어 / B2G / 신뢰검증 API |
+
+**시장규모(보수 추정)**: 일본인 미용(피부+성형) 약 37만명 × 객단가 약 45만원 = **약 1,700억원/년** (≈ 約187億円)
+
+---
+
+## 1. 배경 — 왜 지금인가
+- 2026 Q1 방한 외국인 **476만명**(역대 최대)·일본인 **94만명**(문체부)
+- 2024 한국 외국인환자 **117만명**, 그중 **일본 44.1만명(국적 1위, +135%)**
+- 일본인은 **피부과 69.7% + 성형 14% = 84%가 미용**, 피부·성형 **모두 일본인이 국가별 1위(각 43.7%)** (KHIDI 2024)
+- 이미 **강남언니가 일본사업 흑자전환**(2023 매출 417억) → 검증된, 돈이 되는 시장
+
+## 2. 문제 — 「신뢰의 공백」이 방치돼 있다
+- 인플루언서 게시물 95%+가 PR/협찬 표기 없음, 포털 광고는 「순위 = 돈」
+- 소비자는 **「PR인지 본음인지」 판별 불가(62%)** → 기대와 다른 시술 → **후회·재방문 안 함(22-28%)**
+- **대기시간·통증·일본어 대응** 등 실제 경험 정보가 어디에도 구조화돼 있지 않음
+- 클리닉은 「소모형 집객」(광고로 일회성 고객 유입 → 영원히 신규에 의존)에 갇힘
+
+## 3. 솔루션 — AI 본음 검증 인프라
+- **본음 5단계** — ⭐⭐⭐⭐⭐ 검증본음 / … / ⭐ PR 확정 (AI 1차 → 큐레이터 2명 IAA ≥ 80% 더블체크)
+- **검증 11항목** — 시술·가격·통증·상담·일본어대응·분위기·회복·재방문·주의점·**대기시간**·**대기장소 질** (전 항목 원문 인용)
+- **통증종합지표** — 대기시간 × 대기장소 질(개실/대부방/로비) = 체감 대기 통증 (업계 유일)
+- **클리닉 순례 플래너** — 1일 2-3곳 연속 방문의 누적 부하 시뮬레이션 (일본인 특유의 「클리닉 순례」 대응)
+- **유저 동선** — 고민 문진 → AI 추천 → 11항목 검증 정보 확인 → 예약 (Trust-before-Convert)
+- **「우리가 파는 것은 기능이 아니라 검증 정밀도 그 자체」**
+
+## 4. 비즈니스 모델 — 「리뷰가 아니라 검증을 판다」
+- **5층 수익 구조**(광고순위 ZERO): ①본음인증 B2B SaaS ②데이터 라이선스 ③송객·예약 수수료 ④리뷰어 경제 ⑤B2C 구독
+- **중립성 방화벽** — 광고는 평가·순위에 일절 무영향 (식べ로그 공정위 사례 = 모방장벽). 기존 대형사는 광고순위 매출 의존 → 「따라 하면 자기 수익 붕괴」(이노베이터의 딜레마)
+- **성과보수형 과금** — 상담은 무료, **본음 검증 후기 경유로 내원한 시점에만 과금**(초기 도입장벽 최소화)
+- **본음 인증 배지 = 희소 라이선스** — IAA 통과 클리닉만 취득, 광고·LP 게재권 유상 라이선스
+- **「美容版 Sansan」+ 중립성** — Sansan이 명함(만남)을 데이터 자산화하듯, 본음은 입소문(신뢰)을 「신뢰 데이터베이스」로 자산화
+
+## 5. 확장 — 「리스트 차이」로 넓어지는 신뢰 인프라
+검증 프레임워크(AI 5단계 + IAA)는 그대로, **대상 리스트만 교체**:
+| 축 | 확장 |
+|----|------|
+| **카테고리** | 피부·성형(일본 각 43.7% 1위) → **한방(일본 78.8% 압도적 1위)**·건강검진·웰니스·헬스케어 → 메이크업·네일(비의료) |
+| **언어** | 일본어 → 영어권·중화권 (데모 EN + i18n 구조) |
+| **사업모델** | B2C 정보 → B2B 데이터 리포트 → 예약 연동 → **신뢰검증 API** → 연차 「본음 인덱스」 |
+| **B2G** | 관광공사·지자체 의료관광 (정부 3,000만명 목표와 정합) |
+
+---
+
+## 📍 현황 & 로드맵
+- **현재**: PoC(2026 하반기) — 동작 데모 **15+ 페이지**, 검증 framework v1.3, 외부 CEO 포함 4회 피드백 반영
+- **다음**: 리뷰어 모집(6/18~) · 데모회(7/15) · **파운딩 파트너 3-5곳 모집** · CAC2 C부문 응모
+- **라이브 데모**: `korea-beauty-honne-review.pages.dev` (로컬은 `demo/index.html`을 브라우저로)
+
+| Phase | 시기 | 목표 |
 |---|---|---|
-| Phase 0 | 1 週間 | 設計案 v1.2 確定 / リポジトリ初期化 / 担当者送付 |
-| Phase 1 | 3 ヶ月 | 真偽判別 AI v1 + 11 項目抽出 AI v1 + 初期レビュー 50-100 件 |
-| Phase 2 | 3 ヶ月 | MVP Web (Next.js + Supabase + Bedrock) + 5 AI 機能統合 + 300 件 |
-| Phase 3 | 3 ヶ月 | 公開 + 100-500 ユーザー獲得 + 5 段階精度測定 (N=200) |
-| Phase 4 | 3 ヶ月 | 月 500 円課金テスト + デモ動画 + 累計 1,000 件 |
+| PoC | ~2026.12 | 팬 1,000명 / 리뷰 500-1,000건 / 파트너 3-5곳 / **5 KPI 중 3+ = Phase 2 트리거** |
+| Phase 2 | 2026.9~ | Next.js 정식판 + 유치업 제휴 예약 연동 + 데이터 리포트 정기화 |
+| Phase 3+ | FY27~ | 유료 멤버십 · 신뢰검증 API · 카테고리/언어 횡전개 (¥1,500-3,000만 매출 트랙) |
 
-## コア概念
+---
 
-- **本音 5 段階** — ⭐⭐⭐⭐⭐ 検証本音 / ⭐⭐⭐⭐ 本音可能性高 / ⭐⭐⭐ 中立 / ⭐⭐ PR 疑い / ⭐ PR 確定
-- **検証 11 項目** — 施術名・価格・痛み・相談・日本語対応・雰囲気・回復・再訪・注意点・**待ち時間**・**待機場所の質**
-- **AI 5 役割** — 真偽判別 / 日本語キュレーション / 安全情報抽出 / 比較表生成 / 1 日コース診断
+## 📂 문서 맵
 
-## ドキュメント
+### 🏆 콘테스트 응모 패키지 (최신 주력) — [`_handoff/cac2_C_submission/`](_handoff/cac2_C_submission/INDEX.md)
+| 문서 | 내용 |
+|------|------|
+| [응모 시트 본체](_handoff/cac2_C_submission/cac2_application_C_kbeauty_v0_1.md) | 배경·시장·차별화·효과·5층 BM·Q&A (v0.2) |
+| [04 ROI](_handoff/cac2_C_submission/cac2_04_roi_jp.md) · [05 競合](_handoff/cac2_C_submission/cac2_05_competitive_market_jp.md) · [06 出典](_handoff/cac2_C_submission/cac2_06_sources_jp.md) | ROI 시산·경쟁분석·출처(KHIDI 일차통계) |
+| [BM 차별화](_handoff/cac2_C_submission/cac2_bm_differentiation_2026-06-15.md) · [벤치마크](_handoff/cac2_C_submission/cac2_benchmark_bm_2026-06-15.md) | 5층 BM·Sansan 매핑 / 7개 서비스 벤치마크 |
+| [도입사례 적용](_handoff/cac2_C_submission/cac2_adoption_insights_2026-06-15.md) · [자동초대 설계](_handoff/cac2_C_submission/cac2_review_invite_flow_2026-06-15.md) | 11개 적용요소 / 시술후 리뷰 자동초대 동선 |
 
-| 区分 | ファイル |
-|---|---|
-| 全体設計 (担当者原本) | [設計案_v1_担当者確認用_JP.md](設計案_v1_担当者確認用_JP.md) |
-| 設計差分 (v1.2 確定) | [設計案_v1.2_確定差分_JP.md](設計案_v1.2_確定差分_JP.md) |
-| 設計 (韓国語版) | [설계안_v1_담당자확인용_KR.md](설계안_v1_담당자확인용_KR.md) |
-| AI 信頼等級 運用定義 | [framework_v1.md](framework_v1.md) (v1.1) |
-| 技術スタック決定書 | [tech_stack_decision.md](tech_stack_decision.md) |
-| インタビューガイド | [interview_guide.md](interview_guide.md) |
-| レビュアー受け入れテンプレート | [CONTRIBUTING_template.md](CONTRIBUTING_template.md) |
+### 🎤 파트너 제안 덱 (15슬라이드)
+- [demo/partner_deck_kr.html](demo/partner_deck_kr.html) — **한국어판** (국내 클리닉 제안용 · K-Beauty 속마음 리뷰)
+- [demo/partner_deck_jp.html](demo/partner_deck_jp.html) — **일본어판** (사내 일본인 공유용 · 本音(ホンネ))
 
-### Phase 1 (Claude 直接) — prompts/
+### 🚀 동작 데모 — [`demo/`](demo/index.html) (cost-free, API 0)
+문진→추천→예약 일관 동선: [monshin_jp](demo/monshin_jp.html) · [clinics_jp](demo/clinics_jp.html) · [booking_jp](demo/booking_jp.html) · [review_invite_jp](demo/review_invite_jp.html) / 운영: [heatmap_jp](demo/heatmap_jp.html) · [planner_jp](demo/planner_jp.html) · [monshin_insights_jp](demo/monshin_insights_jp.html) / 큐레이터: [curator_n15_jp](demo/curator_n15_jp.html) · [receipt_proof_jp](demo/receipt_proof_jp.html) · ([HOSTING.md](demo/HOSTING.md))
 
-| ファイル | 役割 |
-|---|---|
-| [prompts/p1-1_truth_classifier_v1.md](prompts/p1-1_truth_classifier_v1.md) | 本音 5 段階 真偽判別 AI **v2** (v1.3 — 11 항목 기준) |
-| [prompts/p1-2_ten_items_extractor_v1.md](prompts/p1-2_ten_items_extractor_v1.md) | **11 항목** + visited_at + はしご 추출 AI **v2** |
-| [prompts/p1-3_labeling_guide.md](prompts/p1-3_labeling_guide.md) | キュレーター向けラベリングガイド + 一致率測定シート |
-| [prompts/p1-4_sns_tone_manual.md](prompts/p1-4_sns_tone_manual.md) | X / Threads / Instagram 3 アカウントの運用基準 |
-| [prompts/p1-5_reviewer_recruitment_copy.md](prompts/p1-5_reviewer_recruitment_copy.md) | 在住者 + 旅行者 並行リーチ 6 種募集コピー |
-| [prompts/p1-6_reviewer_4_patterns.md](prompts/p1-6_reviewer_4_patterns.md) v1.3 | **レビュアー 4 パターン アプローチ** (LINE 자료 형식 차용) |
-| [prompts/calibration_set_n10.json](prompts/calibration_set_n10.json) | キュレーター事前学習用 N=10 正解ラベリングセット (v1.0) |
-| [prompts/calibration_v1_3_patch.json](prompts/calibration_v1_3_patch.json) | **v1.3 패치** — 10 케이스에 待機場所·visited_at·はしご 정답 라벨 추가 |
-| [prompts/calibration_v1_2_additions.json](prompts/calibration_v1_2_additions.json) | **v1.2 추가 5 케이스** (cal-011~015 — L1/L2/L3 명시·はしご·visited_at) — N=15 강화 |
-| [interview_guide.md](interview_guide.md) **v1.3** | Phase 1 W11-W12 의 5 名 컨셉 인터뷰 (11 항목 + 待機場所 + はしご + 데모 4 미리보기) |
+### 📐 설계·기술
+- [framework_v1.md](framework_v1.md) (본음 5단계 + 11항목 + 클리닉 순례) · [erd_v1.md](erd_v1.md) · [workflow_v1.md](workflow_v1.md) · [tech_stack_decision.md](tech_stack_decision.md)
+- Phase 1 프롬프트: [`prompts/`](prompts/) / Phase 2 Codex 위임: [`codex_tasks/`](codex_tasks/)
 
-### Phase 1 実行スクリプト — scripts/
+### 📨 핸드오프 문서 (유형별 폴더) — [`_handoff/README.md`](_handoff/README.md)
+`strategy/` 전략·정책 · `meetings/` 회의 · `comms/` 메시지 · `curator/` 큐레이터 · `product/` 기술 · `archive_v1/` v1.x 초기설계(B부문 응모 포함)
 
-| ファイル | Phase | 役割 |
-|---|---|---|
-| [scripts/w2_ai_test.py](scripts/w2_ai_test.py) | W2 (deferred) | P1-1 + P1-2 一致率測定 — **Anthropic 有料 API 必要、現在 deferred** (cost-free 方針) |
+---
 
-### 🚀 動くデモ — demo/ (cost-free, API 0 呼び出し, **12+ ページ** v1.4 / Phase 2)
+## 발신원
+**신부헌 (Shin Buheon)** · **클래스메소드코리아 주식회사** 신규사업 · shin.buheon@classmethod.kr
 
-| ファイル | カテゴリ | 役割 |
-|---|---|---|
-| [demo/index.html](demo/index.html) | エントリー | **8 デモ + ロードマップ** |
-| [demo/v1_jp.html](demo/v1_jp.html) | 担当者/関係者 | メインデモ JP (10 件 + 5 段階 + 待ち時間 + 施術カテゴリ検索) |
-| [demo/monshin_jp.html](demo/monshin_jp.html) **Sprint1** | エンドユーザー | **お悩み問診** 5 大悩み → AI 施術/クリニック マッチング (日/英) |
-| [demo/booking_jp.html](demo/booking_jp.html) **Phase2** | エンドユーザー | **3-Step 相談予約** (日時 → 施術 → 確認・決済 mock) KoreaTravelEasy 連携 |
-| [demo/survey_jp.html](demo/survey_jp.html) **Sprint1** | Korea メンバー | 居住地別 2 種 Google フォームへ分岐 (在韓/在日) |
-| [demo/monshin_insights_jp.html](demo/monshin_insights_jp.html) **運営** | 運営者 | 問診ログ集計 → アルゴリズム高度化の入口 |
-| [demo/v1_en.html](demo/v1_en.html) | 担当者/関係者 | メインデモ EN (海外ゲスト向け) |
-| [demo/clinics_jp.html](demo/clinics_jp.html) v1.3 | 担当者/関係者 | クリニックマスター + **待機場所 L1-L3 + 苦痛総合** |
-| [demo/heatmap_jp.html](demo/heatmap_jp.html) v1.3 | 担当者/関係者 | **曜日×時間帯 ヒートマップ** (担당자 ① 반영) |
-| [demo/planner_jp.html](demo/planner_jp.html) v1.3 | 担当者/関係者 | **1 日プランナー** 旅行者 はしご (담당자 ② 반영) |
-| [demo/receipt_proof_jp.html](demo/receipt_proof_jp.html) | 機能検証 | 領収書 認証 モックアップ (3 パターン + 加点) |
-| [demo/curator_jp.html](demo/curator_jp.html) | キュレーター | N=10 subset 練習 + Cohen's κ / 正式判定は N=15 runner |
-| [demo/curator_n15_jp.html](demo/curator_n15_jp.html) | キュレーター | framework v1.3 正式 N=15 判定 + IAA 集計用 JSON export |
-| [demo/recruit_jp.html](demo/recruit_jp.html) | レビュアー | 在住者 + 旅行者 並行募集 + mailto |
-| [demo/HOSTING.md](demo/HOSTING.md) | — | Cloudflare Pages / Netlify / Vercel 比較 |
-
-**ローカル動作**: `demo/index.html` をブラウザで開けば即動作 (Google Fonts 以外 外部依存ゼロ)
-**公開**: [demo/HOSTING.md](demo/HOSTING.md) で Cloudflare Pages (private repo + 無料) 推奨
-
-### Phase 2 (Codex 委任) — codex_tasks/
-
-| ファイル | Phase | 役割 |
-|---|---|---|
-| [codex_tasks/c-1_nextjs_app_router_boilerplate.md](codex_tasks/c-1_nextjs_app_router_boilerplate.md) | P2-1 | Next.js 14 App Router + TS strict + Tailwind + Supabase + Bedrock |
-| [codex_tasks/c-2_supabase_schema.md](codex_tasks/c-2_supabase_schema.md) | P2-2 | Supabase 8 テーブル + RLS + Mermaid ERD |
-| [codex_tasks/c-2_v1_3_patch_wait_environments_hashigo.md](codex_tasks/c-2_v1_3_patch_wait_environments_hashigo.md) | P2-2.1 | **v1.3 패치 마이그레이션** — wait_environments + hashigo_sessions + reviews 확장 |
-| [codex_tasks/c-3_receipt_ocr_validator.md](codex_tasks/c-3_receipt_ocr_validator.md) | P2-6 | Tier 3: 証憑 upload + 手動確認 / 自動 OCR は予算承認後 |
-| [codex_tasks/c-4_auth_flow.md](codex_tasks/c-4_auth_flow.md) | P2-3 | Tier 3: OAuth 3 + 居住国登録 / SMS OTP は有料 provider 承認後 |
-
-### 設計ドキュメント (v1.3)
-
-| ファイル | 役割 |
-|---|---|
-| [framework_v1.md](framework_v1.md) | v1.3 本音 5 段階 + **11 項目 (待機場所質追加)** + 訪問日時·はしご パターン |
-| [設計案_v1_担当者確認用_JP.md](設計案_v1_担当者確認用_JP.md) | v1.1 原本 (audit 用) |
-| [設計案_v1.2_確定差分_JP.md](設計案_v1.2_確定差分_JP.md) | v1.2 차분 (5/28 첫 担당자 피드백) |
-| [設計案_v1.3_確定差分_JP.md](設計案_v1.3_確定差分_JP.md) | **v1.3 차분** (5/29 Yi Natsumi CEO 추가 피드백) — 担당자 정식 송부용 |
-| [erd_v1.md](erd_v1.md) | **Mermaid ERD** 10 テーブル (待機場所 + はしご 신규) — MTG 자료 |
-| [workflow_v1.md](workflow_v1.md) | **Mermaid 워크플로우** 5 종 (オンボーディング / キュレーター / 旅行者 はしご / AI シーケンス / 통계 갱신) |
-
-### 担当者送付 (_handoff/) — v2 9 スライド拡張
-
-| ファイル | 役割 |
-|---|---|
-| [_handoff/meetings/2026-06_meeting_agenda_jp.md](_handoff/meetings/2026-06_meeting_agenda_jp.md) | **認識合わせ MTG アジェンダ** (60 分 / LINE 4 패턴자료 형식 차용) |
-| [_handoff/meetings/mtg_briefing_jp.html](_handoff/meetings/mtg_briefing_jp.html) | **MTG 단일 페이지 ブリーフィング** (9 섹션 + 임베디드 Mermaid + 데모 iframe 4 종) |
-| [demo/mtg_briefing_jp.html](demo/mtg_briefing_jp.html) | (위와 동일 — Cloudflare Pages 공개 URL 용 mirror) |
-| [_handoff/meetings/2026-06-01_meeting_proposal_jp.md](_handoff/meetings/2026-06-01_meeting_proposal_jp.md) | **미팅 제안 메시지 v3** (월요일 6/1 송부용 + 候補日 3 안 + 1 件 확인) |
-| [_handoff/archive_v1/2026-05-28_v1.2_gamma_slide_outline_jp.md](_handoff/archive_v1/2026-05-28_v1.2_gamma_slide_outline_jp.md) | スライド構成案 (9 枚, Phase 0-4 + 7月デモ逆算反映) |
-| [_handoff/strategy/phase_strategy_to_july_demo_jp.md](_handoff/strategy/phase_strategy_to_july_demo_jp.md) | **Phase 戦略 + 7 月デモ逆算 ソース文書** (NotebookLM/Gemini に追加) |
-| [_handoff/comms/2026-05-28_v1.2_confirmation_request_jp.md](_handoff/comms/2026-05-28_v1.2_confirmation_request_jp.md) | 担当者送付メール/Chat 雛形 |
-| [_handoff/archive_v1/2026-05-28_v1.2_presentation_prompts.md](_handoff/archive_v1/2026-05-28_v1.2_presentation_prompts.md) | 他ツール (Gemini / NotebookLM / ChatGPT / Gamma / Canva) 用プロンプト集 |
-| [_handoff/comms/2026-05-28_v1.2_slack_message_jp.md](_handoff/comms/2026-05-28_v1.2_slack_message_jp.md) | Slack JP メッセージ (メイン/短縮 + デモ URL 4 件 + 返信パターン 4 種) |
-| [_handoff/strategy/sns_first_posts_w4_jp.md](_handoff/strategy/sns_first_posts_w4_jp.md) | **W4 (6/18-) SNS 第 1 週 投稿 draft** (X 5 + Threads 3 + Instagram 2) |
-| [_handoff/presentation/v1.2_jp.html](_handoff/presentation/v1.2_jp.html) | **インタラクティブ HTML プレゼン** (9 スライド · ミント×チャコール · 印刷で PDF 変換可) |
-
-**HTML プレゼンの使い方**:
-- ブラウザで開く → ←/→ キーまたは画面下のボタンで移動
-- F キーでフルスクリーン
-- P キーで PDF 印刷 (担当者送付用)
-- GitHub Pages 有効化で公開 URL として共有可能
-
-**発信元** (全資料共通):
-- シン・ブホン (Shin Buheon)
-- **クラスメソッドコリア株式会社**
-- shin.buheon@classmethod.kr
-
-## ライセンス
-
-未定 (Phase 4 公開時に確定)
+## 라이선스
+미정 (Phase 4 공개 시 확정)
