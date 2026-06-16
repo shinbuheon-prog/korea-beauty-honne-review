@@ -136,3 +136,4 @@ flowchart LR
 - **객단가 주석**: 공식 진료비(금액) 데이터는 통계 미수록이라 객단가는 보수적 가정값(일본인은 피부과 69.7%·성형 14%로 외래·저단가 비율이 높음). 「의료관광 1인 총지출 641만원」은 숙박·쇼핑 포함이라 진료비와 별개.
 - **벤치마크**: 강남언니·트리뷰·Trustpilot·@cosme·The RealReal·Zocdoc·Sansan
 - **상세 문서**: 응모 패키지 [`_handoff/cac2_C_submission/INDEX.md`](_handoff/cac2_C_submission/INDEX.md) · 파트너덱 [KR](demo/partner_deck_kr.html)/[JP](demo/partner_deck_jp.html) · 프로젝트 [README](README.md)
+- **이 문서의 HTML 1페이지판**(인쇄→PDF·발표용): [`demo/overview_kr.html`](demo/overview_kr.html) — 브라우저에서 열어 우측 상단 「인쇄/PDF 저장」
