@@ -472,6 +472,34 @@ const SYMPTOM_PROC_WEIGHT = {
   kuma:   { kuma_filler: 1.0, fat_graft: 0.80 }
 };
 
+/* ============================================================
+   P3 拡張: アンケート(N=50)→ 症状×施術 重み 反映フック
+   データ形式: { meta:{ n, updated }, weights:{ <症状id>:{ <施術id>: 0~1 } } }
+   ソース: ① localStorage "survey_proc_weights" ② GAS: window.KBEAUTY_GAS_URL + "?type=proc_weights"
+   ナツミさん Google Form → Spreadsheet 集計 → 上記形式で配信し初期値を実データで上書き。
+============================================================ */
+let SURVEY_META = null;
+function applySurveyWeights(src){
+  if(!src || !src.weights) return 0;
+  let cnt = 0;
+  for(const sym in src.weights){
+    SYMPTOM_PROC_WEIGHT[sym] = SYMPTOM_PROC_WEIGHT[sym] || {};
+    for(const pid in src.weights[sym]){ SYMPTOM_PROC_WEIGHT[sym][pid] = src.weights[sym][pid]; cnt++; }
+  }
+  SURVEY_META = src.meta || { n: "—" };
+  return cnt;
+}
+(function loadSurveyWeights(){
+  try { const ls = JSON.parse(localStorage.getItem("survey_proc_weights") || "null"); if(ls) applySurveyWeights(ls); } catch(_){}
+  const GAS = window.KBEAUTY_GAS_URL || "";
+  if(GAS){
+    fetch(GAS + "?type=proc_weights").then(r => r.ok ? r.json() : null).then(d => {
+      const rb = document.getElementById("result-body");
+      if(d && applySurveyWeights(d) && rb && rb.innerHTML.trim()){ try { renderResults(); } catch(_){} }
+    }).catch(()=>{});
+  }
+})();
+
 // クリニック マスター（clinics_jp.html の CLINICS と整合 / procs を付与）
 const CLINICS = [
   { id: "c-002", ja: "清潭洞・美容皮膚科", en: "Cheongdam Dermatology", area_ja: "清潭洞", area_en: "Cheongdam",
@@ -675,6 +703,7 @@ function renderResults() {
         <span class="result-tag">${t("res_budget")}: ${LANG === "ja" ? budget.ja : budget.en}</span>
         ${stay ? `<span class="result-tag">${t("res_stay")}: ${LANG === "ja" ? stay.ja : stay.en}</span>` : ""}
         ${freq ? `<span class="result-tag">${t("res_freq")}: ${LANG === "ja" ? freq.ja : freq.en}</span>` : ""}
+        <span class="result-tag" style="${SURVEY_META ? 'background:var(--gold-light);color:#B8881A' : ''}">${SURVEY_META ? `📊 ${LANG==="ja"?"アンケート":"survey"}(N=${SURVEY_META.n}) 反映` : `📊 ${LANG==="ja"?"初期ロジック":"default logic"}`}</span>
       </div>
     </div>`;
 
