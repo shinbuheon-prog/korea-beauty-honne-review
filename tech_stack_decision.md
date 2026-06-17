@@ -81,27 +81,25 @@
 **우려·완화**:
 - 무료 티어 500MB 초과 시 → Pro $25/月 으로 8GB. 12개월 후 활성화 시 받아들임.
 
-### 2.4 AI: Bedrock (Claude Haiku) — 우선 / 필요 시 Anthropic 직접
+### 2.4 AI: Bedrock (Claude Sonnet 4.6 主 · Haiku 폴백) — 필요 시 Anthropic 직접
 
 > **Tier 3 무비용 단계**: 실제 Bedrock / Anthropic API 호출은 비활성. 아래 선택은 예산 승인 후 Phase 2 운영 기준.
 
 | 대안 | 채택? | 근거 |
 |---|---|---|
-| **Bedrock + Claude Haiku** | ✓ | 클메 = AWS 프리미어 / 「자기 회사 표준 스택」 winner⑦ 패턴 |
-| Bedrock + Claude Sonnet | △ | Haiku 부족 시 옵션 (비용 5x) |
+| **Bedrock + Claude Sonnet 4.6** | ✓ 主 | 한일 동시처리 정확도 · 11항목/5단계 판정 주력(prompts·workflow·codex 실装 기준) · 클메 AWS 프리미어 winner⑦ 패턴 |
+| Bedrock + Claude Haiku | △ 폴백 | 대량 정형 추출(저위험)만 비용 절감용 폴백 |
 | Anthropic API 직접 | △ | 응답 지연 짧으나 「AWS 표준 스택」 메시지 약화 |
 | OpenAI GPT-4o-mini | ✗ | 일본어 처리 OK 이나 「자기 회사 다움」 0 |
 
 **결정 근거**:
 - winner⑦ 인사이트: 「AWS 12+ services 풀 활용 = 자기 회사 표준 스택 메시지」
-- Haiku 의 가성비 = 리뷰 1건 당 $0.0001 미만 (1,000건 처리 = $0.10)
-- 일본어 정확도 = Claude 4.X 의 한일 동시 처리 강함
-- 폴백: 일본어 큐레이션 품질 부족 시 부분적으로 Sonnet 사용
+- 일본어 정확도 = Claude 4.X(Sonnet 4.6)의 한일 동시 처리 강함 → 판정 품질이 IAA 게이트의 입력이므로 주력은 Sonnet
+- 폴백: 대량 정형 추출 등 저위험 작업은 Haiku로 비용 절감
 
 **비용 모델 (참고)**:
-- Haiku $0.25/1M input + $1.25/1M output
-- 리뷰 1,000건 처리 시 ~$0.50
-- 12개월 운영 시 ~$10 미만 (라이센스 費 0 진정성 확보)
+- Sonnet 4.6 主 + Haiku 폴백 혼합 기준, 리뷰 1,000건 처리 시 ~$2-5
+- 12개월 운영 시 ~$50 미만 (SaaS 라이선스 대비 진정성 유지 — Tier3 현재는 호출 비활성·$0)
 
 ### 2.5 CI · 통계: GitHub Actions + git log + cloc — 채택
 

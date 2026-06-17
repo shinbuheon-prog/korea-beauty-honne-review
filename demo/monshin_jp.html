@@ -752,7 +752,7 @@ function renderResults() {
         </div>
         <div class="clinic-procs"><b>${t("covers")}</b>${matchedNames}</div>
         <div class="clinic-cta">
-          <a href="clinics_jp.html?clinic=${c.id}" class="cta-book">${t("cta_book")} →</a>
+          <a href="clinics_jp.html?clinic=${c.id}&proc=${encodeURIComponent(PROCEDURES[c.matched[0]].ja)}" class="cta-book">${t("cta_book")} →</a>
           <a href="v1_jp.html">${t("cta_review")} →</a>
         </div>
       </div>`;

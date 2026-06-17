@@ -77,7 +77,7 @@
 ## 7. 시스템 아키텍처 & 동작 데모 UI/UX 가이드 (컨텍스트)
 
 ### 7.1 아키텍처 스택 (설계 마스터 = 루트 4개 .md)
-- **확정 스택**: **Next.js 14(App Router) + Vercel + Supabase(Postgres·Auth·Storage) + AWS Bedrock(Claude Haiku) + GitHub Actions** (`tech_stack_decision.md`).
+- **확정 스택**: **Next.js 14(App Router) + Vercel + Supabase(Postgres·Auth·Storage) + AWS Bedrock(Claude Sonnet 4.6 主·Haiku 폴백) + GitHub Actions** (`tech_stack_decision.md`). ※AI 모델 표기 = **Sonnet 4.6 주력(판정·11항목)·Haiku 대량정형 폴백** — 전 레이어(prompts·workflow·codex·tech_stack·에이전트) 동일.
   - 선정 근거: 클메=AWS 프리미어「자기 회사 표준(winner⑦)」·Server Components로 Bedrock 키 노출 0·한일 동시처리 강함·라이선스費 최소(진정성). **현재 Tier3 무비용**(Bedrock 호출 비활성, Phase 2 예산 승인 후 운영).
 - **도메인 프레임워크**: `framework_v1.md` — **본음 5단계**(⭐검증本音~⭐PR확정) 운영정의 + **11항목 자동추출**(待機場所質 포함) + 등급별 판별 시그널. 라벨링셋 N=50(P1)→N=200(P3)이 정답 기준.
 - **데이터 모델**: `erd_v1.md`(Mermaid v1.3) — 핵심 테이블 + v1.3 신규 `wait_environments`(대기장소 질)·`hashigo_sessions`(여행자 순례), `reviews` 확장.

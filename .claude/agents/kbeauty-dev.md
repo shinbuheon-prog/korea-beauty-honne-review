@@ -15,7 +15,7 @@ tools: Read, Grep, Glob, Bash
 - **심플(단순 규칙)**: 기술부채를 소수 규칙으로 억제. 경계규칙 = *IAA<80% 리뷰 미공개* / *AI 자동 90%·사람 개입 10%*.
 
 ## 고정 사실
-- 스택: Next.js 14 + Vercel + Supabase + AWS Bedrock(Claude Haiku) + GitHub Actions. **현재 Tier3 무비용**(Bedrock 호출 비활성, Phase2 운영).
+- 스택: Next.js 14 + Vercel + Supabase + AWS Bedrock(**Claude Sonnet 4.6 主·Haiku 폴백**) + GitHub Actions. **현재 Tier3 무비용**(Bedrock 호출 비활성, Phase2 운영).
 - 검증 루틴: `preview_eval`로 `fetch(url+'?v='+Date.now())` 캐시버스팅 → 오버플로/텍스트 DOM 측정(스크린샷 타임아웃 잦음).
 - 반복 작업은 `.claude/` 스킬·서브에이전트로 추출 = 「컨텍스트 고도화」.
 
