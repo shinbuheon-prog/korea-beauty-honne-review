@@ -15,6 +15,7 @@
 | `kbeauty-sales` | 영업 | 디퍼런트 + 온워드 | 클리닉 파트너십·성과보수·인증배지 |
 | `kbeauty-legal` | 법무 | 심플 + 온워드 | 유치사업자 등록·의료광고·중립성 |
 | `kbeauty-marketing` | 마케팅 | 가넷 + 제7의감각 | 트렌드·니즈 리포팅·리뷰어 모집 |
+| **`kbeauty-deputy`** | **부대표(COO)** | 오너 파이프 대행 | **8팀 원장 취합 → 오너 요약 + `_owner/dashboard.html` 버전 갱신** |
 
 ## 호출 방법
 
@@ -30,6 +31,16 @@
              → GO / FIX / STOP
 ```
 
+## 보고 체계 (2-레이어)
+```
+오너(총괄)
+  ↑ 종합 요약 + dashboard.html
+ 부대표 kbeauty-deputy  ← 8팀 원장 취합
+  ↑ 발견→권고→리스크→다음액션→KPI (각 팀 1p)
+ 8팀 kbeauty-finance/design/cx/dev/strategy/sales/legal/marketing
+```
+진척·개선 추적: [`_owner/`](../../_owner/README.md) 코크핏(대시보드·원장·스코어카드).
+
 ## 다음 단계 후보
 - [ ] `/expert-review` 스킬화(개발팀 책임) — 반복 검수를 1커맨드로.
-- [ ] 8팀 병렬 검수 워크플로 1회 실행 → 오너 리포트.
+- [ ] 8팀 병렬 검수 워크플로 1회 실행 → 부대표 취합 → 오너 리포트.

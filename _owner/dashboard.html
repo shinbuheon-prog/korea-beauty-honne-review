@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오너 코크핏 · K-Beauty 속마음 리뷰</title>
+<style>
+  :root{
+    --mint:#0fb697;--mint-d:#089174;--mint-bg:#e8faf5;
+    --charcoal:#1a2a33;--ch-soft:#3d4f5c;--ch-light:#5d6e7c;
+    --gold:#c8941a;--gold-bg:#fdf5dc;--red:#c83838;--red-bg:#fceaea;
+    --gray:#f8fafb;--gray2:#eef1f3;--line:#d8dee2;
+    --shadow:0 4px 16px rgba(26,42,51,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans KR","Noto Sans JP",-apple-system,sans-serif;color:var(--charcoal);background:#eef1f3;line-height:1.6;font-feature-settings:"palt"}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px 60px}
+  /* sticky version header = 구글시트 고정행 */
+  header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#0a1418,var(--charcoal) 60%,var(--mint-d));color:#fff;box-shadow:var(--shadow)}
+  .top-inner{max-width:1040px;margin:0 auto;padding:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .top h1{font-size:19px;font-weight:800;letter-spacing:-.3px}
+  .top .sub{font-size:12px;opacity:.8;margin-top:2px}
+  .ver{margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.3px;backdrop-filter:blur(6px)}
+  .ver b{color:#ffe9a8}
+  /* tabs = 시트 */
+  nav.tabs{position:sticky;top:64px;z-index:19;background:#fff;border-bottom:2px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:0 16px;max-width:1040px;margin:0 auto}
+  .tab{flex:0 0 auto;padding:12px 15px;font-size:13px;font-weight:700;color:var(--ch-light);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+  .tab:hover{color:var(--charcoal)}
+  .tab.active{color:var(--mint-d);border-bottom-color:var(--mint)}
+  .tab .dot{font-size:10px;vertical-align:middle}
+  .panel{display:none;padding-top:24px}
+  .panel.active{display:block;animation:fade .2s}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  h2.pt{font-size:22px;font-weight:800;margin-bottom:4px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+  .role{font-size:12px;color:var(--ch-light);margin-bottom:18px}
+  .badge{display:inline-block;padding:4px 12px;border-radius:14px;font-size:12px;font-weight:800}
+  .b-green{background:var(--mint-bg);color:var(--mint-d)}
+  .b-yellow{background:var(--gold-bg);color:var(--gold)}
+  .b-red{background:var(--red-bg);color:var(--red)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .card{background:#fff;border-radius:14px;padding:18px;box-shadow:var(--shadow);border-left:5px solid var(--mint)}
+  .card.g{border-left-color:var(--gold)} .card.r{border-left-color:var(--red)}
+  .card .n{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+  .card .l{font-size:12px;color:var(--ch-light);margin-top:4px;font-weight:600}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:14px 0}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--gray2);vertical-align:top}
+  th{background:var(--charcoal);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:var(--gray)}
+  .sev{font-weight:800;font-size:11px;padding:2px 7px;border-radius:6px}
+  .p0{background:var(--red-bg);color:var(--red)} .p1{background:var(--gold-bg);color:var(--gold)} .p2{background:#e3f2fd;color:#1976d2} .mid{background:var(--gray2);color:var(--ch-soft)}
+  .ok{color:var(--mint-d);font-weight:800} .wait{color:var(--gold);font-weight:800} .todo{color:var(--ch-light)}
+  .grid8{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+  .tcell{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:13px}
+  .tcell .st{font-size:18px}
+  .tcell b{font-weight:800}
+  .tcell .mi{color:var(--ch-light);font-size:11.5px;margin-left:auto;text-align:right;max-width:55%}
+  ul.un{list-style:none;margin:10px 0;padding:0}
+  ul.un li{background:#fff;border-radius:9px;padding:10px 13px;margin-bottom:7px;box-shadow:var(--shadow);font-size:13px;border-left:3px solid var(--gold)}
+  ul.un li::before{content:"☐ ";color:var(--gold);font-weight:800}
+  .kpi{font-size:12.5px;color:var(--ch-soft);background:var(--gray);border-radius:9px;padding:11px 14px;margin-top:8px}
+  .sec-l{font-size:13px;font-weight:800;color:var(--ch-soft);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+  .risk{background:var(--red-bg);border-left:4px solid var(--red);border-radius:10px;padding:13px 16px;font-size:13px;margin:8px 0}
+  footer{margin-top:30px;padding:16px;font-size:11.5px;color:var(--ch-light);text-align:center;border-top:1px solid var(--line)}
+  @media(max-width:720px){.cards,.grid8{grid-template-columns:1fr}.tcell .mi{max-width:45%}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <h1>🧭 프로젝트 오너 코크핏</h1>
+      <div class="sub">K-Beauty 속마음 리뷰 · 8팀 전문가 검수 진척 — 부대표(COO) 취합</div>
+    </div>
+    <div class="ver">📌 <b>2026.06.17 · v1.0</b> &nbsp;|&nbsp; Round 1</div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-t="sum">📋 종합(부대표)</button>
+  <button class="tab" data-t="finance">💰 재무 <span class="dot">🟡</span></button>
+  <button class="tab" data-t="design">🎨 디자인 <span class="dot">🟡</span></button>
+  <button class="tab" data-t="cx">🤝 CS <span class="dot">🟢</span></button>
+  <button class="tab" data-t="dev">⚙️ 개발 <span class="dot">🟢</span></button>
+  <button class="tab" data-t="strategy">🎯 전략 <span class="dot">🟡</span></button>
+  <button class="tab" data-t="sales">📈 영업 <span class="dot">🟡</span></button>
+  <button class="tab" data-t="legal">⚖️ 법무 <span class="dot">🟡</span></button>
+  <button class="tab" data-t="marketing">📣 마케팅 <span class="dot">🟡</span></button>
+</nav>
+
+<div class="wrap">
+
+  <!-- 종합 -->
+  <section class="panel active" data-p="sum">
+    <h2 class="pt">📋 종합 보고 <span class="badge b-green">제출 차단 0</span></h2>
+    <div class="role">부대표(COO) 취합 · 데이터 원천: <code>_owner/teams/*.md</code> 원장</div>
+    <div class="risk" style="background:var(--mint-bg);border-left-color:var(--mint)"><b>판정</b> — P0·P1 100% 해소로 <b>외부 제출 차단 이슈 0</b>. 남은 것은 외부 전문가 검토 대기(법무)·운영단계 보강·데이터 회수(설문).</div>
+    <div class="cards">
+      <div class="card"><div class="n">5/5</div><div class="l">P0 제출차단·방어불가</div></div>
+      <div class="card g"><div class="n">5/5</div><div class="l">P1 신뢰 직격</div></div>
+      <div class="card r"><div class="n">8<span style="font-size:16px">/9</span></div><div class="l">P2 운영보강 (1 보류)</div></div>
+    </div>
+    <div class="sec-l">팀 신호등</div>
+    <div class="grid8">
+      <div class="tcell"><span class="st">🟢</span><b>CS</b><span class="mi">예약직전 신뢰요약(선택)</span></div>
+      <div class="tcell"><span class="st">🟢</span><b>개발</b><span class="mi">erd·workflow v1.4 전파</span></div>
+      <div class="tcell"><span class="st">🟡</span><b>재무</b><span class="mi">cac2_04 시간수치·1院 분자</span></div>
+      <div class="tcell"><span class="st">🟡</span><b>디자인</b><span class="mi">marketing 슬라이드 오버플로(기존)</span></div>
+      <div class="tcell"><span class="st">🟡</span><b>전략</b><span class="mi">핵심가설 1줄·확장서사</span></div>
+      <div class="tcell"><span class="st">🟡</span><b>영업</b><span class="mi">단가 레인지·1호 proof 훅</span></div>
+      <div class="tcell"><span class="st">🟡</span><b>법무</b><span class="mi">개인정보·의료광고 외부검토</span></div>
+      <div class="tcell"><span class="st">🟡</span><b>마케팅</b><span class="mi">나츠미 설문 N=50 회수</span></div>
+    </div>
+    <div class="sec-l">Top 리스크 3 (오너 주시)</div>
+    <div class="risk"><b>① 법무 외부검토 (高)</b> — 개인정보 한·일 이전·의료광고 배지 심의 여부. 설계는 운영계획서 §3-8·3-9 반영, 변호사 회신 전까지 「완료」 단정 금지.</div>
+    <div class="risk"><b>② 데이터 미회수 (中)</b> — 나츠미 설문 N=50 미회수로 monshin 고민정렬·후회율이 자체상정값. PoC 핵심가설 검증의 입력.</div>
+    <div class="risk"><b>③ 전략 핵심가설 미확정 (中)</b> — PoC가 증명할 단 하나의 가설이 1줄로 고정 안 됨 → 트리거 의미 약화.</div>
+    <div class="sec-l">다음 라운드 트리거</div>
+    <div class="kpi">법무 외부검토 회신 · 나츠미 설문 회수 · PDF/PPTX 배포본 생성 직전 → <b>"8팀 검수 Round 2"</b> fan-out → 각 팀 원장 갱신 → 부대표가 본 대시보드 버전 v2.0 갱신.</div>
+  </section>
+
+  <!-- 재무 -->
+  <section class="panel" data-p="finance">
+    <h2 class="pt">💰 재무팀 <span class="badge b-yellow">🟡 조치 중</span></h2>
+    <div class="role">CFO · <code>kbeauty-finance</code> · 투자·매출 근거·ROI·현금흐름·5수익원·J커브</div>
+    <div class="sec-l">Round 1 검수 이력</div>
+    <table><tr><th>발견</th><th>심각도</th><th>조치</th><th>상태</th></tr>
+      <tr><td>business_case 구 모델(¥200만/4배·광고60만) ↔ 마스터(¥100만/2배·송객성과보수) 모순</td><td><span class="sev p0">P0</span></td><td>디링크+폐기 배너</td><td class="ok">✅</td></tr>
+      <tr><td>J커브 Year3 자기모순(9.5억 vs 19억)</td><td><span class="sev p1">P1</span></td><td>19억(2억엔) 통일</td><td class="ok">✅</td></tr>
+      <tr><td>cac2_04 시간손실 비일관(150만 vs 24-36만時間)</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월</td></tr>
+      <tr><td>1院 유닛이코노미 월송객 공란 = ROI 분자 미정의</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월</td></tr>
+    </table>
+    <div class="sec-l">미해결</div>
+    <ul class="un"><li>cac2_04 §8 시간수치 통일(150만時間 기준)</li><li>cac2_04 §5.4 1院 월송객 가정치(📐) 또는 "PoC 실측 예정" 표기</li></ul>
+    <div class="kpi"><b>KPI</b> · ROI(중간≈2배·보수~1배·적극4배) · Payback(12월 +53만) · 번레이트(~5.5만/월) · 매출원 60/20/10/5/5만엔</div>
+  </section>
+
+  <!-- 디자인 -->
+  <section class="panel" data-p="design">
+    <h2 class="pt">🎨 디자인팀 <span class="badge b-yellow">🟡 조치 중</span></h2>
+    <div class="role">Design Lead · <code>kbeauty-design</code> · 가독성·시인성·정보 위계·오버플로</div>
+    <div class="sec-l">Round 1 검수 이력</div>
+    <table><tr><th>발견</th><th>심각도</th><th>조치</th><th>상태</th></tr>
+      <tr><td>partner_deck_jp 환산율 오기(約5万円≈350万ウォン)</td><td><span class="sev p0">P0</span></td><td>約37万円 정정</td><td class="ok">✅</td></tr>
+      <tr><td>통화·브랜딩 누수(KR ¥/円·JP 속마음)</td><td><span class="sev mid">—</span></td><td>교차검사 누수 0</td><td class="ok">✅</td></tr>
+      <tr><td>시장 슬라이드 5블록 경합(한화면1메시지)</td><td><span class="sev mid">中</span></td><td>분단 권고</td><td class="wait">🟡 부분</td></tr>
+      <tr><td>marketing_strategy 슬라이드 4(+155px)·6(+7px)</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월(기존)</td></tr>
+    </table>
+    <div class="sec-l">미해결</div>
+    <ul class="un"><li>marketing_strategy 슬라이드 4 AARRR 퍼널 레이아웃 리워크</li><li>제출 전 partner_deck 실렌더 오버플로 측정(<code>demo-integrity-check</code>·JP가 5-15% 김)</li></ul>
+    <div class="kpi"><b>KPI</b> · 오버플로(목표 0·기존 2) · 한화면1메시지 준수율 · 테마/통화/브랜딩 일관성</div>
+  </section>
+
+  <!-- CS -->
+  <section class="panel" data-p="cx">
+    <h2 class="pt">🤝 CS팀 <span class="badge b-green">🟢 거의 완료</span></h2>
+    <div class="role">CX Lead · <code>kbeauty-cx</code> · 사용성·LTV·퍼널·송객 후 대응</div>
+    <div class="sec-l">Round 1 검수 이력</div>
+    <table><tr><th>발견</th><th>심각도</th><th>조치</th><th>상태</th></tr>
+      <tr><td>퍼널 proc 단절(monshin→clinics→booking)</td><td><span class="sev p1">P1</span></td><td>2줄 패스스루+프리필 검증</td><td class="ok">✅</td></tr>
+      <tr><td>예약 동의 옵트인 미구현(同意ベース 하드코딩)</td><td><span class="sev p2">P2</span></td><td>동의 체크박스+실값 연동</td><td class="ok">✅</td></tr>
+      <tr><td>불만 비공개 클레임 경로 부재</td><td><span class="sev p2">P2</span></td><td>review_invite CS 직통</td><td class="ok">✅</td></tr>
+      <tr><td>예약 직전 신뢰 11항목 재노출 없음 / 재방문 고리</td><td><span class="sev mid">中</span></td><td>일부 보강</td><td class="wait">🟡 선택</td></tr>
+    </table>
+    <div class="sec-l">미해결</div>
+    <ul class="un"><li>booking STEP3 통증·대기·일본어대응 요약 재노출(선택)</li><li>review 투고 완료→monshin 재진입·소개 링크(재방문 LTV)</li></ul>
+    <div class="kpi"><b>KPI</b> · CVR(문진→예약 완주) · LTV · 재방문/소개율 · 이탈 지점</div>
+  </section>
+
+  <!-- 개발 -->
+  <section class="panel" data-p="dev">
+    <h2 class="pt">⚙️ 개발팀 <span class="badge b-green">🟢 거의 완료</span></h2>
+    <div class="role">Tech Lead · <code>kbeauty-dev</code> · 데모 무결성·AI 빈틈·스킬화</div>
+    <div class="sec-l">Round 1 검수 이력</div>
+    <table><tr><th>발견</th><th>심각도</th><th>조치</th><th>상태</th></tr>
+      <tr><td>AI 모델 표기 분열(tech_stack Haiku ↔ 실装 Sonnet 4.6)</td><td><span class="sev p1">P1</span></td><td>Sonnet 4.6 主·Haiku 폴백 통일</td><td class="ok">✅</td></tr>
+      <tr><td>framework 파일명 v1.3 ↔ 내용 v1.4</td><td><span class="sev p2">P2</span></td><td>v1.4 승격·changelog</td><td class="ok">✅</td></tr>
+      <tr><td>핵심 동선 AI 한계 미가시</td><td><span class="sev p2">P2</span></td><td>monshin AI 한계 노트</td><td class="ok">✅</td></tr>
+      <tr><td>반복 검수 미자동화</td><td><span class="sev p2">P2</span></td><td>검수 스킬 2종</td><td class="ok">✅</td></tr>
+      <tr><td>framework v1.4 待ち時間 분리 erd/workflow 미반영</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월</td></tr>
+    </table>
+    <div class="sec-l">미해결</div>
+    <ul class="un"><li>framework v1.4 待ち時間 2개념 → erd_v1.md·workflow_v1.md 전파</li></ul>
+    <div class="kpi"><b>KPI</b> · AI 자동화율(목표 90%) · 데모 무결성 · 검증 재현성(스킬화)</div>
+  </section>
+
+  <!-- 전략 -->
+  <section class="panel" data-p="strategy">
+    <h2 class="pt">🎯 전략기획팀 <span class="badge b-yellow">🟡 조치 중</span></h2>
+    <div class="role">Strategy Lead · <code>kbeauty-strategy</code> · PoC·5KPI·페이즈·확장 논리</div>
+    <div class="sec-l">Round 1 검수 이력</div>
+    <table><tr><th>발견</th><th>심각도</th><th>조치</th><th>상태</th></tr>
+      <tr><td>roadmap 푸터 「B 서비스부문」(현 C 창출부문)</td><td><span class="sev p0">P0</span></td><td>C 창출부문·cac2_application_C 정정</td><td class="ok">✅</td></tr>
+      <tr><td>5KPI 불일치(CVR 3% vs 4.3%)→트리거 측정불능</td><td><span class="sev p0">P0</span></td><td>canonical 5KPI+정지조건 동결</td><td class="ok">✅</td></tr>
+      <tr><td>PoC 핵심 가설 1줄 미정의</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월</td></tr>
+      <tr><td>확장 서사 분기(횡전개 vs 영역내 심화)</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월</td></tr>
+      <tr><td>execution_plan ¥200만(중간) 오라벨</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월</td></tr>
+    </table>
+    <div class="sec-l">미해결</div>
+    <ul class="un"><li>PoC 핵심 가설 1줄 확정·3문서 상단 고정</li><li>확장 서사 2단 통합(영역내 심화→타도메인 리스트 교체)</li><li>execution_plan "¥200만(중간)"→"(적극)" 정정</li></ul>
+    <div class="kpi"><b>KPI</b> · 5KPI 달성(계획정합이 현 마일스톤) · 트리거 충족 · W7(7/22) 일치율≥70%</div>
+  </section>
+
+  <!-- 영업 -->
+  <section class="panel" data-p="sales">
+    <h2 class="pt">📈 영업팀 <span class="badge b-yellow">🟡 조치 중</span></h2>
+    <div class="role">Sales Lead · <code>kbeauty-sales</code> · 클리닉 파트너십·B2B·매출 극대화</div>
+    <div class="sec-l">Round 1 검수 이력</div>
+    <table><tr><th>발견</th><th>심각도</th><th>조치</th><th>상태</th></tr>
+      <tr><td>표지↔slide2 시장수치 충돌(50만 vs 60만, KR/JP)</td><td><span class="sev p0">P0</span></td><td>「일본전체 60만의 83%」 정합</td><td class="ok">✅</td></tr>
+      <tr><td>draft 워터마크 13장(미완성 인상)</td><td><span class="sev p1">P1</span></td><td>「v1.1」(법무 caveat 존속)</td><td class="ok">✅</td></tr>
+      <tr><td>성과보수 단가 레인지 부재→ROI 계산 불가</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월</td></tr>
+      <tr><td>1호 CPA proof 미끼 약함 / slide5 군더더기</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 이월</td></tr>
+    </table>
+    <div class="sec-l">미해결</div>
+    <ul class="un"><li>성과보수 단가 레인지(내원 1건당 X) 명기→ARPA 산정</li><li>slide13 「파운딩 1기=CPA 1호 proof 공동제작」 훅</li><li>slide5 부록 분리(코어 흐름만)</li></ul>
+    <div class="kpi"><b>KPI</b> · 파운딩 3-5곳 · 콜드미팅→파일럿 전환율 · ARPA · 타깃(강남·청담·압구정·명동)</div>
+  </section>
+
+  <!-- 법무 -->
+  <section class="panel" data-p="legal">
+    <h2 class="pt">⚖️ 법무팀 <span class="badge b-yellow">🟡 외부검토 대기</span></h2>
+    <div class="role">Legal Lead · <code>kbeauty-legal</code> · 유치사업자 등록·의료광고·개인정보·중립성 · <b>확정 판단은 외부 전문가 필수</b></div>
+    <div class="sec-l">Round 1 검수 이력</div>
+    <table><tr><th>발견</th><th>심각도</th><th>조치</th><th>상태</th></tr>
+      <tr><td>「리스크 해소/검증 완료」 과포장</td><td><span class="sev p0">P0</span></td><td>「선제 대응+외부검토 진행」 톤다운</td><td class="ok">✅</td></tr>
+      <tr><td>개인정보·민감정보 동의 구조 0% 설계</td><td><span class="sev p0">高</span></td><td>운영계획서 §3-8 신설</td><td class="ok">✅ 설계</td></tr>
+      <tr><td>의료광고법/심의 축 미검토</td><td><span class="sev p0">高</span></td><td>운영계획서 §3-9 신설</td><td class="ok">✅ 설계</td></tr>
+      <tr><td>송객 성과보수 유인·알선 회색지대</td><td><span class="sev p1">中高</span></td><td>"등록≠과금 적법성" 명문화</td><td class="wait">🟡 외부</td></tr>
+    </table>
+    <div class="sec-l">미해결 (외부 의존)</div>
+    <ul class="un"><li>개인정보 한·일 전문가 검토 회신</li><li>의료법 변호사: 인증배지 게재=의료광고 심의 대상 여부</li><li>송객 과금 유인·알선 비저촉 범위 확정</li><li>중립성 감사 절차 명문화</li></ul>
+    <div class="kpi"><b>KPI</b> · 컴플라이언스(5축 중 중립성만 구조화→개인정보·의료광고 설계 추가) · 리스크 高2 진행중 · 미등록 리스크 0</div>
+  </section>
+
+  <!-- 마케팅 -->
+  <section class="panel" data-p="marketing">
+    <h2 class="pt">📣 마케팅팀 <span class="badge b-yellow">🟡 데이터 대기</span></h2>
+    <div class="role">Marketing Lead · <code>kbeauty-marketing</code> · SNS·리서치·니즈 리포팅·원체험·리뷰어 모집</div>
+    <div class="sec-l">Round 1 검수 이력</div>
+    <table><tr><th>발견</th><th>심각도</th><th>조치</th><th>상태</th></tr>
+      <tr><td>overview 히어로 유령 출처(일본 미용외과학회)</td><td><span class="sev p1">P1</span></td><td>「외부·㈜FoR/Medimee N=100」(70% 불변)</td><td class="ok">✅</td></tr>
+      <tr><td>recruit 히어로 원체험 훅 없음</td><td><span class="sev p2">P2</span></td><td>「한 사람의 후회」 훅 이식</td><td class="ok">✅</td></tr>
+      <tr><td>90% vs 70% 프레이밍 혼선</td><td><span class="sev mid">中</span></td><td>출처 정정으로 부분</td><td class="wait">🟡 부분</td></tr>
+      <tr><td>survey N=0 미회수→자체설계값 미검증</td><td><span class="sev mid">中</span></td><td>—</td><td class="todo">⬜ 외부대기</td></tr>
+    </table>
+    <div class="sec-l">미해결 (외부 의존)</div>
+    <ul class="un"><li>나츠미 설문(N=50) 회수→monshin 고민정렬·후회율 실측</li><li>히어로 KPI 90%→70% 2단 구조 재카피</li><li>recruit 카피에 중립성 보증(순위 미판매) 1줄</li></ul>
+    <div class="kpi"><b>KPI</b> · 리치·리드·리뷰어 수(목표 15) · 니즈 적중률(자체설계 vs 실발화)</div>
+  </section>
+
+  <footer>
+    데이터 원천: <code>_owner/teams/*.md</code> 원장 · 부대표(<code>kbeauty-deputy</code>)가 취합·버전 갱신 · 상세 종합: <code>_handoff/strategy/2026-06-17_owner_review_synthesis.md</code><br>
+    버전 규칙: 같은 라운드 수정=마이너(v1.0→v1.1) · 새 라운드=메이저(v1.0→v2.0)
+  </footer>
+</div>
+
+<script>
+  const tabs=document.getElementById('tabs');
+  tabs.addEventListener('click',e=>{
+    const b=e.target.closest('.tab'); if(!b)return;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelector('.panel[data-p="'+b.dataset.t+'"]').classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+</script>
+</body>
+</html>

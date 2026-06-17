@@ -37,11 +37,23 @@
 
 ---
 
+## 보기 방식 (2-레이어)
+- **🖥 시각 대시보드**: [`dashboard.html`](dashboard.html) — **시트형 탭(종합+8팀) + 상단 sticky 버전 배지**(2026.06.17·v1.0). 구글시트 "시트별+고정행" UX를 단일 HTML로(브라우저/preview로 열람). **부대표(`kbeauty-deputy`)가 원장을 취합해 종합 탭·버전 갱신**.
+- **📝 원장(데이터 원천)**: `teams/*.md` — 에이전트가 쓰고 git diff가 깔끔한 텍스트 진실. HTML은 이 원장의 렌더 뷰.
+
 ## 폴더 구조
 ```
 _owner/
-  README.md              ← (이 파일) 오너 대시보드
+  README.md              ← (이 파일) 오너 대시보드 안내
+  dashboard.html         ← 🖥 시트형 탭 + 버전 배지 (부대표 취합 뷰)
   SCORECARD.md           ← 라운드 간 신호등 추이
-  teams/<팀>.md          ← 팀별 원장(발견→조치→상태 누적)
+  teams/<팀>.md          ← 팀별 원장(발견→조치→상태 누적·데이터 원천)
   reviews/<날짜>_round-N.md ← 라운드 스냅샷
 ```
+
+## 갱신 흐름 (부대표 롤)
+```
+8팀 kbeauty-* fan-out → 각 팀 teams/<팀>.md 원장 갱신
+  → 부대표 kbeauty-deputy 취합 → dashboard.html 버전 갱신(v1.0→v1.1/v2.0) + 오너 종합 보고
+```
+버전: 같은 라운드 수정=마이너(v1.0→v1.1) · 새 라운드=메이저(v1.0→v2.0).
