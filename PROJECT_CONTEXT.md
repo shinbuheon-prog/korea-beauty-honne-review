@@ -45,6 +45,8 @@
 - **L3 응모서**: 다국적 TAM·라이선스/신디케이션·J커브·원체험(§0) 반영.
 - **L4 상세**: cac2_04(2층 ROI)·05(다국적·인덱스 해자)·06(다국적 행)·BM차별화(J커브·다국적) 정합.
 - **L5 파트너덱 KR/JP (재설계)**: **클리닉 코어 중심으로 정리** — 트래블이지 벤치마킹·성장비전 슬라이드 삭제, 로드맵&운영주체 → **「안심하고 맡길 수 있는 이유」(운영주체 신뢰 + 외국인환자 유치사업자 등록=법적 리스크 검증)** 전환, 코어 흐름이 **제안+제공·비용·기대효과(투자 가치)**로 수렴. 원체험·다국적 시너지 반영. **15→13슬라이드**(§번호·snum·아젠다 정합). 표지 2026-06-17 스탬프.
+- **전 서류 정합 감사(2026-06-17)**: 구수치(22-28·1,700억·187億·43.7%·구 ROI 모델·¥1,500-3,000만 트랙) 잔재 0 / KR 본음 잔재 0. README 현행화(다국적·ROI 약2배·J커브 10억엔·원화). 응모서 §6·파트너덱 시장 43.7%→다국적 정정.
+- **L6 부속 viz(marketing_strategy_jp·roadmap_vision_jp)**: 구 시장수치(8-12만→약50만 / ¥120-180억→¥450억) 사실 정정. roadmap은 **「적극(상한) 비전」으로 일관 정렬**(¥200万/ROI4배=적극, 상단 배너로 마스터 추천 중간 ¥100万/약2배 명시). marketing PoC KPI는 중간 ¥100万/약2배로 정렬.
 - **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `cc566ad` 파트너덱 재설계).
 
 ## 4. 열린 이슈
@@ -68,3 +70,33 @@
 2. 수치·메시지 변경 시 **§2 정합 규칙**의 모든 레이어에 동기화(누락 점검: 다국적·통화·J커브·5수익원·속마음/本音).
 3. 검증: 브라우저 preview_eval로 텍스트·오버플로 확인(스크린샷 타임아웃 시 DOM 측정).
 4. 작업 종료 시 이 파일의 §3 현황·§4 이슈·§5 태스크 갱신.
+
+---
+
+## 7. 시스템 아키텍처 & 동작 데모 UI/UX 가이드 (컨텍스트)
+
+### 7.1 아키텍처 스택 (설계 마스터 = 루트 4개 .md)
+- **확정 스택**: **Next.js 14(App Router) + Vercel + Supabase(Postgres·Auth·Storage) + AWS Bedrock(Claude Haiku) + GitHub Actions** (`tech_stack_decision.md`).
+  - 선정 근거: 클메=AWS 프리미어「자기 회사 표준(winner⑦)」·Server Components로 Bedrock 키 노출 0·한일 동시처리 강함·라이선스費 최소(진정성). **현재 Tier3 무비용**(Bedrock 호출 비활성, Phase 2 예산 승인 후 운영).
+- **도메인 프레임워크**: `framework_v1.md` — **본음 5단계**(⭐검증本音~⭐PR확정) 운영정의 + **11항목 자동추출**(待機場所質 포함) + 등급별 판별 시그널. 라벨링셋 N=50(P1)→N=200(P3)이 정답 기준.
+- **데이터 모델**: `erd_v1.md`(Mermaid v1.3) — 핵심 테이블 + v1.3 신규 `wait_environments`(대기장소 질)·`hashigo_sessions`(여행자 순례), `reviews` 확장.
+- **워크플로**: `workflow_v1.md`(Mermaid) — 레뷰어 온보딩→투고→**AI v1 1차→큐레이터 IAA≥80% 더블체크→공개**(「90% 자동·10% 큐레이터 介입」), 큐레이터 캘리브레이션(W5-10), 순례 세션 추적, 클리닉 마스터 待ち時間 자동갱신.
+- **데이터 흐름 한 줄**: framework(판정 정의) → workflow(AI→큐레이터 검증 파이프) → erd(검증결과·11항목·대기환경 적재) → 데모 UI(문진→추천→예약→리뷰초대).
+
+### 7.2 동작 데모 페이지 맵 (demo/ 27 HTML · API 0·무비용)
+- **유저 동선(핵심)**: `monshin_jp`(고민 문진·7고민) → `clinics_jp`(AI 추천) → `booking_jp`(예약·채널 언어별·부부동반) → `review_invite_jp`(시술후 리뷰 자동초대). 진입 허브 `index.html`(고민·시술명 이중 진입).
+- **운영/검증 viz**: `heatmap_jp`(통증·대기 히트맵)·`planner_jp`(순례 플래너)·`monshin_insights_jp`(문진 인사이트).
+- **큐레이터**: `curator_jp`·`curator_n15_jp`·`curator_guide_jp`·`curator_program_jp`·`receipt_proof_jp`(영수증 출자 증명).
+- **제안/응모 덱**: `overview_kr`(사업개요 마스터)·`partner_deck_kr`/`partner_deck_jp`·`business_case_jp`·`ai_contest_infographic_jp`.
+- **내부·관계자 viz(L6)**: `marketing_strategy_jp`·`roadmap_vision_jp`·`execution_plan_jp`·`features_update_jp`·`mtg_briefing_jp`·`recruit_jp`·`survey_jp`.
+- **초기판**: `v1_jp`·`v1_en`(i18n 데모).
+
+### 7.3 디자인 시스템 / UI·UX 규칙
+- **테마(공통 CSS 변수)**: `--mint #0fb697`(브랜드) × `--charcoal #1a2a33`(본문) × `--gold #c8941a`(강조) + red/blue 보조. `font-feature-settings:"palt"`, Noto Sans JP/KR.
+- **2종 레이아웃**:
+  - **슬라이드형**(`.slide` 고정 **1280×720**·`@media print @page`) = 덱/인포그래픽 7종(partner_deck·marketing_strategy·ai_contest_infographic 등). → **오버플로 필수 검증**.
+  - **스크롤형**(`.container`/`.hero`·max-width 1080/820) = overview_kr·roadmap_vision 등 1-pager. → 세로 오버플로 개념 없음(per-element 측정).
+- **통화 표기**: KR판=**원화 우선**+엔화「N만엔」(¥기호 금지) / JP판=¥. 환산 1엔≈9.5원. 시장규모=한국 원화. (→ [[kbeauty-currency-version-strategy]])
+- **브랜딩**: KR=**속마음** / JP=**本音(ホンネ)** (한 문서 내 혼용 금지).
+- **검증 루틴**(preview_eval): `fetch(url+'?v='+Date.now())` 캐시버스팅 → 슬라이드형은 `scrollHeight>clientHeight+2 || scrollWidth>clientWidth+2`로 오버플로, 스크롤형은 마지막 자식 `getBoundingClientRect()` per-element. 스크린샷 렌더러 타임아웃 잦음 → DOM 측정 우선.
+- **알려진 미해결 UI**: `marketing_strategy_jp` 슬라이드 4(AARRR 퍼널, 세로 +155px)·6(+7px) 기존 오버플로 — 오늘 정합작업 무관, 레이아웃 리워크 필요(L6 부속, 후순위).
