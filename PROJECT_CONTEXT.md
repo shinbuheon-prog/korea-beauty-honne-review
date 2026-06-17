@@ -48,7 +48,11 @@
 - **전 서류 정합 감사(2026-06-17)**: 구수치(22-28·1,700억·187億·43.7%·구 ROI 모델·¥1,500-3,000만 트랙) 잔재 0 / KR 본음 잔재 0. README 현행화(다국적·ROI 약2배·J커브 10억엔·원화). 응모서 §6·파트너덱 시장 43.7%→다국적 정정.
 - **L6 부속 viz(marketing_strategy_jp·roadmap_vision_jp)**: 구 시장수치(8-12만→약50만 / ¥120-180억→¥450억) 사실 정정. roadmap은 **「적극(상한) 비전」으로 일관 정렬**(¥200万/ROI4배=적극, 상단 배너로 마스터 추천 중간 ¥100万/약2배 명시). marketing PoC KPI는 중간 ¥100万/약2배로 정렬.
 - **8팀 전문가 검수(2026-06-17)**: `.claude/agents/` 8종 서브에이전트 + 운영모델([`_handoff/strategy/2026-06-17_expert_team_operating_model.md`]). 병렬 검수 → 오너 종합([`_handoff/strategy/2026-06-17_owner_review_synthesis.md`]). **P0 5건 수정 완료**: ①roadmap B부문→C부문 ②business_case_jp 디링크+폐기배너(구 BM 광고판매·200만/4배 ↔ 마스터 송객성과보수·100만/2배) ③5KPI 동결+정지조건(응모서) ④파트너덱 표지 50/60만 분모정합·JP 환산오기 ⑤법무 「해소/검증완료」→「선제 대응+외부검토 진행」. P1/P2는 미착수.
-- **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `cc566ad` 파트너덱 재설계).
+- **8팀 검수 P1·P2 수정 완료(2026-06-17)**:
+  - **P1(신뢰 직격)**: 유령 출처(㈜FoR/Medimee)·J커브 Year3(19억/2억엔)·AI 모델 표기(**Sonnet 4.6 主·Haiku 폴백** 전 레이어)·퍼널 proc 패스스루(monshin→clinics→booking 프리필 검증)·파트너덱 워터마크(초안 v0.1→v1.1).
+  - **P2**: framework **v1.4 승격**(待ち時間 2개념 분리)·응모서 데모수 15+ 통일 / 운영계획서 **§3-8 개인정보·§3-9 의료광고 컴플라이언스** 신설 / booking **동의 옵트인 UI**(同意ベース 하드코딩 제거) / review_invite **불만 비공개 CS 패스트레인** / recruit **원체험 훅** / monshin **AI 한계 가시화** / 스킬화 **demo-integrity-check·spec-consistency-audit**.
+  - **P2 #1 business_case_jp 전면 재작성 = 보류**(P0 폐기 배너+디링크로 리스크 무력화, 권위본=overview 비즈니스 케이스. 재작성은 중복이라 명시 요청 시만).
+- **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `a85c122`).
 
 ## 4. 열린 이슈
 
