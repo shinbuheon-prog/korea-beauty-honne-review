@@ -70,7 +70,7 @@ erDiagram
         timestamptz visited_at "v1.3 NEW: 曜日/時間/季節 分析軸"
         int grade "1-5"
         text grade_label
-        jsonb items_jsonb "11項目 (v1.3, 待機場所質 含む)"
+        jsonb items_jsonb "11項目 (v1.4). 待ち時間=受付〜施術開始(区間enum: under_30/30_60/60_120/over_120, 任意)・トータル所要時間は非収集(1日プランナ派生)"
         jsonb signals_jsonb "P1-1出力"
         int filled_count "0-11 (v1.3)"
         numeric confidence "0-1"
@@ -233,6 +233,7 @@ LIMIT 10;
 | `visited_at` | timestamptz | v1.3: 曜日·時間帯·季節 분석축 (이전엔 `posted_at` 만) |
 
 `items_jsonb` 의 schema: 10 → 11 항목 (待機場所質 추가).
+> **v1.4**: 待ち時間은 **区間 enum**(任意: `under_30`/`30_60`/`60_120`/`over_120`)으로 저장 — 苦痛総合 산출 시 **구간 중앙값(15/45/90/150분) 매핑**. **トータル所要時間은 reviews 미저장**(1日プランナ가 待ち時間+施術추정+이동으로 파생 산출).
 `filled_count` 의 range: 0-10 → 0-11.
 
 ### 3.3 영향 받는 다른 명세서

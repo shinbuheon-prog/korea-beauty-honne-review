@@ -227,7 +227,7 @@ flowchart TD
     R[新 レビュー 公開] --> S[scheduled job<br>1 日 1 回 02:00 KST]
     S --> Q1[クリニック 単位 集計]
 
-    Q1 --> Q1A[平均 待ち時間<br>= AVG items_jsonb.items.wait_time.value.total_minutes]
+    Q1 --> Q1A[平均 待ち時間<br>= AVG 区間中央値マッピング items.wait_time.band<br>※v1.4: 区間enum→中央値 15/45/90/150 変換後に平均]
     Q1 --> Q1B[待機場所質 分布<br>L1 : L2 : L3 比率]
     Q1 --> Q1C[平均 等級<br>= AVG reviews.grade WHERE grade ≥ 3]
     Q1 --> Q1D[曜日·時間帯 ヒートマップ<br>= COUNT GROUP BY EXTRACT day, hour]

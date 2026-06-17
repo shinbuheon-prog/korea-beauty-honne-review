@@ -255,6 +255,7 @@ function renderConfirm(){
     <div class="crow"><span class="k">施術</span><span class="v">${state.proc}</span></div>
     <div class="crow"><span class="k">お名前</span><span class="v">${state.name}</span></div>
     <div class="crow"><span class="k">日本語相談</span><span class="v">${state.jp?"希望する":"不要"}</span></div>
+    ${state.jp && /アプリ|翻訳|なし|無/.test(clinic.jp||"")?`<div class="crow" style="background:#fceaea"><span class="k">⚠️ 注意</span><span class="v">このクリニックの日本語対応は「${clinic.jp}」です。通訳同行・事前確認をおすすめします</span></div>`:""}
     ${state.couple?`<div class="crow"><span class="k">👫 同伴予約</span><span class="v">あり（ご夫婦・カップル）${state.coupleProc?` ／ 同伴者: ${state.coupleProc}`:""}</span></div>`:""}
     <label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:12px;background:#e8faf5;border-radius:10px;font-size:12.5px;line-height:1.55;cursor:pointer">
       <input type="checkbox" id="consent-invite" ${state.consent?"checked":""} onchange="state.consent=this.checked;upd();" style="margin-top:2px;flex-shrink:0">
