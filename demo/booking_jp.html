@@ -130,6 +130,12 @@ footer{text-align:center;font-size:10px;color:var(--charcoal-300);padding:20px 1
     <input type="text" id="f-contact" placeholder="例: hanako@example.com">
     <div class="label">🗣️ 日本語サポート</div>
     <label class="check-opt"><input type="checkbox" id="f-jp" checked> 日本語での相談を希望する</label>
+    <div class="label">👫 同伴予約（任意）</div>
+    <label class="check-opt"><input type="checkbox" id="f-couple"> ご夫婦・カップルで一緒に予約する <span style="font-size:11px;color:var(--charcoal-300)">（男性の施術も相談可）</span></label>
+    <div id="couple-extra" style="display:none;margin-top:8px">
+      <div class="label" style="font-size:12px">同伴者のご希望施術（任意）</div>
+      <select id="couple-proc"></select>
+    </div>
   </section>
 
   <!-- STEP 3 確認 -->
@@ -202,7 +208,7 @@ const cid=params.get("clinic");
 const clinic=CLINICS[cid]||CLINICS["c-002"];
 const presetProc=params.get("proc"); // 施術名プリフィル（任意）
 
-const state={step:1,date:null,slot:null,proc:null,name:"",contact:"",jp:true,resNo:null};
+const state={step:1,date:null,slot:null,proc:null,name:"",contact:"",jp:true,couple:false,coupleProc:"",resNo:null};
 
 // ヘッダー反映
 document.getElementById("c-name").textContent=clinic.name;
@@ -220,6 +226,9 @@ document.getElementById("slot-row").innerHTML=SLOTS.map(s=>`<button class="chip 
 // STEP2 施術
 document.getElementById("proc-sel").innerHTML='<option value="">選択してください</option>'+clinic.procs.map(p=>`<option value="${p}">${p}</option>`).join("");
 if(presetProc && clinic.procs.includes(presetProc)){ document.getElementById("proc-sel").value=presetProc; state.proc=presetProc; }
+document.getElementById("couple-proc").innerHTML='<option value="">相談して決める</option>'+clinic.procs.map(p=>`<option value="${p}">${p}</option>`).join("");
+document.getElementById("f-couple").onchange=e=>{state.couple=e.target.checked;document.getElementById("couple-extra").style.display=e.target.checked?"block":"none";};
+document.getElementById("couple-proc").onchange=e=>{state.coupleProc=e.target.value;};
 
 function pickDay(id,l){state.date=l;document.querySelectorAll('[data-day]').forEach(b=>b.classList.toggle('sel',b.dataset.day===id));upd();}
 function pickSlot(id,l){state.slot=l;document.querySelectorAll('[data-slot]').forEach(b=>b.classList.toggle('sel',b.dataset.slot===id));upd();}
@@ -245,7 +254,8 @@ function renderConfirm(){
     <div class="crow"><span class="k">日時</span><span class="v">${state.date} ${state.slot}</span></div>
     <div class="crow"><span class="k">施術</span><span class="v">${state.proc}</span></div>
     <div class="crow"><span class="k">お名前</span><span class="v">${state.name}</span></div>
-    <div class="crow"><span class="k">日本語相談</span><span class="v">${state.jp?"希望する":"不要"}</span></div>`;
+    <div class="crow"><span class="k">日本語相談</span><span class="v">${state.jp?"希望する":"不要"}</span></div>
+    ${state.couple?`<div class="crow"><span class="k">👫 同伴予約</span><span class="v">あり（ご夫婦・カップル）${state.coupleProc?` ／ 同伴者: ${state.coupleProc}`:""}</span></div>`:""}`;
 }
 function next(){if(!canGo())return;if(state.step<3){show(state.step+1);}else{confirmBooking();}}
 function prev(){if(state.step>1)show(state.step-1);}
@@ -254,7 +264,7 @@ function confirmBooking(){
   // 予約番号（モック）
   const n="KB-"+Math.floor(100000+Math.random()*900000);
   state.resNo=n;
-  const record={timestamp:new Date().toISOString(),clinic_id:cid||"c-002",clinic:clinic.name,honne:clinic.honne,date:state.date,slot:state.slot,proc:state.proc,name:state.name,contact:state.contact,jp_support:state.jp,res_no:n};
+  const record={timestamp:new Date().toISOString(),clinic_id:cid||"c-002",clinic:clinic.name,honne:clinic.honne,date:state.date,slot:state.slot,proc:state.proc,name:state.name,contact:state.contact,jp_support:state.jp,couple:state.couple,couple_proc:state.coupleProc,res_no:n};
   try{const s=JSON.parse(localStorage.getItem("booking_submissions")||"[]");s.push(record);localStorage.setItem("booking_submissions",JSON.stringify(s));}catch(_){}
   const GAS=window.KBEAUTY_GAS_URL||"";
   if(GAS){fetch(GAS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"booking",payload:record})}).catch(()=>{});}
