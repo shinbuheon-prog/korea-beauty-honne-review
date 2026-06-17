@@ -39,7 +39,7 @@
   ↑ 발견→권고→리스크→다음액션→KPI (각 팀 1p)
  8팀 kbeauty-finance/design/cx/dev/strategy/sales/legal/marketing
 ```
-진척·개선 추적: [`_owner/`](../../_owner/README.md) 코크핏(대시보드·원장·스코어카드).
+진척·개선 추적: [`_owner/`](../../_owner/README.md) 대시보드(대시보드·원장·스코어카드).
 
 ## 다음 단계 후보
 - [ ] `/expert-review` 스킬화(개발팀 책임) — 반복 검수를 1커맨드로.
