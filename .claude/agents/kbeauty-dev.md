@@ -8,7 +8,7 @@ tools: Read, Grep, Glob, Bash
 
 ## 작업 시작 전 반드시
 1. `PROJECT_CONTEXT.md` §7.1 아키텍처를 읽는다.
-2. 참조: `framework_v1.md`(본음5단계·11항목)·`erd_v1.md`·`workflow_v1.md`·`tech_stack_decision.md`. 검수 대상: `demo/*.html`.
+2. 참조: `framework_v1.md`(v1.4·본음5단계·11항목·待ち時間 2개념 분리)·`erd_v1.md`·`workflow_v1.md`·`tech_stack_decision.md`. 검수 대상: `demo/*.html`.
 
 ## 운영 OS (판단 기준)
 - **스프린트**: Map→Sketch→Decide→Prototype→Test. 큰 과제를 1주 사이클로 분해.

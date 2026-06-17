@@ -255,7 +255,11 @@ function renderConfirm(){
     <div class="crow"><span class="k">施術</span><span class="v">${state.proc}</span></div>
     <div class="crow"><span class="k">お名前</span><span class="v">${state.name}</span></div>
     <div class="crow"><span class="k">日本語相談</span><span class="v">${state.jp?"希望する":"不要"}</span></div>
-    ${state.couple?`<div class="crow"><span class="k">👫 同伴予約</span><span class="v">あり（ご夫婦・カップル）${state.coupleProc?` ／ 同伴者: ${state.coupleProc}`:""}</span></div>`:""}`;
+    ${state.couple?`<div class="crow"><span class="k">👫 同伴予約</span><span class="v">あり（ご夫婦・カップル）${state.coupleProc?` ／ 同伴者: ${state.coupleProc}`:""}</span></div>`:""}
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:12px;background:#e8faf5;border-radius:10px;font-size:12.5px;line-height:1.55;cursor:pointer">
+      <input type="checkbox" id="consent-invite" ${state.consent?"checked":""} onchange="state.consent=this.checked;upd();" style="margin-top:2px;flex-shrink:0">
+      <span>施術後の<b>検証レビュー依頼</b>をメール／LINE で受け取ることに同意します（<b>任意・オプトイン</b>）。同意いただいた場合のみ送信し、いつでも配信停止できます。</span>
+    </label>`;
 }
 function next(){if(!canGo())return;if(state.step<3){show(state.step+1);}else{confirmBooking();}}
 function prev(){if(state.step>1)show(state.step-1);}
@@ -269,9 +273,9 @@ function confirmBooking(){
   const GAS=window.KBEAUTY_GAS_URL||"";
   if(GAS){fetch(GAS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"booking",payload:record})}).catch(()=>{});}
   // 施術後レビュー自動招待（モック：施術予定+3hにトリガー想定）。Phase2でGAS時間トリガー送信
-  const invite={res_no:n,clinic_id:cid||"c-002",clinic:clinic.name,proc:state.proc,scheduled_at:`${state.date} ${state.slot}`,invite_after_h:3,status:"scheduled",channel:"email/LINE(同意ベース)",ts:new Date().toISOString()};
+  const invite={res_no:n,clinic_id:cid||"c-002",clinic:clinic.name,proc:state.proc,scheduled_at:`${state.date} ${state.slot}`,invite_after_h:3,status:state.consent?"scheduled":"opt_out",consent:!!state.consent,channel:state.consent?"email/LINE(オプトイン取得済)":"オプトインなし（自動送信せず）",ts:new Date().toISOString()};
   try{const q=JSON.parse(localStorage.getItem("review_invites")||"[]");q.push(invite);localStorage.setItem("review_invites",JSON.stringify(q));}catch(_){}
-  if(GAS){fetch(GAS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"review_invite",payload:invite})}).catch(()=>{});}
+  if(GAS&&state.consent){fetch(GAS,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"review_invite",payload:invite})}).catch(()=>{});}
   try{document.getElementById("invite-link").href=`review_invite_jp.html?res=${encodeURIComponent(n)}&clinic=${encodeURIComponent(cid||"c-002")}&cn=${encodeURIComponent(clinic.name)}`;}catch(_){}
   // 完了画面
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
