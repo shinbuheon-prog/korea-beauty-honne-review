@@ -54,7 +54,10 @@
   - **P2 #1 business_case_jp 전면 재작성 = 보류**(P0 폐기 배너+디링크로 리스크 무력화, 권위본=overview 비즈니스 케이스. 재작성은 중복이라 명시 요청 시만).
 - **오너 대시보드 신설(`_owner/`)**: 8팀 검수 진척·개선을 한 곳에서 추적. [README](_owner/README.md)(대시보드·신호등)·[SCORECARD](_owner/SCORECARD.md)(라운드 추이)·`teams/<팀>.md`(원장: 발견→조치→상태 누적)·`reviews/<날짜>_round-N.md`(스냅샷). 매 라운드 = `kbeauty-*` fan-out → 원장 갱신. Round 1(06-17) 기록 완료.
 - **부대표(COO) 롤 + 페르소나 2-모드 + 운영 매뉴얼(2026-06-17)**: `kbeauty-deputy`(부대표 서지원) 신설 — 8팀 원장 취합→오너 종합+대시보드 버전 갱신. 9개 에이전트에 **리더/실무자 페르소나 명부 + 2-모드(리더 코칭/실무자 산출) + CoT + Few-shot** 내장. 명칭 「코크핏→오너 대시보드」 변경. **운영 매뉴얼** [`_handoff/strategy/2026-06-17_team_operating_manual.md`](_handoff/strategy/2026-06-17_team_operating_manual.md)(조직도·페르소나 명부·**단축 지시문 사전**·라운드 SOP·버전규칙) + Google Docs 공유본. 단축 지시문: "검수 R{N}"·"{팀} 검수"·"{팀} 실무자 모드로 …"·"부대표 취합"·"대시보드 v{X} 갱신".
-- **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `157a79b`).
+- **8팀 검수 Round 2(2026-06-18) + P0·P1·中급 일괄 반영 완료**: 핵심가설 1줄 확정(overview·응모서 고정)·roadmap CVR 적극상한 정렬·법무 과포장 톤다운·설문 N=15 통일·cac2_04 시나리오 정렬·待ち時間 v1.4 erd/workflow 전파·파트너덱 단가레인지+1호proof·CS 미스매치 가드·**전 슬라이드 오버플로 0**(marketing slide4 155→0). 코크핏 v2.0(개발·디자인 🟢). 남은 🟡 2팀=외부대기.
+- **김앤장 법무 검토 의뢰 진행 중**: 의뢰서·패키지 작성 완료(`_handoff/legal/`), Google Docs 4종+PDF 2종. **오너가 Docs 공유권한·메일 발송 후 회신 대기** → 회신 시 Round 3.
+- **Round 3 트리거**: 김앤장 회신 / 나츠미 설문 N=15 회수(6/18~). 도착 시 「검수 R3 돌려」.
+- **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `ff027ad`).
 
 ## 4. 열린 이슈
 
@@ -68,6 +71,7 @@
 - 나머지 상세MD(adoption_insights·benchmark·review_invite_flow)는 운영·동선 문서 — 필요 시 보강.
 - 고도화 마무리 시점에 PPTX/PDF 일괄 재생성(명시 요청 시).
 - 나츠미 설문 결과 → 가중치·후회율 실측 반영.
+- **Round 3(외부 트리거 대기)**: ①김앤장 회신 → 쟁점별 적법/회색/위법 + 합법화 설계를 8팀 원장·문서에 반영 ②나츠미 설문 N=15 회수 → monshin 고민정렬·후회율 실측. 단축 지시문 「검수 R3 돌려」 → 「부대표 취합」.
 
 ---
 
