@@ -59,7 +59,7 @@
 ## 4. 열린 이슈
 
 - **산출물 동기화 보류**: PPTX(`_build_overview_pptx.py`)·PDF는 그간 변경 미반영(의도적·요청 시 일괄 재생성). 빌드: `_build_overview_pdf.ps1`(HTML→PDF) / `_build_overview_pptx.py`.
-- **3.5h 정보검색**은 자체상정(검증예정) — PoC 설문(나츠미 N=50)으로 검증 필요.
+- **3.5h 정보검색**은 자체상정(검증예정) — PoC 설문(나츠미, 목표 N=15·배포 약20)으로 검증 필요. ※라벨링 데이터셋 N=50(framework)과 혼동 금지 — 설문과 별개.
 - **나츠미 설문 데이터** 수집 시 monshin 가중치 훅(`survey_proc_weights`)에 주입.
 - 프리뷰 스크린샷 렌더러가 종종 타임아웃 → DOM 측정(preview_eval)으로 검증.
 
