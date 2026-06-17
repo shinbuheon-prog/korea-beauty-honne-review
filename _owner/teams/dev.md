@@ -18,5 +18,11 @@
 ## 미해결 (다음 라운드)
 - [ ] framework v1.4 待ち時間 2개념 분리 → `erd_v1.md`(reviews 필드)·`workflow_v1.md`(§5) 전파
 
+## Round 2 — 2026-06-18 (中→上 격상)
+- **framework v1.4 待ち時間 2개념(구간 enum) 미전파**: erd_v1.md(L73·235)·workflow_v1.md(L230 `total_minutes` 분단위 전제) → workflow 계산식이 구간 enum과 **모순**.
+- 권고(위치·문구): erd L73 주석 교체·L235 v1.4 줄 추가 / workflow L230 구간중앙값(15/45/90/150) 매핑 / spec-audit에 `total_minutes` 안티패턴 추가.
+- 유지✅: 모델 표기 Sonnet 4.6·AI 한계 노트·스킬 2종·데모 링크/파라미터 무결.
+- 상태: 🟡 (명세 정합 1건 — 전파 대기)
+
 ## KPI 워치
 - AI 자동화율(목표 90%) · 데모 무결성(링크/파라미터/오버플로) · 검증 재현성(스킬화)
