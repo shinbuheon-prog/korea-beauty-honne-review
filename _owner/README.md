@@ -1,0 +1,47 @@
+# 🧭 프로젝트 오너 코크핏 — K-Beauty 속마음 리뷰
+
+> 오너(응모자=총괄)가 **8팀 전문가 검수의 진척·개선사항을 한 곳에서** 보는 대시보드.
+> 갱신 방식: 매 검수 라운드 = `kbeauty-*` 서브에이전트 fan-out → 각 팀이 [`teams/`](teams/) 원장 갱신 → 본 대시보드·[`SCORECARD.md`](SCORECARD.md) 반영.
+> 설계 근거: [운영모델](../_handoff/strategy/2026-06-17_expert_team_operating_model.md) · 팀 정의: [.claude/agents](../.claude/agents/README.md) · 머신 컨텍스트: [PROJECT_CONTEXT](../PROJECT_CONTEXT.md)
+
+---
+
+## 현재 라운드: **Round 1** (2026-06-17) — 조치 완료
+
+### 한 눈에 (P0/P1/P2 진척)
+| 우선순위 | 정의 | 건수 | 진척 |
+|---------|------|------|------|
+| **P0** | 제출 차단·방어불가 | 5 | ✅ 5/5 완료 |
+| **P1** | 신뢰 직격 | 5 | ✅ 5/5 완료 |
+| **P2** | 운영 단계 개선 | 9 | ✅ 8 완료 · ⏸ 1 보류(business_case 재작성) |
+
+> **종합 판정**: P0·P1 해소로 **외부 제출 차단 이슈 0**. 남은 것은 외부검토 대기·운영단계 보강.
+
+### 팀별 상태 (신호등)
+| 팀 | 에이전트 | 상태 | 핵심 미해결 |
+|----|---------|------|------------|
+| 재무 | `kbeauty-finance` | 🟡 | cac2_04 시간수치 통일·1院 유닛이코노미 분자 |
+| 디자인 | `kbeauty-design` | 🟡 | marketing_strategy 슬라이드 4(+155px)·6 오버플로(기존) |
+| CS | `kbeauty-cx` | 🟢 | 예약직전 신뢰요약 블록(선택) |
+| 개발 | `kbeauty-dev` | 🟢 | framework v1.4 → erd/workflow 전파 |
+| 전략기획 | `kbeauty-strategy` | 🟡 | PoC 핵심가설 1줄·확장서사 일원화 |
+| 영업 | `kbeauty-sales` | 🟡 | 성과보수 단가 레인지·1호 proof 훅 |
+| 법무 | `kbeauty-legal` | 🟡 | 개인정보·의료광고 **외부 전문가 검토**(설계는 반영) |
+| 마케팅 | `kbeauty-marketing` | 🟡 | survey N=0 회수(나츠미 N=50) |
+
+🟢 거의 완료 · 🟡 조치 중/외부대기 · 🔴 착수 전
+
+### 다음 라운드 트리거
+- **Round 2 권장 시점**: 외부 전문가(법무) 검토 회신 / 나츠미 설문 회수 / PDF·PPTX 배포본 생성 직전.
+- 실행: 8팀 `subagent_type` fan-out → 각 팀 원장 갱신 → [SCORECARD](SCORECARD.md) 추이 업데이트.
+
+---
+
+## 폴더 구조
+```
+_owner/
+  README.md              ← (이 파일) 오너 대시보드
+  SCORECARD.md           ← 라운드 간 신호등 추이
+  teams/<팀>.md          ← 팀별 원장(발견→조치→상태 누적)
+  reviews/<날짜>_round-N.md ← 라운드 스냅샷
+```

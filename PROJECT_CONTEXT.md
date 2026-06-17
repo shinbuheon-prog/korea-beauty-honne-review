@@ -52,6 +52,7 @@
   - **P1(신뢰 직격)**: 유령 출처(㈜FoR/Medimee)·J커브 Year3(19억/2억엔)·AI 모델 표기(**Sonnet 4.6 主·Haiku 폴백** 전 레이어)·퍼널 proc 패스스루(monshin→clinics→booking 프리필 검증)·파트너덱 워터마크(초안 v0.1→v1.1).
   - **P2**: framework **v1.4 승격**(待ち時間 2개념 분리)·응모서 데모수 15+ 통일 / 운영계획서 **§3-8 개인정보·§3-9 의료광고 컴플라이언스** 신설 / booking **동의 옵트인 UI**(同意ベース 하드코딩 제거) / review_invite **불만 비공개 CS 패스트레인** / recruit **원체험 훅** / monshin **AI 한계 가시화** / 스킬화 **demo-integrity-check·spec-consistency-audit**.
   - **P2 #1 business_case_jp 전면 재작성 = 보류**(P0 폐기 배너+디링크로 리스크 무력화, 권위본=overview 비즈니스 케이스. 재작성은 중복이라 명시 요청 시만).
+- **오너 코크핏 신설(`_owner/`)**: 8팀 검수 진척·개선을 한 곳에서 추적. [README](_owner/README.md)(대시보드·신호등)·[SCORECARD](_owner/SCORECARD.md)(라운드 추이)·`teams/<팀>.md`(원장: 발견→조치→상태 누적)·`reviews/<날짜>_round-N.md`(스냅샷). 매 라운드 = `kbeauty-*` fan-out → 원장 갱신. Round 1(06-17) 기록 완료.
 - **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `a85c122`).
 
 ## 4. 열린 이슈
