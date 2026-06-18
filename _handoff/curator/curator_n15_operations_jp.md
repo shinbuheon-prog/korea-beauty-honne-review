@@ -5,7 +5,7 @@
 > **対象**: Phase 1 担当 (シン・ブホン), キュレーター候補, 後続 Phase 2 担当者
 > **依存ファイル**:
 > - `prompts/p1-3_labeling_guide.md` (라벨링 가이드 + 측정 시트 형식)
-> - `framework_v1.md` v1.3 (本音 5 段階 + 11 項目)
+> - `framework_v1.md` v1.4 (本音 5 段階 + 11 項目)
 > - `prompts/calibration_set_n10.json` + `calibration_v1_3_patch.json` + `calibration_v1_2_additions.json`
 > - `scripts/export_calibration_n15.py` (3 ファイル merge)
 > - `demo/curator_n15_jp.html` (実作業 UI)
@@ -91,7 +91,7 @@ W5 (6/25-7/1)        W6 (7/2-7/8)              W7 (7/9-7/15)
 **책임자**: 각 큐레이터 (自律)
 
 **期待 학습 양**:
-- framework v1.3 + p1-3 ガイド 読み込み: 약 2 시간
+- framework v1.4 + p1-3 ガイド 読み込み: 약 2 시간
 - N=15 中 사전 공개 3 件 (각 등급 1 件씩 샘플) 으로 練習 라벨링: 약 30 분
 - 의문점 list-up → 시ン에게 슬랙 質問
 
@@ -170,7 +170,7 @@ python scripts/w9_curator_iaa.py \
 
 | 차이 유형 | 대응 |
 |---|---|
-| 등급 차이가 ±2 이상 多数 | キュレーター 2 명에게 framework v1.3 재학습 1 시간 + 차이가 컸던 3 件에 대한 토론 (해답 비공유 / 시ン이 중재) → 재시도 |
+| 등급 차이가 ±2 이상 多数 | キュレーター 2 명에게 framework v1.4 재학습 1 시간 + 차이가 컸던 3 件에 대한 토론 (해답 비공유 / 시ン이 중재) → 재시도 |
 | 시그널 적용 차이 (예: P2 / N3 경계) | framework v1.3 の 시그널 정의를 v1.4 로 명확화 → 새 가이드 +N=15 재라벨링 |
 | 待機場所 L1/L2/L3 차이가 多数 | p1-2 の 키워드 룰을 v3 로 보강 (한국어 키워드 + 부정문 처리 강화) |
 | 11 項目 차이 큰 케이스가 多数 | 11 項目 추출 룰 (p1-2) の 「filled / not filled」 경계 명확화 |

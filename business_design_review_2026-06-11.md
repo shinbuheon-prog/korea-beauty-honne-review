@@ -1,7 +1,7 @@
 # 사업성 분석 & 전체 설계 구조 리뷰 — 2026-06-11
 
 > **목적**: 원점 복귀 리뷰. ① 사업성(수익 구조) 분석 ② 설계 구조의 허점 점검 ③ 트래블이지(KoreaTravelEasy) 벤치마킹 기반 **잠재 광고주(클리닉) 대상 프레젠테이션**의 전제 조건 정리.
-> **근거**: framework v1.3 / 설계문서 2종(clinic_detail_booking_uiux_guide, daily_planner_hashigo) / business_plan_5y / 데모 구현 현황 / koreatraveleasy.com / Forbes Korea 401822·401820.
+> **근거**: framework v1.4 / 설계문서 2종(clinic_detail_booking_uiux_guide, daily_planner_hashigo) / business_plan_5y / 데모 구현 현황 / koreatraveleasy.com / Forbes Korea 401822·401820.
 
 ---
 
