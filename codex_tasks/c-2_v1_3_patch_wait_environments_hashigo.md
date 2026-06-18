@@ -243,8 +243,8 @@ SELECT author_id, '2026-06-22', 3, 2, 120,
 SELECT
   c.name_ja,
   COUNT(r.id) AS review_count,
-  AVG((r.items_jsonb->'wait_time'->'value'->>'total_minutes')::int) AS avg_wait_min,
-  AVG((r.items_jsonb->'wait_time'->'value'->>'total_minutes')::int * wait_env_pain_score(we.quality_level)) AS avg_suffering
+  AVG((CASE r.items_jsonb->'wait_time'->'value'->>'band' WHEN 'under_30' THEN 15 WHEN '30_60' THEN 45 WHEN '60_120' THEN 90 WHEN 'over_120' THEN 150 END)) AS avg_wait_min,
+  AVG((CASE r.items_jsonb->'wait_time'->'value'->>'band' WHEN 'under_30' THEN 15 WHEN '30_60' THEN 45 WHEN '60_120' THEN 90 WHEN 'over_120' THEN 150 END) * wait_env_pain_score(we.quality_level)) AS avg_suffering
 FROM clinics c
 JOIN reviews r ON r.clinic_id = c.id AND r.status = 'published'
 LEFT JOIN wait_environments we ON we.id = r.wait_environment_id
@@ -274,7 +274,7 @@ SELECT
   c.name_ja,
   EXTRACT(DOW FROM r.visited_at) AS weekday,
   EXTRACT(HOUR FROM r.visited_at) AS hour,
-  AVG((r.items_jsonb->'wait_time'->'value'->>'total_minutes')::int) AS avg_wait
+  AVG((CASE r.items_jsonb->'wait_time'->'value'->>'band' WHEN 'under_30' THEN 15 WHEN '30_60' THEN 45 WHEN '60_120' THEN 90 WHEN 'over_120' THEN 150 END)) AS avg_wait
 FROM reviews r
 JOIN clinics c ON c.id = r.clinic_id
 WHERE r.visited_at IS NOT NULL

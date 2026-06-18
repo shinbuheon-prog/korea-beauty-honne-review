@@ -1,7 +1,7 @@
 # P1-2 11 항목 추출 AI v2 프롬프트 (v1.4 — 待ち時間 2개념 분리 반영)
 
 > **역할**: 리뷰 텍스트에서 **11 개** 구조화 필드 + **訪問日時 메타데이터** 를 추출
-> **기준 문서**: [framework_v1.md](../framework_v1.md) **v1.3** §3 11 항목 / §3.2 訪問日時 / §3.3 はしご
+> **기준 문서**: [framework_v1.md](../framework_v1.md) **v1.4** §3 11 항목 / §3.2 訪問日時 / §3.3 はしご
 > **호출 모델**: Claude Sonnet 4.6
 > **호출 순서**: P1-2 (추출) → P1-1 (진위 판별, eleven_items_filled 입력으로 활용) → 통합
 > **캐시 정책**: 시스템 프롬프트 전체 cache_control 마킹
@@ -65,7 +65,7 @@
 
 ### 10. wait_time (待ち時間) — v1.4: 受付〜施術開始 (체류 전체 아님)
 - **band**: 구간 enum `under_30` / `30_60` / `60_120` / `over_120` (任意). 苦痛総合 산출 시 중앙값 15/45/90/150분 매핑.
-- ※ `total_minutes`(분 단위)는 v1.3 legacy 표현. **トータル所要時間(受付〜退院)은 reviews 미저장** — 1日プランナ가 待ち時間+施術추정+이동으로 파생 산출. (아래 예시의 total_minutes는 legacy 참고)
+- ※ 待ち時間은 **band enum**(`under_30`/`30_60`/`60_120`/`over_120`/`unknown`)으로 추출(v1.4 — 정확한 「○分」 대신 구간 선택). `total_minutes`(분 단위)는 **v1.3 legacy → 사용 금지**. **トータル所要時間(受付〜退院)은 reviews 미저장** — 1日プランナ가 band 중앙값(15/45/90/150분)+施術추정+이동으로 파생 산출.
 - stage_comments: 자유 텍스트 (단계별 대기 묘사, 예: "카운슬링 후 1 시간 대기")
 - stages_mentioned: 배열 (다음 단계 중 언급된 것)
   - "reception" | "counseling" | "anesthesia" | "procedure" | "aftercare"
@@ -161,7 +161,7 @@ visited_at 의 weekday 계산 (0=月, 6=日) + 명시적 언급도 매치:
 ## 충실도 카운트 룰
 
 다음 조건을 만족하면 "filled" 처리:
-- 항목의 핵심 필드 (예: price.amount, pain.scale_1to5, wait_time.total_minutes) 가 null 이 아님
+- 항목의 핵심 필드 (예: price.amount, pain.scale_1to5, wait_time.band) 가 null 이 아님
 - comment 만 있고 정량 필드가 null 인 경우는 confidence ≥ 0.5 일 때 filled
 
 ## 출력 포맷 (JSON 만 출력)
@@ -177,7 +177,7 @@ visited_at 의 weekday 계산 (0=月, 6=日) + 명시적 언급도 매치:
     "recovery": { "value": { "days": <int> | null, "comment": "...", "downtime_described": <bool> }, "confidence": <0-1>, "raw_excerpt": "..." },
     "revisit_intent": { "value": { "value": "yes|no|undecided", "reason": "..." | null }, "confidence": <0-1>, "raw_excerpt": "..." },
     "caution": { "value": { "comment": "..." | null, "severity": "..." }, "confidence": <0-1>, "raw_excerpt": "..." },
-    "wait_time": { "value": { "total_minutes": <int> | null, "stage_comments": "...", "stages_mentioned": [...] }, "confidence": <0-1>, "raw_excerpt": "..." },
+    "wait_time": { "value": { "band": "under_30"|"30_60"|"60_120"|"over_120"|"unknown", "stage_comments": "...", "stages_mentioned": [...] }, "confidence": <0-1>, "raw_excerpt": "..." },
     "wait_environment": { "value": { "level": "L1"|"L2"|"L3"|"unknown", "description": "...", "confidence": <0-1> }, "confidence": <0-1>, "raw_excerpt": "..." }
   },
   "metadata": {
@@ -222,7 +222,7 @@ visited_at 의 weekday 계산 (0=月, 6=日) + 명시적 언급도 매치:
 - consultation: { duration_minutes: 30, doctor_name: "김 선생", pushy_sales: "none" }
 - japanese_support: { level: "interpreter" }
 - recovery: { days: 3, downtime_described: true }
-- wait_time: { total_minutes: 90, stages_mentioned: ["reception", "counseling", "procedure"] }
+- wait_time: { band: "60_120", stages_mentioned: ["reception", "counseling", "procedure"] }
 
 ### Case B: 부분 충실 (filled_count ≈ 3-4)
 
@@ -246,7 +246,7 @@ visited_at 의 weekday 계산 (0=月, 6=日) + 명시적 언급도 매치:
 ```
 
 **기대 출력 (요점)**:
-- wait_time.value.total_minutes: 180
+- wait_time.value.band: "over_120"
 - wait_time.value.stages_mentioned: ["reception", "counseling", "anesthesia", "procedure", "aftercare"]
 - wait_time.confidence: 0.95
 - 다른 항목 대부분 null

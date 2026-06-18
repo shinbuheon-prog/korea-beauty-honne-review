@@ -1,6 +1,6 @@
-# データモデル ERD v1.3 (Mermaid)
+# データモデル ERD v1.4 (Mermaid)
 
-> **버전**: v1.3 (2026-05-29) — Yi Natsumi CEO 피드백 반영
+> **버전**: v1.4 (2026-06-11) — 待ち時間 band enum·トータル所要時間 비수집 반영(中澤さん 피드백) / v1.3(2026-05-29) Yi Natsumi CEO 피드백 기반
 > **테이블 수**: 10 (기존 8 + 신규 2: `wait_environments` / `hashigo_sessions`)
 > **用途**: 認識合わせ MTG 자료 + Codex C-2 [supabase_schema](codex_tasks/c-2_supabase_schema.md) 갱신 기준
 > **표기**: Mermaid `erDiagram` (GitHub / GitLab / VSCode Mermaid 플러그인 / mermaid.live 에서 렌더)
