@@ -14,6 +14,7 @@ description: K-Beauty 속마음 리뷰 전 레이어(사업개요·응모서·�
 | 축 | 정답(canonical) | 구값 탐지 패턴 |
 |----|----------------|---------------|
 | AI 모델 | Sonnet 4.6 主·Haiku 폴백 | `Claude Haiku\) — 우선`, `Haiku 의 가성비` |
+| 프롬프트/정답셋 버전 | framework v1.4 단일 | `framework.{0,4}v1\.3`(prompts/·calibration), `total_minutes`(p1-2), `wait_minutes`(seed templates) — 待ち時間 band enum 미반영 |
 | 검증 항목수 | 11항목 | `9 ?항목`, `10 ?항목`, `9段階×9` |
 | framework 버전 | v1.4 | `framework v1\.3`(참조 맥락) |
 | 시장규모 | 약 4,100억원 / 약 450억엔 | `1,?700억`, `187億`, `120-180億`, `8-12 ?万名` |

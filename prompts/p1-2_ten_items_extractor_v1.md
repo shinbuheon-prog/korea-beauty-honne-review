@@ -1,4 +1,4 @@
-# P1-2 11 항목 추출 AI v2 프롬프트 (v1.3 — 2026-05-30)
+# P1-2 11 항목 추출 AI v2 프롬프트 (v1.4 — 待ち時間 2개념 분리 반영)
 
 > **역할**: 리뷰 텍스트에서 **11 개** 구조화 필드 + **訪問日時 메타데이터** 를 추출
 > **기준 문서**: [framework_v1.md](../framework_v1.md) **v1.3** §3 11 항목 / §3.2 訪問日時 / §3.3 はしご
@@ -63,8 +63,9 @@
 - comment: 자유 텍스트 (예: "여행 일정과 회복기간 겹침 주의")
 - severity: "low" | "medium" | "high" | "none"
 
-### 10. wait_time (待ち時間) — v1.1 신규 항목
-- total_minutes: 총 체류시간 (분 단위 정수)
+### 10. wait_time (待ち時間) — v1.4: 受付〜施術開始 (체류 전체 아님)
+- **band**: 구간 enum `under_30` / `30_60` / `60_120` / `over_120` (任意). 苦痛総合 산출 시 중앙값 15/45/90/150분 매핑.
+- ※ `total_minutes`(분 단위)는 v1.3 legacy 표현. **トータル所要時間(受付〜退院)은 reviews 미저장** — 1日プランナ가 待ち時間+施術추정+이동으로 파생 산출. (아래 예시의 total_minutes는 legacy 참고)
 - stage_comments: 자유 텍스트 (단계별 대기 묘사, 예: "카운슬링 후 1 시간 대기")
 - stages_mentioned: 배열 (다음 단계 중 언급된 것)
   - "reception" | "counseling" | "anesthesia" | "procedure" | "aftercare"

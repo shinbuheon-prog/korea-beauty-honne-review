@@ -225,7 +225,7 @@ document.getElementById("day-row").innerHTML=DAYS.map(d=>`<button class="chip" d
 document.getElementById("slot-row").innerHTML=SLOTS.map(s=>`<button class="chip ${s.busy?'busy':''}" data-slot="${s.id}" ${s.busy?'disabled':''} onclick="pickSlot('${s.id}','${s.l}')">${s.l}${s.rec?'<span class="rec">おすすめ</span>':''}</button>`).join("");
 // STEP2 施術
 document.getElementById("proc-sel").innerHTML='<option value="">選択してください</option>'+clinic.procs.map(p=>`<option value="${p}">${p}</option>`).join("");
-if(presetProc && clinic.procs.includes(presetProc)){ document.getElementById("proc-sel").value=presetProc; state.proc=presetProc; }
+if(presetProc){ const m=clinic.procs.find(p=>p===presetProc)||clinic.procs.find(p=>presetProc.includes(p)||p.includes(presetProc)); if(m){ document.getElementById("proc-sel").value=m; state.proc=m; } }
 document.getElementById("couple-proc").innerHTML='<option value="">相談して決める</option>'+clinic.procs.map(p=>`<option value="${p}">${p}</option>`).join("");
 document.getElementById("f-couple").onchange=e=>{state.couple=e.target.checked;document.getElementById("couple-extra").style.display=e.target.checked?"block":"none";};
 document.getElementById("couple-proc").onchange=e=>{state.coupleProc=e.target.value;};
