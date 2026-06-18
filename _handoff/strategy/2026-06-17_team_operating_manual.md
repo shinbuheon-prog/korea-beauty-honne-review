@@ -54,6 +54,9 @@ finance  design    cx      dev   strategy sales   legal  marketing
 | **"스코어카드 갱신"** | SCORECARD.md 라운드 컬럼 추가 | 부대표 |
 | **"spec 감사"** | 수치·표기 정합 grep 감사 | `/spec-consistency-audit` |
 | **"데모 무결성"** | 오버플로·링크·콘솔 검사 | `/demo-integrity-check` |
+| **"Codex 검증 {항목}"** | 교차벤더 독립 재검증 핸드오프(AGENTS.md+verify 템플릿) → 오너가 codex CLI 실행 | Codex 외부검증역 |
+| **"Codex 실행 {태스크}"** | Phase 2 코드 구현 핸드오프(`codex_tasks/`) | Codex 보조 실행기 |
+| **"교차검증 R{N}"** | 8팀(Claude) 검수 → 부대표 취합 → **Codex 고위험 교차검증** → 충돌 보고 | 8팀+부대표+Codex |
 
 ### 표준 라운드 흐름 (가장 자주 쓰는 시퀀스)
 ```

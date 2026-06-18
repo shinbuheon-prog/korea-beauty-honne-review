@@ -93,6 +93,7 @@
 ### 📐 설계·기술
 - [framework_v1.md](framework_v1.md) (속마음 5단계 + 11항목 + 클리닉 순례) · [erd_v1.md](erd_v1.md) · [workflow_v1.md](workflow_v1.md) · [tech_stack_decision.md](tech_stack_decision.md)
 - Phase 1 프롬프트: [`prompts/`](prompts/) / Phase 2 Codex 위임: [`codex_tasks/`](codex_tasks/)
+- Codex 교차벤더 검증: [`AGENTS.md`](AGENTS.md)(Codex 규약·고정사실) · [`codex_tasks/verification/`](codex_tasks/verification/)(verify-numbers·demo·spec) · 설계 [`_handoff/strategy/2026-06-18_codex_외부검증_설계.md`](_handoff/strategy/2026-06-18_codex_외부검증_설계.md)
 
 ### 📨 핸드오프 문서 (유형별 폴더) — [`_handoff/README.md`](_handoff/README.md)
 `strategy/` 전략·정책 · `meetings/` 회의 · `comms/` 메시지 · `curator/` 큐레이터 · `product/` 기술 · `archive_v1/` v1.x 초기설계(B부문 응모 포함)
