@@ -203,6 +203,21 @@ context: { same_day_same_clinic_5star_count: 4 }
 - eleven_items_filled.count: 1/11 (재방문 의지만)
 - needs_curator_review: true
 
+### 경계 케이스 (= 큐레이터 큐로 보내는 「사람 개입 10%」 지점·few-shot)
+> AI가 틀리기 쉬운 경계. 각 케이스는 **needs_curator_review=true**로 사람 검증에 넘긴다(= AI 90%·큐레이터 10% 운영의 실제 트리거).
+
+**Case D: S4 시그널 3개 vs 4개 경계 (4↔3 강등 판단)**
+- 상황: 本音 시그널 4개 중 정확히 3개만 충족(경계). 등급 4 후보지만 1개 미충족.
+- 처리: 등급 **4 잠정** + `needs_curator_review: true`(confidence ~0.6). 근거: "시그널 충족이 경계라 4/3 강등 여부에 사람 판단 필요."
+
+**Case E: P2 시그널 정확히 2개 (PR 가능성 경계)**
+- 상황: PR 시그널이 정확히 2개 검출(2개 이상 = PR 가능성 트리거의 하한).
+- 처리: 등급 **2 잠정** + `needs_curator_review: true`. 근거: "PR 트리거 하한이라 1개였다면 중립(3)일 수 있음 — 경계."
+
+**Case F: 부정 키워드 오추출 (「個室ではない」)**
+- 상황: 待機場所質에 "個室ではない(개실이 아니다)"가 있는데 표층 매칭으로 L1(個室)로 오추출될 위험.
+- 처리: **부정 표현 우선 해석** → L1 아님. 부정·이중부정이 섞이면 `needs_curator_review: true`. 근거: "부정 키워드는 AI 오추출 빈출 → 사람 확인."
+
 ---
 
 ## 4. Anthropic SDK 호출 예시 (참고)
