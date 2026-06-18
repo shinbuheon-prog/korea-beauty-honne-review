@@ -252,6 +252,6 @@
   "usage_in_p1_1_p1_2_v2": {
     "p1_2_v2_output_validation": "P1-2 v2 의 metadata.visited_at / wait_environment 출력을 본 patch 의 truth 와 IoU 비교",
     "p1_1_v2_input_extension": "P1-1 v2 의 eleven_items_filled.count 가 본 patch 의 eleven_items_filled_count 와 ±1 이내",
-    "phase_1_gate_unchanged": "framework v1.3 §8 의 ≥ 70% 일치율 게이트는 그대로 유지 (待機場所·visited_at 은 측정 보조 지표)"
+    "phase_1_gate_unchanged": "framework v1.4 §8 의 ≥ 70% 일치율 게이트는 그대로 유지 (待機場所·visited_at 은 측정 보조 지표)"
   }
 }

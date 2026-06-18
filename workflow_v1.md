@@ -3,7 +3,7 @@
 > **버전**: v1.3 (2026-05-29)
 > **用途**: 認識合わせ MTG 자료 + Phase 2 개발 가이드
 > **표기**: Mermaid `flowchart` / `sequenceDiagram` (mermaid.live 또는 GitHub 자동 렌더)
-> **関連**: [framework_v1.md](framework_v1.md) v1.3 + [erd_v1.md](erd_v1.md)
+> **関連**: [framework_v1.md](framework_v1.md) v1.4 + [erd_v1.md](erd_v1.md)
 
 ---
 
@@ -89,7 +89,7 @@ sequenceDiagram
 
     Note over C,GT: Phase 1 W5: 큐레이터 후보 접촉
     C->>System: curator_n15_jp.html 접속
-    System->>C: framework v1.3 사전 학습 안내
+    System->>C: framework v1.4 사전 학습 안내
 
     Note over C,GT: Phase 1 W6-W7: 캘리브레이션
     C->>Cal: 15 件 ブラインド ラベリング 開始

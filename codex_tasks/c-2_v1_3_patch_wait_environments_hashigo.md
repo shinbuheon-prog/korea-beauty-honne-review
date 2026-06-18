@@ -10,7 +10,7 @@
 
 ## 1. Goal
 
-base C-2 의 8 테이블 마이그레이션이 머지된 이후, **2 신규 테이블 추가 + `reviews` 확장** 의 추가 마이그레이션을 작성. framework v1.3 의 11 항목 + 訪問日時·はしご 분석축을 데이터 모델에 정합.
+base C-2 의 8 테이블 마이그레이션이 머지된 이후, **2 신규 테이블 추가 + `reviews` 확장** 의 추가 마이그레이션을 작성. framework v1.4 의 11 항목 + 訪問日時·はしご 분석축을 데이터 모델에 정합.
 
 ---
 
@@ -54,8 +54,8 @@ base C-2 의 8 테이블 마이그레이션이 머지된 이후, **2 신규 테�
 ## 4. 필수 참고 문서
 
 - [c-2_supabase_schema.md](c-2_supabase_schema.md) (base) — 8 테이블 마이그레이션
-- [erd_v1.md](../erd_v1.md) — v1.3 ERD Mermaid + 신규 2 테이블 상세
-- [framework_v1.md](../framework_v1.md) v1.3 — 11 항목 + 待機場所 정의
+- [erd_v1.md](../erd_v1.md) — v1.4 ERD Mermaid + 신규 2 테이블 상세
+- [framework_v1.md](../framework_v1.md) v1.4 — 11 항목 + 待機場所 정의
 - [prompts/p1-2_ten_items_extractor_v1.md](../prompts/p1-2_ten_items_extractor_v1.md) v2 — items_jsonb schema
 
 ---

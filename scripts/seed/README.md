@@ -72,7 +72,7 @@ scripts/seed/
 - **OCR 補助**: Tesseract (`tesseract-ocr` + `jpn` 言語データ) が入っていれば
   `tesseract img.png out -l jpn` でテキスト化 → `reviews.csv` に貼付。
   ※ Tesseract 未導入なら手作業を推奨 (有料 API は使わない方針)。
-- **マスキング必須**: 投稿者名・URL・クリニック名の一部を `ぼかし` (framework v1.3 の個人情報規則)。
+- **マスキング必須**: 投稿者名・URL・クリニック名の一部を `ぼかし` (framework v1.4 の個人情報規則)。
 
 ## クリニック公式サイトのスクレイピング (任意)
 

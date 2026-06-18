@@ -1,4 +1,4 @@
-"""Shared loader and validator for the framework v1.3 calibration set."""
+"""Shared loader and validator for the framework v1.4 calibration set."""
 
 from __future__ import annotations
 

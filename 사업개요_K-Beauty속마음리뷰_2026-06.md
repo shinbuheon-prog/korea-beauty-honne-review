@@ -116,7 +116,7 @@ flowchart LR
 
 ## 6. 현황 & 로드맵
 
-**현황**: 동작 데모 **15+ 페이지**(cost-free), 검증 framework v1.3, 외부 CEO 포함 **4회** 피드백 반영. 라이브: `korea-beauty-honne-review.pages.dev`
+**현황**: 동작 데모 **15+ 페이지**(cost-free), 검증 framework v1.4, 외부 CEO 포함 **4회** 피드백 반영. 라이브: `korea-beauty-honne-review.pages.dev`
 
 | Phase | 시기 | 목표 |
 |-------|------|------|

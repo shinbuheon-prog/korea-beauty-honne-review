@@ -57,7 +57,7 @@ flowchart TB
     CODEX[Codex CLI<br/>OpenAI GPT]
     P_PROMPTS[プロンプト P1-1 〜 P1-6<br/>約 1,200 行]
     C_SPECS[Codex 仕様書 c-1 〜 c-4<br/>約 800 行]
-    FW[framework_v1.md v1.3<br/>5 段階 + 11 項目]
+    FW[framework_v1.md v1.4<br/>5 段階 + 11 項目]
     ERD[ERD + workflow<br/>10 テーブル + 5 ワークフロー]
     SCRIPTS[Python scripts<br/>preflight/IAA/export]
     BEDROCK[AWS Bedrock<br/>Phase 2 + 有効化]

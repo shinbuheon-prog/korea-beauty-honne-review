@@ -253,7 +253,7 @@
     "p1_2_v2_wait_environment_test_set": "cal-011 (L1) / cal-012 (L2) / cal-013 (L3) 의 3 케이스로 P1-2 v2 의 待機場所 추출 정확도 측정 가능 (level 정답 일치율 + confidence 검증)",
     "p1_2_v2_visited_at_test_set": "cal-015 의 visited_at 추출 정확도 (datetime + weekday + timeslot + season 4 필드)",
     "p1_2_v2_hashigo_test_set": "cal-014 의 hashigo_context 추출 정확도 (has_hashigo + planned_clinic_count + other_clinics)",
-    "phase_1_gate_with_n15": "기존 10 + 신규 5 = N=15 로 framework v1.3 §8 게이트 측정. ≥ 70% 일치율 유지 + 待機場所 정확도 별도 측정. 명시 케이스가 3 건뿐이므로 ≥ 80% gate 적용 시 3/3 정답 필요.",
+    "phase_1_gate_with_n15": "기존 10 + 신규 5 = N=15 로 framework v1.4 §8 게이트 측정. ≥ 70% 일치율 유지 + 待機場所 정확도 별도 측정. 명시 케이스가 3 건뿐이므로 ≥ 80% gate 적용 시 3/3 정답 필요.",
     "curator_calibration_with_n15": "큐레이터 N=2 ブラインド 라벨링도 N=15 권장. 신규 5 케이스의 L1/L2/L3 정답 일치율 = 큐레이터의 v1.3 신규 시그널 이해도 측정"
   },
   "v1_3_to_v1_4_backlog": [

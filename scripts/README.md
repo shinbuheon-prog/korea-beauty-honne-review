@@ -85,7 +85,7 @@ python scripts/w2_ai_test.py --cases=cal-001,cal-005
 - `scripts/_results/w2_ai_test_<UTC_ISO>.md` — markdown summary
 
 **Phase 1 통과 게이트**:
-- AI v1 ↔ ground_truth 일치율 ≥ 70% (framework v1.3 §8, N=15 중 최소 11 건)
+- AI v1 ↔ ground_truth 일치율 ≥ 70% (framework v1.4 §8, N=15 중 최소 11 건)
 - 미달 시 mismatch 분석 → 프롬프트 시그널 임계값 조정 → 재테스트
 
 **예상 비용** (15건 × 2 프롬프트, Sonnet 4.6):

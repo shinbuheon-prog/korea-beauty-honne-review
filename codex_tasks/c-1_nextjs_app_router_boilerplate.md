@@ -53,7 +53,7 @@
 
 ## 4. 필수 참고 문서
 
-- [framework_v1.md](../framework_v1.md) v1.3 — 본음 5단계 + 11항목 정의 (UI 사상 이해용)
+- [framework_v1.md](../framework_v1.md) v1.4 — 본음 5단계 + 11항목 정의 (UI 사상 이해용)
 - [tech_stack_decision.md](../tech_stack_decision.md) — 인프라/SDK 결정
 - [README.md](../README.md) — 프로젝트 컨텍스트
 

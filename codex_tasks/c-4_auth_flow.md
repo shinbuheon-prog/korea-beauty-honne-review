@@ -9,7 +9,7 @@
 
 ## 1. Goal
 
-레비유어가 ① OAuth (Google / Apple / LINE) 로 로그인하고 ② 거주 국가를 등록한 뒤 ③ Tier 3 에서는 OAuth 본인 확인 상태를 저장한다. SMS 기반 `authors.phone_verified = true` 는 유료 provider 예산 승인 후 활성화하며, framework v1.3 §2 의 **S5-1 (작성자 본인 확인) 시그널** 은 활성 인증 수단에 따라 판정한다.
+레비유어가 ① OAuth (Google / Apple / LINE) 로 로그인하고 ② 거주 국가를 등록한 뒤 ③ Tier 3 에서는 OAuth 본인 확인 상태를 저장한다. SMS 기반 `authors.phone_verified = true` 는 유료 provider 예산 승인 후 활성화하며, framework v1.4 §2 의 **S5-1 (작성자 본인 확인) 시그널** 은 활성 인증 수단에 따라 판정한다.
 
 ---
 

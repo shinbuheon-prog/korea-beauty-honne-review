@@ -44,13 +44,13 @@ Supabase Postgres 에 본 플랫폼의 핵심 도메인 모델을 마이그레�
 4. TypeScript 타입 자동 생성 (`supabase gen types typescript`) 후 lib 에서 import 가능
 5. ERD 다이어그램 (Markdown table 또는 Mermaid) 작성
 6. 모든 텍스트 컬럼 UTF-8 (`TEXT` / `VARCHAR`) — 일본어/한국어 무손실 저장 검증
-7. `reviews.items_jsonb` 와 `reviews.signals_jsonb` 가 framework v1.3 의 P1-1/P1-2 출력 포맷과 정확히 일치
+7. `reviews.items_jsonb` 와 `reviews.signals_jsonb` 가 framework v1.4 의 P1-1/P1-2 출력 포맷과 정확히 일치
 
 ---
 
 ## 4. 필수 참고 문서
 
-- [framework_v1.md](../framework_v1.md) v1.3 — 본음 5단계 + 11항목 + 시그널 ID
+- [framework_v1.md](../framework_v1.md) v1.4 — 본음 5단계 + 11항목 + 시그널 ID
 - [prompts/p1-1_truth_classifier_v1.md](../prompts/p1-1_truth_classifier_v1.md) — 진위 판별 출력 JSON 스키마
 - [prompts/p1-2_ten_items_extractor_v1.md](../prompts/p1-2_ten_items_extractor_v1.md) — 11 항목 추출 JSON 스키마
 - [prompts/p1-3_labeling_guide.md](../prompts/p1-3_labeling_guide.md) — 큐레이터 라벨링 기록 포맷

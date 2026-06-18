@@ -1,6 +1,6 @@
 """W2 (6/4-6/10) AI test runner — P1-1 + P1-2 prompts against calibration N=15.
 
-Phase 1 Week 2 의 첫 작업: framework v1.3 의 시그널 표가 임베드된 P1-1/P1-2 프롬프트를
+Phase 1 Week 2 의 첫 작업: framework v1.4 의 시그널 표가 임베드된 P1-1/P1-2 프롬프트를
 실제 Anthropic API 로 호출해 v1.3 calibration 15건을 판정 → ground_truth 와 일치율 측정.
 
 Phase 1 통과 게이트 (framework §8):
