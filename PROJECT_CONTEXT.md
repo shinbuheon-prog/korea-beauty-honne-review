@@ -38,7 +38,7 @@
 
 ---
 
-## 3. 현황 (2026-06-17)
+## 3. 현황 (2026-06-19)
 
 - **L2 사업개요 HTML**: 다국적·5수익원(표=누가·무엇 / 5카드=언제·어떻게 전개·확장)·J커브 막대·매출원 정의 테이블·고민별 AI 추천·부부패키지·속마음 통일·인증배지/제휴미디어 구조·**원체험 「한 사람의 후회」(§2)**·**약어 글로스+용어 범례**(IAA·CVR·LTV·CAC·CPA·WTP·CV·LP·B2G) — 완료.
 - **L1 데모**: 고민별 AI 추천(monshin_jp, 7고민 incl シミ)·이중 진입(index)·예약 채널 언어별(booking)·부부 동반 예약·설문 가중치 훅 — 구현·검증 완료.
@@ -60,9 +60,11 @@
 - **8팀 벤치마킹 리서치(2026-06-18)**: [`_handoff/benchmark/2026-06-18_8팀_벤치마킹.md`](_handoff/benchmark/2026-06-18_8팀_벤치마킹.md). 실검색 출처 기반. 핵심: ①食べログ 2심 역전→중립성 방어선=「알고리즘 변경 투명·예측가능성」 ②**JP ステマ↔KR 치료경험담 충돌→검증리뷰 성격 규정이 사업 생사 분기점(의뢰서 쟁점 7 추가 권고)** ③강남언니 흑자(530억/128억)·비급여 유권해석=J커브 방어+의료광고 항법 ④90/10=Trustpilot 정렬. 마스터 즉시태스크 M1-M7.
 - **벤치마킹 M1-M7 반영 완료**: 의뢰서 **쟁점 7**(ステマ↔치료경험담)·강남언니 흑자/유권해석·감사절차 알고리즘 투명성·단가 월상한·배지 1신호1색·「나쁜 리뷰 비삭제」·파운딩 리뷰어 호명·90/10 Trustpilot 정렬.
 - **PoC 착수 = 2-트랙 분리**([`_handoff/PoC_착수_체크리스트.md`]): 🟢트랙A(법무 무관·즉시) vs 🔴트랙B(회신 후·게이트). **트랙A 실행 완료**: A1 IAA 스킬(`iaa-weekly-check`)·A2/A7 검증 파이프 설계([`_handoff/product/검증_파이프_운영_설계.md`])·A3 설문 분석 템플릿·A4 검증 카운터. 트랙A 잔여=사람/외부(calibration 실라벨링·리스트업·모집).
+- **Codex 교차벤더 검증 실전 정착(2026-06-19)**: 부대표+8팀(전부 Claude)에 **OpenAI Codex를 교차벤더 외부검증역+보조실행기**로 추가. `AGENTS.md`(Codex 규약·고정사실·REFUTE 스탠스·과거결함 few-shot)·`codex_tasks/verification/`(verify-numbers·demo·spec)·단축지시문(「Codex 검증 {항목}」·「Codex 실행 {태스크}」·「교차검증 R{N}」). 설계 [`_handoff/strategy/2026-06-18_codex_외부검증_설계.md`]. 운영매뉴얼·README 등록. **Codex는 별도 OpenAI CLI(오너가 실행)** — Claude는 핸드오프 아티팩트 생성.
+- **framework v1.4 전역 전파 완료(2026-06-19, Codex 교차검증 4회전)**: 첫 실전(verify-spec)에서 Codex가 단일벤더 자기검토 사각(prompts→demo/codex_tasks/scripts→**cac2 응모패키지 누락**)을 매 회전 적발 → R4 `PASS`(살아있는 framework v1.3 기준참조 0). p1-1~3·erd·c-2 SQL(band enum)·README·사업개요·데모·응모패키지 모두 v1.4 정합. **보존 경계**: framework_v1.md 항목 도입이력(v1.3 신설)·erd 변경이력·진화기록·파일명 v1.3 문서·**calibration framework_version(데이터 출처)**는 보존(거짓 정합 방지). 중첩 우발복제 디렉토리(untracked 1,350파일) 제거.
 - **다음(외부 대기)**: ①김앤장 회신 → 「검수 R4」+트랙B 게이트 해제(슬롯 채우기) ②나츠미 설문 N=15 회수 → 설문 템플릿으로 즉시 처리. **트랙A는 회신 무관 계속 가능**.
 - **현재 상태**: 내부 준비(응모·검증·영업·법무·마케팅 자료 + 검증 운영 골격) 완료. 회신·설문이 다음 트리거.
-- **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `ff027ad`).
+- **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `a8b7622`).
 
 ## 4. 열린 이슈
 
@@ -70,6 +72,7 @@
 - **3.5h 정보검색**은 자체상정(검증예정) — PoC 설문(나츠미, 목표 N=15·배포 약20)으로 검증 필요. ※라벨링 데이터셋 N=50(framework)과 혼동 금지 — 설문과 별개.
 - **나츠미 설문 데이터** 수집 시 monshin 가중치 훅(`survey_proc_weights`)에 주입.
 - 프리뷰 스크린샷 렌더러가 종종 타임아웃 → DOM 측정(preview_eval)으로 검증.
+- **calibration `framework_version: "v1.3"` 보류**: 정답 라벨(N=10/N=15)이 실제 v1.3 기준 작성 — 텍스트만 v1.4로 바꾸면 거짓 정합. **트랙A N=50 재라벨 시 待ち時間 band enum 반영해 v1.4로 승격**(대상: `scripts/calibration.py`·`w9_curator_iaa.py`·`curator*.html`·`_results/*.json`). Codex 교차검증이 보존 정당으로 확인.
 
 ## 5. 다음 태스크 후보
 
