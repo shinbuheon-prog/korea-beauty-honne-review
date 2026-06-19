@@ -62,6 +62,7 @@
 - **PoC 착수 = 2-트랙 분리**([`_handoff/PoC_착수_체크리스트.md`]): 🟢트랙A(법무 무관·즉시) vs 🔴트랙B(회신 후·게이트). **트랙A 실행 완료**: A1 IAA 스킬(`iaa-weekly-check`)·A2/A7 검증 파이프 설계([`_handoff/product/검증_파이프_운영_설계.md`])·A3 설문 분석 템플릿·A4 검증 카운터. 트랙A 잔여=사람/외부(calibration 실라벨링·리스트업·모집).
 - **Codex 교차벤더 검증 실전 정착(2026-06-19)**: 부대표+8팀(전부 Claude)에 **OpenAI Codex를 교차벤더 외부검증역+보조실행기**로 추가. `AGENTS.md`(Codex 규약·고정사실·REFUTE 스탠스·과거결함 few-shot)·`codex_tasks/verification/`(verify-numbers·demo·spec)·단축지시문(「Codex 검증 {항목}」·「Codex 실행 {태스크}」·「교차검증 R{N}」). 설계 [`_handoff/strategy/2026-06-18_codex_외부검증_설계.md`]. 운영매뉴얼·README 등록. **Codex는 별도 OpenAI CLI(오너가 실행)** — Claude는 핸드오프 아티팩트 생성.
 - **framework v1.4 전역 전파 완료(2026-06-19, Codex 교차검증 4회전)**: 첫 실전(verify-spec)에서 Codex가 단일벤더 자기검토 사각(prompts→demo/codex_tasks/scripts→**cac2 응모패키지 누락**)을 매 회전 적발 → R4 `PASS`(살아있는 framework v1.3 기준참조 0). p1-1~3·erd·c-2 SQL(band enum)·README·사업개요·데모·응모패키지 모두 v1.4 정합. **보존 경계**: framework_v1.md 항목 도입이력(v1.3 신설)·erd 변경이력·진화기록·파일명 v1.3 문서·**calibration framework_version(데이터 출처)**는 보존(거짓 정합 방지). 중첩 우발복제 디렉토리(untracked 1,350파일) 제거.
+- **재무 정합 완료(2026-06-19, Codex verify-numbers 3회전 → PASS)**: business_plan_5y·execution·marketing이 **구 재무모델**(overview 마스터와 시나리오 **한 단계 어긋남**·광고 판매 BM)에 머물러 있던 것을 전면 재정렬. **보수 ~1배(47만)/중간 100만 약2배/적극 200만 4배**·**LTV/CAC 6.7배**(6,000/900, 구 12.9배·CAC465 정정)·**PoC CVR 3%/30명**(구 4.3%/43명, 4.3%는 적극 라벨 보존)·**광고 매출원→송객 성과보수 재라벨**(중립성 방화벽 정합)·월별 현금흐름표(2026-12=100/47/+53). overview 마스터=권위본 유지.
 - **다음(외부 대기)**: ①김앤장 회신 → 「검수 R4」+트랙B 게이트 해제(슬롯 채우기) ②나츠미 설문 N=15 회수 → 설문 템플릿으로 즉시 처리. **트랙A는 회신 무관 계속 가능**.
 - **현재 상태**: 내부 준비(응모·검증·영업·법무·마케팅 자료 + 검증 운영 골격) 완료. 회신·설문이 다음 트리거.
 - **저장소**: GitHub `shinbuheon-prog/korea-beauty-honne-review` main 반영(최근: `a8b7622`).
@@ -73,6 +74,7 @@
 - **나츠미 설문 데이터** 수집 시 monshin 가중치 훅(`survey_proc_weights`)에 주입.
 - 프리뷰 스크린샷 렌더러가 종종 타임아웃 → DOM 측정(preview_eval)으로 검증.
 - **calibration `framework_version: "v1.3"` 보류**: 정답 라벨(N=10/N=15)이 실제 v1.3 기준 작성 — 텍스트만 v1.4로 바꾸면 거짓 정합. **트랙A N=50 재라벨 시 待ち時間 band enum 반영해 v1.4로 승격**(대상: `scripts/calibration.py`·`w9_curator_iaa.py`·`curator*.html`·`_results/*.json`). Codex 교차검증이 보존 정당으로 확인.
+- **⚠️ 사본 병존 사각지대(반복 사각의 원천)**: 같은 콘텐츠가 `demo/docs/*` ↔ `_handoff/strategy/*` 사본 + `.md` ↔ `.html` 다중 포맷으로 병존 → 한쪽만 고치면 정합 깨짐. Codex verify-numbers가 **3회전에 걸쳐** 같은 수치의 다른 포맷/사본 잔재를 적발(단일벤더는 매번 「완료」 오인). **수정 시 반드시 전 사본·전 포맷 동기화 검증**(grep 범위를 한 디렉토리/포맷으로 좁히지 말 것). 대상군: business_plan_5y(md×2)·execution(md×2+html)·marketing(md×2+html).
 
 ## 5. 다음 태스크 후보
 
