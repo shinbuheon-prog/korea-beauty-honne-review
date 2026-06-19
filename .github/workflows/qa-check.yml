@@ -1,0 +1,29 @@
+name: QA — 사본 동기화 & 스펙 회귀
+
+# QA 통합 체계 L1·L2 자동화(_handoff/product/2026-06-19_QA_통합체계.md)
+# 사본 병존 사각(Codex가 verify-numbers에서 반복 적발)을 push/PR마다 차단
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: L1 — demo/docs ↔ _handoff 사본 동기화 점검
+        run: bash scripts/check_doc_sync.sh
+
+      - name: L2 — framework v1.4 정합(살아있는 기준참조 v1.3 잔재 0)
+        run: |
+          hits=$(grep -rn "framework v1\.3" prompts/ erd_v1.md README.md "사업개요_K-Beauty속마음리뷰_2026-06.md" 2>/dev/null || true)
+          if [ -n "$hits" ]; then echo "::error::framework v1.3 기준참조 잔재"; echo "$hits"; exit 1; fi
+          echo "✅ framework v1.4 정합"
+
+      - name: L5 — 통화 정합(KR 살아있는 산출물 ¥ 금지·환산설명 제외)
+        run: |
+          hits=$(grep -rnE "[0-9]+\s*万?\s*¥|¥[0-9]" demo/overview_kr.html README.md 2>/dev/null | grep -v "환산\|≈9.5\|9.5원" || true)
+          if [ -n "$hits" ]; then echo "::warning::KR 산출물 ¥ 표기 점검 필요"; echo "$hits"; fi
+          echo "통화 점검 완료(경고는 환산설명 외 ¥)"
