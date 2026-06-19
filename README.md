@@ -96,7 +96,13 @@
 - Codex 교차벤더 검증: [`AGENTS.md`](AGENTS.md)(Codex 규약·고정사실) · [`codex_tasks/verification/`](codex_tasks/verification/)(verify-numbers·demo·spec) · 설계 [`_handoff/strategy/2026-06-18_codex_외부검증_설계.md`](_handoff/strategy/2026-06-18_codex_외부검증_설계.md)
 
 ### 📨 핸드오프 문서 (유형별 폴더) — [`_handoff/README.md`](_handoff/README.md)
-`strategy/` 전략·정책 · `meetings/` 회의 · `comms/` 메시지 · `curator/` 큐레이터 · `product/` 기술 · `archive_v1/` v1.x 초기설계(B부문 응모 포함)
+`strategy/` 전략·정책 · `meetings/` 회의 · `comms/` 메시지 · `curator/` 큐레이터 · `product/` 기술 · `sales/` 영업 · `marketing/` 마케팅 · `legal/` 법무 · `design/` 디자인 · `archive_v1/` v1.x 초기설계(B부문 응모 포함)
+
+### 🛠 운영·GTM·QA (8팀 멀티에이전트 · 2026-06)
+- **운영**: [운영모델](_handoff/strategy/2026-06-17_expert_team_operating_model.md) · [매뉴얼](_handoff/strategy/2026-06-17_team_operating_manual.md) · [8팀 백로그](_handoff/strategy/2026-06-19_8팀_다음태스크_백로그.md)
+- **GTM·확산**: [GTM·유통·확산 플레이북](_handoff/strategy/2026-06-19_GTM_유통_확산_플레이북.md)(3면 콜드스타트·플라이휠·신디케이션)
+- **QA**: [QA 통합체계](_handoff/product/2026-06-19_QA_통합체계.md)(5레이어) · [검증 운영 루틴](_handoff/product/검증_운영_루틴_2026-06-19.md) · CI [`.github/workflows/qa-check.yml`](.github/workflows/qa-check.yml)
+- **교차벤더 검증**: [Codex 외부검증 설계](_handoff/strategy/2026-06-18_codex_외부검증_설계.md) · [`AGENTS.md`](AGENTS.md) · [`scripts/check_doc_sync.sh`](scripts/check_doc_sync.sh)
 
 ---
 
