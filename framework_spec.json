@@ -1,0 +1,18 @@
+{
+  "_comment": "메타프롬프트 single source of truth. framework_v1.md의 핵심 스펙을 기계검증 가능한 형태로 추출. 하위 산출물(prompts·erd·codex_tasks)은 이 spec에 정합해야 하며, scripts/check_framework_sync.sh가 드리프트를 검증한다(CI qa-check.yml 연동). framework 개정 시 본 파일을 먼저 갱신.",
+  "version": "v1.4",
+  "source": "framework_v1.md",
+  "honne_stages": 5,
+  "items": 11,
+  "item_keys": ["procedure_name", "price", "pain", "consultation", "japanese_support", "atmosphere", "recovery", "revisit_intent", "caution", "wait_time", "wait_environment"],
+  "wait_time": {
+    "field": "band",
+    "enum": ["under_30", "30_60", "60_120", "over_120", "unknown"],
+    "band_midpoint_minutes": { "under_30": 15, "30_60": 45, "60_120": 90, "over_120": 150 },
+    "deprecated_field": "total_minutes",
+    "not_collected": "トータル所要時間"
+  },
+  "wait_environment": { "levels": ["L1", "L2", "L3", "unknown"] },
+  "gates": { "curator_iaa_min": 0.80, "ai_gt_agreement_min": 0.70 },
+  "version_history_note": "v1.3 NEW·v1.2→v1.3 변경요약·진화기록은 역사 표기로 보존(드리프트 아님). calibration framework_version은 데이터 출처라 별도(N=50 재라벨 시 승격)."
+}

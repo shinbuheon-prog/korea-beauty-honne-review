@@ -16,11 +16,8 @@ jobs:
       - name: L1 — demo/docs ↔ _handoff 사본 동기화 점검
         run: bash scripts/check_doc_sync.sh
 
-      - name: L2 — framework v1.4 정합(살아있는 기준참조 v1.3 잔재 0)
-        run: |
-          hits=$(grep -rn "framework v1\.3" prompts/ erd_v1.md README.md "사업개요_K-Beauty속마음리뷰_2026-06.md" 2>/dev/null || true)
-          if [ -n "$hits" ]; then echo "::error::framework v1.3 기준참조 잔재"; echo "$hits"; exit 1; fi
-          echo "✅ framework v1.4 정합"
+      - name: L2 — framework single source 드리프트 검증(메타프롬프트)
+        run: bash scripts/check_framework_sync.sh
 
       - name: L5 — 통화 정합(KR 살아있는 산출물 ¥ 금지·환산설명 제외)
         run: |

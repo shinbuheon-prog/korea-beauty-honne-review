@@ -1,7 +1,7 @@
 # P1-2 11 항목 추출 AI v2 프롬프트 (v1.4 — 待ち時間 2개념 분리 반영)
 
 > **역할**: 리뷰 텍스트에서 **11 개** 구조화 필드 + **訪問日時 메타데이터** 를 추출
-> **기준 문서**: [framework_v1.md](../framework_v1.md) **v1.4** §3 11 항목 / §3.2 訪問日時 / §3.3 はしご
+> **기준 문서**: [framework_v1.md](../framework_v1.md) **v1.4** §3 11 항목 (single source: [`framework_spec.json`](../framework_spec.json) · 드리프트는 `check_framework_sync.sh`가 검증) / §3.2 訪問日時 / §3.3 はしご
 > **호출 모델**: Claude Sonnet 4.6
 > **호출 순서**: P1-2 (추출) → P1-1 (진위 판별, eleven_items_filled 입력으로 활용) → 통합
 > **캐시 정책**: 시스템 프롬프트 전체 cache_control 마킹

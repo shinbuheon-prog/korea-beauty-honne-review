@@ -1,7 +1,7 @@
 # P1-1 진위 판별 AI v2 프롬프트 (v1.4 — framework v1.4 기준·11항목 불변)
 
 > **역할**: 한 건의 리뷰 텍스트 + 메타데이터를 입력받아 「本音 5 段階」 등급을 판정하고 적용 시그널·근거를 출력
-> **기준 문서**: [framework_v1.md](../framework_v1.md) **v1.4** §2 시그널 표 / §3 **11 항목** 충실도
+> **기준 문서**: [framework_v1.md](../framework_v1.md) **v1.4** §2 시그널 표 (single source: [`framework_spec.json`](../framework_spec.json) · 드리프트는 `check_framework_sync.sh`가 검증) / §3 **11 항목** 충실도
 > **호출 모델**: Claude Sonnet 4.6 (대량 호출 → 정확도/비용 균형) → Phase 1 측정 후 모델 결정
 > **캐시 정책**: 시스템 프롬프트 전체를 cache_control breakpoint 로 마킹 (시그널 표 = high stability content)
 > **v1 → v2 변경점** (Yi Natsumi CEO 피드백 2026-05-29 반영):
