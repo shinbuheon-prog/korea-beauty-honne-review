@@ -1,0 +1,7 @@
+# 韓国美容 本音レビュー — robots
+# 公開ページはクロール許可。内部資料(法務・営業・財務)は各ページの
+# <meta name="robots" content="noindex"> で個別に検索除外(経路をここで広告しない方針)。
+User-agent: *
+Allow: /
+
+Sitemap: https://korea-beauty-honne-review.pages.dev/sitemap.xml
