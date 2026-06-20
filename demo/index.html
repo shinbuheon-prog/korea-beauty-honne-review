@@ -256,6 +256,14 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
+<div id="langBar" style="position:sticky;top:0;z-index:100;background:rgba(252,252,250,.95);backdrop-filter:blur(8px);border-bottom:1px solid #DDF1E5;padding:8px 14px;display:flex;align-items:center;gap:7px;justify-content:center;flex-wrap:wrap;font-family:'Noto Sans JP',system-ui,sans-serif">
+  <span style="font-size:13px;color:#5A6B75;font-weight:700">🌐</span>
+  <button class="langBtn" data-lang="ja" data-href="index.html" style="border:1.5px solid #B8E0CE;background:#fff;color:#36454F;border-radius:14px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer">日本語</button>
+  <button class="langBtn" data-lang="zh" data-href="" style="border:1.5px solid #B8E0CE;background:#fff;color:#36454F;border-radius:14px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer">中文</button>
+  <button class="langBtn" data-lang="ko" data-href="overview_kr.html" style="border:1.5px solid #B8E0CE;background:#fff;color:#36454F;border-radius:14px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer">한국어</button>
+  <button class="langBtn" data-lang="en" data-href="v1_en.html" style="border:1.5px solid #B8E0CE;background:#fff;color:#36454F;border-radius:14px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer">English</button>
+  <span id="langNote" style="font-size:11px;color:#9aa7af;margin-left:4px"></span>
+</div>
 <main>
   <div class="hero">
     <div class="brand-logo">
@@ -525,5 +533,35 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
   · Demo v1 · API 呼び出し 0 (Tier 3 cost-free)
 </footer>
 
+<script>
+/* 홈 언어 선택 — 정적 i18n(린·외부의존 0). localStorage + 브라우저 언어 감지 */
+(function(){
+  var LANGS=['ja','zh','ko','en'];
+  var saved=localStorage.getItem('kbeauty_lang');
+  var browser=(navigator.language||'ja').slice(0,2);
+  var cur=saved||(LANGS.indexOf(browser)>=0?browser:'ja');
+  function paint(){
+    document.querySelectorAll('.langBtn').forEach(function(b){
+      var on=b.getAttribute('data-lang')===cur;
+      b.style.background=on?'#5BB89A':'#fff';
+      b.style.color=on?'#fff':'#36454F';
+      b.style.borderColor=on?'#5BB89A':'#B8E0CE';
+    });
+  }
+  paint();
+  document.querySelectorAll('.langBtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      cur=b.getAttribute('data-lang');
+      localStorage.setItem('kbeauty_lang',cur);
+      paint();
+      var href=b.getAttribute('data-href');
+      var note=document.getElementById('langNote');
+      if(cur==='ja'){ note.textContent=''; return; }
+      if(href){ note.textContent=''; location.href=href; }
+      else { note.textContent='準備中 (Phase 2)'; }
+    });
+  });
+})();
+</script>
 </body>
 </html>
