@@ -488,9 +488,19 @@ footer a { color: var(--mint-800); font-weight: 600; text-decoration: none; }
     <div class="try-again">
       <button class="try-btn" id="try-btn">↻ 別のサンプル を試す</button>
     </div>
+
+    <a id="to-review" href="review_form_jp.html" style="display:block;text-align:center;background:var(--mint-600);color:#fff;font-weight:900;font-size:15px;text-decoration:none;border-radius:14px;padding:15px;margin-top:14px;box-shadow:0 8px 24px rgba(31,42,48,.08)">📝 検証レビュー（11項目）を入力する →<span style="display:block;font-size:11px;font-weight:600;opacity:.9;margin-top:2px">体験した項目だけ入力します（任意）</span></a>
   </div>
 
 </main>
+<script>
+// 予約コンテキスト(res/clinic)を 11項目入力フォームへ引き継ぐ
+(function(){
+  var p=new URLSearchParams(location.search), qs=[];
+  ["res","clinic","cn"].forEach(function(k){ if(p.get(k)) qs.push(k+"="+encodeURIComponent(p.get(k))); });
+  if(qs.length){ var a=document.getElementById("to-review"); if(a) a.href="review_form_jp.html?"+qs.join("&"); }
+})();
+</script>
 
 <footer>
   🌿 <strong>韓国美容 本音レビュー</strong> · クラスメソッドコリア株式会社 ·
