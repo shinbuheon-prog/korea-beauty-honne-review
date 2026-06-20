@@ -1,4 +1,13 @@
-"""Calculate inter-annotator agreement for two curator label exports."""
+"""Calculate inter-annotator agreement for two curator label exports.
+
+큐레이터 IAA(검증자 간 일치율 ≥80% 게이트). 자체구현(linear_weighted_kappa·signal_iou).
+
+표준 대안(OSS·선택):
+    - sklearn `cohen_kappa_score`(weights="linear")·Krippendorff α: 가중 kappa의 표준 레퍼런스 구현.
+      자체 linear_weighted_kappa 검산용으로 병행 권장(`pip install scikit-learn krippendorff`).
+    - Label Studio(Apache·셀프호스트): IAA 내장 라벨링 UI — N=50→N=200 라벨링 확장 시 채용 검토.
+    참고: _handoff/product/2026-06-20_오픈소스_환경맥락_리서치.md
+"""
 
 from __future__ import annotations
 

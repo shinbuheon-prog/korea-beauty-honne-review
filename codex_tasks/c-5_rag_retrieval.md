@@ -44,3 +44,9 @@ CREATE TABLE golden_set (
 ## 5. 게이트
 - 🟢 지금: 본 스펙·데이터모델 확정.
 - 🔴 Phase 2: Bedrock 임베딩 실호출·검색 가동(예산 승인 후).
+
+## 6. OSS 채용 옵션 (자체구현 대안 · Phase 2)
+> 본 c-5(pgvector RAG)는 표준 OSS로 가속 가능(셀프호스트=개인정보·중립·외부의존 최소 정합):
+> - **RAGFlow**(Apache·Docker): RAG+Agent 결합 엔진. 검증 리뷰 인입→청킹→pgvector→검색·**근거 인용** 즉시 구축. 인용 표시가 핵심인 우리 검증 사업에 적합.
+> - **LlamaIndex**(MIT): pgvector 인덱스·쿼리엔진·라우터. 경량 통합.
+> 자체구현 vs 채용 의사결정은 예산 승인 시점에. (리서치: [`오픈소스_환경맥락_리서치`](../_handoff/product/2026-06-20_오픈소스_환경맥락_리서치.md))

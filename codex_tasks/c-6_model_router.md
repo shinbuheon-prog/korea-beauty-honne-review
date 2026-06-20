@@ -44,3 +44,9 @@
 ## 5. 게이트
 - 🟢 지금: 본 스펙·임계 설계 확정.
 - 🔴 Phase 2: Bedrock Haiku/Sonnet 실호출·라우팅 가동.
+
+## 6. OSS 채용 옵션 (자체구현 대안 · Phase 2)
+> 본 c-6(Haiku→Sonnet 3단 conf 라우팅)은 **LiteLLM**(MIT·셀프호스트)으로 자체구현 불필요:
+> - 100+ LLM 통합 API(**Bedrock·Anthropic**), 라우팅·로드밸런싱·**폴백**·spend 추적·가드레일·virtual key.
+> - 우리 3단 라우팅을 LiteLLM router 정책으로 선언, 비용추적·폴백을 표준화. CPU 경량(작은 인스턴스에 vLLM/API 앞단).
+> 선택 기준: 라우터+비용관리를 한 번에. (리서치 참조)

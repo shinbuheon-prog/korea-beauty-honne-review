@@ -34,3 +34,9 @@ calibration 측정 → AI↔정답 불일치 케이스 수집
 ## 5. 게이트
 - 🟢 지금: 1차(spec·드리프트 게이트·CI) 완료.
 - 🔴 Phase 2: 템플릿화·build_prompts.py·자가개선 루프 구현.
+
+## 6. OSS 채용 옵션 (자체구현 대안 · Phase 2)
+> 본 c-7(메타프롬프트·드리프트)은 **Langfuse**(MIT·온프렘)로 확장:
+> - **prompt registry**(SHA·태깅·side-by-side 비교)·버전관리·**드리프트 감시**·trace·eval·observability.
+> - 우리 `framework_spec→프롬프트 주입`을 Langfuse 프롬프트 관리로, `check_framework_sync.sh`를 Langfuse eval로 보강. LiteLLM·OpenTelemetry 통합(c-6과 연계). 셀프호스트(Docker).
+> (리서치 참조)
