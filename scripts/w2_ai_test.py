@@ -18,6 +18,14 @@ Phase 1 통과 게이트 (framework §8):
 
 요구 사항 (pip install):
     anthropic >= 0.40.0  # 실제 API 실행 시에만 필요
+
+표준 대안(OSS·선택):
+    이 자체구현(AI 판정 ↔ ground_truth 일치율)은 표준 OSS로 대체/보강 가능:
+    - DeepEval(G-Eval·할루시네이션, pytest형): `pip install deepeval`
+      → 골든셋을 LLMTestCase로 정의, GEval 메트릭(threshold=0.70)으로 일치율 게이트.
+      pytest 통합·JUnit XML로 CI 리포트. (참고: _handoff/product/2026-06-20_오픈소스_환경맥락_리서치.md)
+    - Promptfoo(YAML 선언형)도 동형. 현 PoC는 경량 자체구현 유지, Phase 2에서 채용 검토.
+    무결성 회귀 감시(API 무관)는 scripts/check_ai_gate.sh(CI L6)가 담당.
 """
 
 from __future__ import annotations

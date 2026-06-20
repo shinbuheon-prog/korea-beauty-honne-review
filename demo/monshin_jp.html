@@ -363,6 +363,8 @@ footer { text-align: center; font-size: 10px; color: var(--charcoal-300); paddin
 /* ============================================================
    i18n 辞書
 ============================================================ */
+// i18n 방식 = light-i18n 표준 패턴(data-i18n 속성 + JSON 사전 + navigator.language/localStorage).
+// OSS 표준과 정합 확인됨 → 추가 라이브러리 의존 0으로 현 방식 유지(린). 참고: _handoff/product/2026-06-20_오픈소스_환경맥락_리서치.md
 const I18N = {
   ja: {
     brand: "韓国美容 本音レビュー", brand_sub: "お悩みから探す（問診）",
