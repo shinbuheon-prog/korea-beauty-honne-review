@@ -105,33 +105,37 @@ footer { text-align: center; font-size: 10px; color: var(--charcoal-300); paddin
 
   <div class="pick-label">▼ あなたに当てはまる方を選んでください</div>
   <div class="res-grid">
-    <!-- Form ① 在住者 -->
-    <a class="res-card" id="form-resident" href="#" target="_blank" rel="noopener">
+    <!-- Form ① KRメンバーご本人 -->
+    <a class="res-card" id="form-self" href="#" target="_blank" rel="noopener">
       <span class="res-form-no">①</span>
       <div class="res-top">
         <div class="res-icon">🇰🇷</div>
         <div>
-          <h2>韓国在住の方</h2>
-          <div class="res-who">コリアメンバー向けアンケート</div>
+          <h2>KRメンバーご本人</h2>
+          <div class="res-who">ご本人向けアンケート</div>
         </div>
       </div>
-      <div class="res-desc">韓国に住んでいて、現地のクリニック事情・おすすめエリア・体験を知っている方向け。あなたの「知識」を教えてください。</div>
+      <div class="res-desc">韓国美容を実際に体験された／現地事情にお詳しいご本人向け。あなたの「経験・知識・お悩み」をそのまま教えてください。</div>
       <span class="res-cta">アンケート① に回答する →</span>
     </a>
 
-    <!-- Form ② 旅行者 -->
-    <a class="res-card" id="form-traveler" href="#" target="_blank" rel="noopener">
+    <!-- Form ② 友人・家族の声 ＋ デモサイトFB -->
+    <a class="res-card" id="form-fb" href="#" target="_blank" rel="noopener">
       <span class="res-form-no">②</span>
       <div class="res-top">
-        <div class="res-icon">✈️</div>
+        <div class="res-icon">💬</div>
         <div>
-          <h2>日本在住・これから渡韓する方</h2>
-          <div class="res-who">日本人旅行者向けアンケート</div>
+          <h2>まわりの声 ＆ デモのご感想</h2>
+          <div class="res-who">ご友人・ご家族の質問／デモFB</div>
         </div>
       </div>
-      <div class="res-desc">日本に住んでいて、美容目的の渡韓を考えている / 家族・友人から相談される方向け。「よく聞かれる悩み」を教えてください。</div>
+      <div class="res-desc">ご友人・ご家族から「よく聞かれる質問」や、今回のデモサイトを見たご感想（フィードバック）を教えてください。背景が気になる方は下の1分サマリーをどうぞ。</div>
       <span class="res-cta">アンケート② に回答する →</span>
     </a>
+  </div>
+
+  <div style="text-align:center;margin-top:16px">
+    <a href="onepager_jp.html" target="_blank" rel="noopener" style="display:inline-block;font-size:12.5px;font-weight:700;color:#3D8B72;text-decoration:none;border:1.5px dashed #B8E0CE;border-radius:12px;padding:8px 16px">📄 背景が気になる方へ — 1分サマリー（事業の今）→</a>
   </div>
 
   <div class="savenote">
@@ -148,11 +152,11 @@ footer { text-align: center; font-size: 10px; color: var(--charcoal-300); paddin
    - URL を差し替える場合はここだけ変更
 ============================================================ */
 const SURVEY_FORMS = {
-  resident: "https://docs.google.com/forms/d/e/1FAIpQLSdkx631ntRijD9A2u_9WzHQKF5zjVEnaLvjzSmv48bg0YTpLQ/viewform", // ① コリアメンバー (韓国在住)
-  traveler: "https://docs.google.com/forms/d/e/1FAIpQLSfUOxXCIffji2A9sHhRG5uO1zpyu05F7il0QonVddMvRSpAJw/viewform"  // ② 日本人旅行者 (日本在住)
+  self: "https://docs.google.com/forms/d/e/1FAIpQLSfUOxXCIffji2A9sHhRG5uO1zpyu05F7il0QonVddMvRSpAJw/viewform", // ① KRメンバーご本人向け
+  fb:   "https://docs.google.com/forms/d/e/1FAIpQLSdkx631ntRijD9A2u_9WzHQKF5zjVEnaLvjzSmv48bg0YTpLQ/viewform"  // ② 友人・家族の声＋デモサイトFB
 };
-document.getElementById("form-resident").href = SURVEY_FORMS.resident;
-document.getElementById("form-traveler").href = SURVEY_FORMS.traveler;
+document.getElementById("form-self").href = SURVEY_FORMS.self;
+document.getElementById("form-fb").href = SURVEY_FORMS.fb;
 </script>
 </body>
 </html>
