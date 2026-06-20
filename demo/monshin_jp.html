@@ -283,6 +283,18 @@ footer { text-align: center; font-size: 10px; color: var(--charcoal-300); paddin
   <a href="index.html" class="back-link">← <span data-i18n="back">デモ一覧に戻る</span></a><br>
   <span class="demo-badge" data-i18n="demo_badge">⭐ Sprint 1 NEW · お悩み問診 → AI 施術マッチング</span>
 
+  <!-- MVP-0 信頼オンボーディング: レビュー0件でも「中立・検証」を第一印象に(コールドスタート) -->
+  <div style="background:linear-gradient(135deg,#fff,#F0F9F4);border:1.5px solid #B8E0CE;border-radius:14px;padding:14px 16px;margin-bottom:16px">
+    <div style="font-size:13.5px;color:#36454F;font-weight:700;margin-bottom:10px;line-height:1.6">💭「何を信じればよかったの」— その不安に、<span style="color:#3D8B72">検証</span>から応えます。</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px">
+      <span style="font-size:11.5px;font-weight:700;background:#F0F9F4;color:#3D8B72;border:1px solid #DDF1E5;border-radius:8px;padding:4px 10px">🆓 無料</span>
+      <span style="font-size:11.5px;font-weight:700;background:#F0F9F4;color:#3D8B72;border:1px solid #DDF1E5;border-radius:8px;padding:4px 10px">🙈 匿名・登録なし</span>
+      <span style="font-size:11.5px;font-weight:700;background:#F0F9F4;color:#3D8B72;border:1px solid #DDF1E5;border-radius:8px;padding:4px 10px">🔬 AI＋キュレーター検証</span>
+      <span style="font-size:11.5px;font-weight:700;background:#FEF8E7;color:#B8881A;border:1px solid #E8C547;border-radius:8px;padding:4px 10px">⚖️ 広告順位を売りません</span>
+    </div>
+    <div style="font-size:11px;color:#9AA7AF;line-height:1.6">高評価のお願いは一切しません。良い体験も、そうでなかった体験も、検証された事実だけをお見せします（中立）。<span style="color:#C44536">悪いレビューも消しません。</span></div>
+  </div>
+
   <div class="stepper">
     <div class="step-pip current" data-pip="1"></div>
     <div class="step-pip" data-pip="2"></div>
@@ -325,6 +337,12 @@ footer { text-align: center; font-size: 10px; color: var(--charcoal-300); paddin
   <section class="panel" data-panel="4">
     <div class="step-meta" data-i18n="s4_meta">STEP 4 / 4 · 結果</div>
     <h1 class="step-h" data-i18n="s4_h">あなたへのおすすめ</h1>
+    <!-- MVP-0 検証ラベル: AIは1次提案、順位は人が決めた検証スコア、広告は売らない -->
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+      <span style="font-size:11px;font-weight:800;background:#F0F9F4;color:#3D8B72;border:1px solid #DDF1E5;border-radius:8px;padding:4px 10px">🤖 AI 1次提案</span>
+      <span style="font-size:11px;font-weight:800;background:#FEF8E7;color:#B8881A;border:1px solid #E8C547;border-radius:8px;padding:4px 10px">👥 キュレーター2名 再確認・IAA≥80%</span>
+      <span style="font-size:11px;font-weight:800;background:#f8fafb;color:#5A6B75;border:1px solid #e3e8ec;border-radius:8px;padding:4px 10px">⚖️ 広告順位なし（中立）</span>
+    </div>
     <div id="result-body"></div>
   </section>
 </main>
