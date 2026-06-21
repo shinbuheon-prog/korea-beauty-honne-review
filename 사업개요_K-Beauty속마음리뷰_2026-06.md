@@ -2,7 +2,7 @@
 
 ### 韓国美容 本音(ホンネ)レビュー Platform
 **클래스메소드코리아 신규사업 · 제2회 Classmethod AI Contest C부문(창출) 응모**
-*v1.0 (2026-06) · 작성: 신부헌 (Shin Buheon) · shin.buheon@classmethod.kr*
+*v1.2 (2026-06-21 갱신) · 작성: 신부헌 (Shin Buheon) · shin.buheon@classmethod.kr*
 
 ---
 
