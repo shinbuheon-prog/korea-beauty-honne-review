@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIマルチエージェント運営体制 · 韓国美容 本音レビュー</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --mint:#2E9E6B; --mint-d:#1f6f4a; --mint-bg:#F6FBF8; --mint-line:#DDF1E5;
+    --gold:#C9A227; --gold-d:#9a7b10; --ink:#1f2a30; --gray:#5b6770; --gray-l:#8a949c;
+    --warm:#FBF9F6; --blue:#2b6cb0; --card:#fff; --shadow:0 6px 22px rgba(31,42,48,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--ink);font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:0 18px}
+  .hero{background:linear-gradient(135deg,#16352a,#1f6f4a);color:#fff;padding:46px 0 40px;text-align:center}
+  .hero .eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.85;color:#bfe8d4}
+  .hero h1{font-size:30px;font-weight:900;margin:10px 0 8px;line-height:1.3}
+  .hero p{font-size:14px;opacity:.92;margin:0;max-width:680px;margin:0 auto}
+  .hero .meta{font-size:11.5px;opacity:.7;margin-top:14px}
+  section{padding:34px 0 6px}
+  .stit{font-size:18.5px;font-weight:900;color:var(--ink);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .stit .n{background:linear-gradient(135deg,var(--mint),var(--mint-d));color:#fff;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0}
+  .ssub{font-size:13px;color:var(--gray);margin:2px 0 16px 40px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .card{background:var(--card);border:1px solid var(--mint-line);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow)}
+  .card h4{margin:0 0 6px;font-size:13.5px;font-weight:800;color:var(--mint-d)}
+  .card p{margin:0;font-size:12px;color:#3a444b;line-height:1.6}
+  /* 조직도 */
+  .org{background:var(--mint-bg);border:1px solid var(--mint-line);border-radius:16px;padding:20px 16px;text-align:center}
+  .node{display:inline-block;background:#fff;border:1.5px solid var(--mint);border-radius:11px;padding:9px 18px;font-weight:800;font-size:13.5px;color:var(--mint-d);box-shadow:var(--shadow)}
+  .node.owner{background:linear-gradient(135deg,#1f6f4a,#2E9E6B);color:#fff;border-color:#1f6f4a;font-size:14.5px}
+  .node.deputy{border-color:var(--gold);color:var(--gold-d)}
+  .vline{width:2px;height:18px;background:var(--mint);margin:0 auto}
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:6px}
+  .tcard{background:#fff;border:1px solid var(--mint-line);border-radius:10px;padding:9px 7px;text-align:left}
+  .tcard .tname{font-size:11.5px;font-weight:800;color:var(--ink)}
+  .tcard .tlead{font-size:10px;color:var(--mint-d);font-weight:700;margin-top:2px}
+  .tcard .tstaff{font-size:9.5px;color:var(--gray-l)}
+  /* 워크플로우 */
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:6px}
+  .step{flex:1;min-width:150px;background:#fff;border:1px solid var(--mint-line);border-radius:11px;padding:12px 12px;position:relative}
+  .step .sn{font-size:10px;font-weight:800;color:var(--mint);letter-spacing:.08em}
+  .step h5{margin:4px 0 5px;font-size:13px;font-weight:800;color:var(--ink)}
+  .step p{margin:0;font-size:11px;color:#3a444b;line-height:1.55}
+  .arrow{align-self:center;color:var(--mint);font-size:18px;font-weight:900;padding:0 6px}
+  .badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;margin:2px 3px 0 0}
+  .b-mint{background:#EAF7F0;color:var(--mint-d)}
+  .b-gold{background:#FBF4DC;color:var(--gold-d)}
+  .b-blue{background:#E8F0FA;color:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:11px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--mint-line)}
+  th{background:var(--mint-bg);font-weight:800;color:var(--mint-d);font-size:11.5px}
+  td{color:#3a444b}
+  .callout{background:var(--mint-bg);border-left:4px solid var(--mint);border-radius:0 10px 10px 0;padding:13px 16px;font-size:12.5px;color:#2a3b33;margin-top:10px}
+  .callout b{color:var(--mint-d)}
+  .gold-call{background:#FCF8EC;border-left-color:var(--gold)}
+  .gold-call b{color:var(--gold-d)}
+  footer{text-align:center;padding:30px 0 40px;color:var(--gray-l);font-size:11px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}.team-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">CLASSMETHOD KOREA · 新規事業 · C 創出部門</div>
+    <h1>AI マルチエージェントで作る<br>「検証」プラットフォーム</h1>
+    <p>1 人の担当者が、<b>8 チームの専門 AI エージェント + クロスベンダー検証(Codex)</b>を率いて新規事業を構築・検証する運営体制。「検証された信頼を売る」事業を、AI 自身が検証しながら作る ── C 部門のドッグフーディング。</p>
+    <div class="meta">韓国美容 本音(ホンネ)レビュー · 運営体制 補足資料 · 2026-06</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="stit"><span class="n">1</span>なぜ AI×AI で作るのか(背景)</div>
+    <div class="ssub">少人数でも、大組織並みの多角検証と意思決定スピードを両立する。</div>
+    <div class="grid2">
+      <div class="card"><h4>🧍 1 人 ≒ 1 チームの限界</h4><p>新規事業は財務・法務・CX・開発・営業…と論点が多角的。1 人では視点が偏り、見落としが生まれる。専門レビューを外注すると遅く・高コスト。</p></div>
+      <div class="card"><h4>🤖 解 = 専門ペルソナの並列化</h4><p>8 つの専門 AI エージェント(リーダー+実務者の 2 モード)が並列でレビュー。さらに<b>別ベンダー(OpenAI Codex)</b>が事実値を独立再導出し、単一ベンダーの死角を潰す。</p></div>
+    </div>
+    <div class="callout">本事業の正体は <b>「検証プラットフォーム」</b>(検証された信頼を売る)。その事業を <b>AI マルチエージェントが検証しながら構築</b>すること自体が、C 部門「創出」の実証(ドッグフーディング)になる。</div>
+  </section>
+
+  <section>
+    <div class="stit"><span class="n">2</span>組織図 ── オーナー × 副代表 × 8 チーム</div>
+    <div class="ssub">オーナー(総括)が副代表を介して 8 チームを指示。各チームはリーダー(コーチ・判定)+実務者(産出)の 2 モード。</div>
+    <div class="org">
+      <div class="node owner">👤 オーナー(総括・意思決定)</div>
+      <div class="vline"></div>
+      <div class="node deputy">🧭 副代表(COO)<code style="font-size:10px;color:#999">kbeauty-deputy</code> — 8 チーム取りまとめ・ダッシュボード更新</div>
+      <div class="vline"></div>
+      <div class="team-grid">
+        <div class="tcard"><div class="tname">💰 財務</div><div class="tlead">リーダー 윤재호 CFO</div><div class="tstaff">実務 민서연 FP&amp;A</div></div>
+        <div class="tcard"><div class="tname">🎨 デザイン</div><div class="tlead">リーダー 정하린</div><div class="tstaff">実務 강도윤 UI</div></div>
+        <div class="tcard"><div class="tname">💬 CX</div><div class="tlead">リーダー 오세진</div><div class="tstaff">実務 유카리 JP CS</div></div>
+        <div class="tcard"><div class="tname">⚙️ 開発</div><div class="tlead">リーダー 박태오</div><div class="tstaff">実務 한결 FullStack</div></div>
+        <div class="tcard"><div class="tname">🧭 戦略</div><div class="tlead">リーダー 임수아</div><div class="tstaff">実務 도현우 アナリスト</div></div>
+        <div class="tcard"><div class="tname">🤝 営業</div><div class="tlead">リーダー 최강민</div><div class="tstaff">実務 나오미 提携</div></div>
+        <div class="tcard"><div class="tname">⚖️ 法務</div><div class="tlead">リーダー 장윤서 弁護士</div><div class="tstaff">実務 이준 コンプラ</div></div>
+        <div class="tcard"><div class="tname">📣 マーケ</div><div class="tlead">リーダー 고은별</div><div class="tstaff">実務 사쿠라 コンテンツ</div></div>
+      </div>
+    </div>
+    <div class="callout">各チーム = <b>1 エージェント</b>に「リーダー(検収・コーチ・判定)」と「実務者(コード/コピー/表を直接産出)」の <b>2 モードを内蔵</b>。ペルソナは役割演技(role-play)であり実在人物ではない。</div>
+  </section>
+
+  <section>
+    <div class="stit"><span class="n">3</span>クロスベンダー検証ワークフロー(正直性ループ)</div>
+    <div class="ssub">Claude(8 チーム)が作り、OpenAI Codex が REFUTE-first で独立再検証。各レイヤーが別種の欠陥を捕捉。</div>
+    <div class="flow">
+      <div class="step"><div class="sn">STEP 1</div><h5>feat 草案</h5><p>担当エージェントが文書・コード・数値を起案。</p></div>
+      <div class="arrow">▶</div>
+      <div class="step"><div class="sn">STEP 2</div><h5>自己検証(8 チーム)</h5><p>各チームがトーン・論理を REFUTE-first で点検。<span class="badge b-mint">トーン・論理</span></p></div>
+      <div class="arrow">▶</div>
+      <div class="step"><div class="sn">STEP 3</div><h5>Codex 交差検証</h5><p>別ベンダー(OpenAI)が一次出典から事実値を独立再導出。<span class="badge b-blue">事実値・1 次出典</span></p></div>
+      <div class="arrow">▶</div>
+      <div class="step"><div class="sn">STEP 4</div><h5>オーナー・ゲート</h5><p>ドメイン判断・最終承認。<span class="badge b-gold">ドメイン判断</span></p></div>
+    </div>
+    <div class="callout gold-call">3 層は<b>それぞれ別種の欠陥を捕捉</b>:自己検証=トーン/論理(事実値は見逃す)・Codex=1 次出典の事実値(ドメイン意味は見逃す)・オーナー=ドメイン判断。「検証は単一レイヤーでは終わらない」── これが本事業の哲学そのもの。</div>
+    <div class="grid2" style="margin-top:13px">
+      <div class="card"><h4>📐 REFUTE-first 規約(AGENTS.md)</h4><p>Codex は「同意せず反証せよ」。固定事実(canonical 数値・5KPI)から独立再導出し、不一致なら REFUTED。「多分正しい」は PASS 事由にしない。</p></div>
+      <div class="card"><h4>🔁 実績:正直性ループ</h4><p>1 セッションで「出典≠内容」「2 次を 1 次と誤認」「過大表現」等を Codex が反復捕捉 → 全て即修正。検証事業が自社文書から検証を通す。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stit"><span class="n">4</span>短縮指示文 ── オーナーの操作系</div>
+    <div class="ssub">自然言語の短い指示で 8 チーム fan-out・実務産出・取りまとめを駆動。</div>
+    <table>
+      <tr><th style="width:34%">指示文</th><th>動作</th><th style="width:20%">担当</th></tr>
+      <tr><td><b>「検収 R{N}」</b></td><td>8 チーム並列 fan-out → 各台帳更新</td><td>8 チーム・リーダー</td></tr>
+      <tr><td><b>「{チーム} 検収」</b></td><td>単一チーム検収 → 当該台帳更新</td><td>該当リーダー</td></tr>
+      <tr><td><b>「{チーム} 実務者モードで {作業}」</b></td><td>実際の産出物(コード/コピー/表)を直接作成</td><td>該当実務者</td></tr>
+      <tr><td><b>「副代表 取りまとめ」</b></td><td>8 台帳 → 総合要約 + ダッシュボード更新</td><td>副代表</td></tr>
+      <tr><td><b>「Codex 検証 {項目}」</b></td><td>クロスベンダー検証ハンドオフ作成</td><td>オーナー実行(別 CLI)</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="stit"><span class="n">5</span>オーナー・ダッシュボード ── 進捗の一元可視化</div>
+    <div class="ssub">8 チームの台帳(発見→対処→状態)を副代表が取りまとめ、信号灯+バージョンで一望。</div>
+    <div class="flow">
+      <div class="step"><div class="sn">入力</div><h5>8 チーム台帳</h5><p>各チームの発見・対処・状態を累積記録(teams/*.md)。</p></div>
+      <div class="arrow">▶</div>
+      <div class="step"><div class="sn">集約</div><h5>副代表 取りまとめ</h5><p>8 台帳を総合 → オーナー報告 + スコアカード。</p></div>
+      <div class="arrow">▶</div>
+      <div class="step"><div class="sn">出力</div><h5>ダッシュボード</h5><p>信号灯(🟢🟡🔴)・Top リスク・バージョン管理(dashboard.html)。</p></div>
+    </div>
+    <div class="callout">品質保証 = <b>QA 5 レイヤー + Codex クロスベンダー検証</b>。提出前・数値・デモ・スペックはクロス検証 PASS が必須。保存境界(出典・履歴)は無批判置換せず正直性を担保。</div>
+  </section>
+
+  <section>
+    <div class="stit"><span class="n">6</span>C 部門としての意義</div>
+    <div class="ssub">「何を創出したか」── 再利用可能な AI 運営テンプレート。</div>
+    <div class="grid2">
+      <div class="card"><h4>① AI×AI で事業を構築</h4><p>8 チーム(Claude)+ クロスベンダー(Codex)で、1 人でも多角検証・高速意思決定。新規事業の<b>運営体制そのものが成果物</b>。</p></div>
+      <div class="card"><h4>② 検証を検証で作る</h4><p>「検証された信頼を売る」事業を、AI が自社文書から検証を通しながら構築。事業の哲学と作り方が一致(ドッグフーディング)。</p></div>
+      <div class="card"><h4>③ 横展開可能なテンプレート</h4><p>ペルソナ名簿・短縮指示文・クロス検証規約は、対象を差し替えるだけで他の新規事業にも適用できる<b>運営 OS</b>。</p></div>
+      <div class="card"><h4>④ コスト・スピード優位</h4><p>専門レビューの外注なし。Bedrock・OSS で cost-free に内製。提出前の正直性ゲートを AI が自動で回す。</p></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  韓国美容 本音(ホンネ)レビュー · AI マルチエージェント運営体制 補足資料 · クラスメソッドコリア 新規事業<br>
+  ※ ペルソナは役割演技であり実在人物ではありません。
+</footer>
+
+</body>
+</html>
