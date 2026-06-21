@@ -58,7 +58,22 @@ P1_2_PATH = PROMPTS_DIR / "p1-2_ten_items_extractor_v1.md"
 RESULTS_DIR = Path(__file__).resolve().parent / "_results"
 
 # Anthropic models — 메모리 (claude-api skill) 권장: 1M context 필요 없으면 Sonnet 4.6 / 4.5
-MODEL_ID = "claude-sonnet-4-6"
+MODEL_ID = "claude-sonnet-4-6"  # 기본 모델 (--model 로 오버라이드)
+
+# CG-3 경량모델 벤치마크(원칙 D·E): 별칭 → 모델 ID
+MODEL_ALIASES = {
+    "haiku": "claude-haiku-4-5-20251001",
+    "sonnet": "claude-sonnet-4-6",
+    "opus": "claude-opus-4-8",
+}
+
+# 참고 단가(USD / 100만 토큰). ⚠️ 2026-01 추정·변동 가능 — 실행 전 공식 가격표로 갱신할 것.
+# 비교의 핵심은 절대값이 아니라 모델 간 배율(Haiku ≈ Sonnet input 의 1/3).
+MODEL_PRICING_USD = {
+    "claude-haiku-4-5-20251001": {"input": 1.0, "output": 5.0},
+    "claude-sonnet-4-6": {"input": 3.0, "output": 15.0},
+    "claude-opus-4-8": {"input": 15.0, "output": 75.0},
+}
 MAX_TOKENS = 2048
 THINKING_BUDGET = 0  # extended thinking off — 구조화 출력은 thinking 필요 없음
 
@@ -195,6 +210,7 @@ def call_anthropic(
     client: Any,
     system_prompt: str,
     user_message: str,
+    model: str,
 ) -> tuple[str, dict[str, int], float]:
     cache_marker = (
         [{"type": "text", "text": system_prompt, "cache_control": {"type": "ephemeral"}}]
@@ -204,7 +220,7 @@ def call_anthropic(
 
     t0 = time.time()
     response = client.messages.create(
-        model=MODEL_ID,
+        model=model,
         max_tokens=MAX_TOKENS,
         system=cache_marker,
         messages=[{"role": "user", "content": user_message}],
@@ -232,13 +248,14 @@ def run_tests(
     p1_1_system: str | None,
     p1_2_system: str | None,
     client: Any,
+    model: str,
 ) -> list[TestResult]:
     results: list[TestResult] = []
     for case in cases:
         if p1_1_system:
             print(f"[p1-1] {case.review_id} ... ", end="", flush=True)
             raw, tokens, latency = call_anthropic(
-                client, p1_1_system, build_user_message_p1_1(case)
+                client, p1_1_system, build_user_message_p1_1(case), model
             )
             parsed, perr = parse_json_output(raw)
             match, mismatches = (False, [perr or "parse failed"])
@@ -265,7 +282,7 @@ def run_tests(
         if p1_2_system:
             print(f"[p1-2] {case.review_id} ... ", end="", flush=True)
             raw, tokens, latency = call_anthropic(
-                client, p1_2_system, build_user_message_p1_2(case)
+                client, p1_2_system, build_user_message_p1_2(case), model
             )
             parsed, perr = parse_json_output(raw)
             match, mismatches = (False, [perr or "parse failed"])
@@ -329,11 +346,11 @@ def summarize(results: list[TestResult]) -> dict[str, Any]:
     return by_prompt
 
 
-def write_markdown_report(summary: dict[str, Any], results: list[TestResult], out_path: Path) -> None:
+def write_markdown_report(summary: dict[str, Any], results: list[TestResult], out_path: Path, model: str) -> None:
     lines = [
         f"# W2 AI Test Report — {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
         "",
-        f"**Model**: `{MODEL_ID}`  ",
+        f"**Model**: `{model}`  ",
         f"**Calibration set**: N={len({r.case_id for r in results})}",
         "",
         "## Pass/Fail Summary",
@@ -357,6 +374,18 @@ def write_markdown_report(summary: dict[str, Any], results: list[TestResult], ou
             f"| {prompt_id} | {bp['input_tokens']:,} | {bp['output_tokens']:,} | "
             f"{bp['cache_creation_tokens']:,} | {bp['cache_read_tokens']:,} | {cache_hit:.0%} |"
         )
+
+    pricing = MODEL_PRICING_USD.get(model)
+    if pricing:
+        lines += ["", "## 単位経済 — 推定コスト (⚠️ 参考単価·変動あり)", "",
+                  f"単価(USD/1M tok): input ${pricing['input']} · output ${pricing['output']}", "",
+                  "| Prompt | Input tok | Output tok | 推定 USD | 1件あたり USD |",
+                  "|---|---|---|---|---|"]
+        for prompt_id, bp in summary.items():
+            in_tok = bp["input_tokens"] + bp["cache_read_tokens"]
+            cost = in_tok / 1e6 * pricing["input"] + bp["output_tokens"] / 1e6 * pricing["output"]
+            per_case = cost / bp["total"] if bp["total"] else 0
+            lines.append(f"| {prompt_id} | {in_tok:,} | {bp['output_tokens']:,} | ${cost:.4f} | ${per_case:.4f} |")
 
     lines += ["", "## Mismatches", ""]
     for prompt_id, bp in summary.items():
@@ -389,7 +418,13 @@ def main() -> int:
     parser.add_argument("--only", choices=["p1-1", "p1-2"], help="단일 프롬프트만 실행")
     parser.add_argument("--cases", help="특정 case_id 콤마 구분 (예: cal-001,cal-005)")
     parser.add_argument("--dry-run", action="store_true", help="API 호출 없이 프롬프트 로드만 검증")
+    parser.add_argument("--model", default="sonnet",
+                        help="모델 별칭(haiku/sonnet/opus) 또는 전체 ID. CG-3 경량 벤치: --model haiku")
     args = parser.parse_args()
+
+    model_id = MODEL_ALIASES.get(args.model, args.model)
+    model_slug = args.model if args.model in MODEL_ALIASES else "custom"
+    print(f"Model: {model_id}  (alias: {args.model})")
 
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key and not args.dry_run:
@@ -422,16 +457,17 @@ def main() -> int:
         return 2
 
     client = anthropic.Anthropic(api_key=api_key)
-    results = run_tests(cases, p1_1_system, p1_2_system, client)
+    results = run_tests(cases, p1_1_system, p1_2_system, client, model_id)
     summary = summarize(results)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    json_path = RESULTS_DIR / f"w2_ai_test_{ts}.json"
-    md_path = RESULTS_DIR / f"w2_ai_test_{ts}.md"
+    json_path = RESULTS_DIR / f"w2_ai_test_{model_slug}_{ts}.json"
+    md_path = RESULTS_DIR / f"w2_ai_test_{model_slug}_{ts}.md"
     json_path.write_text(
         json.dumps(
             {
+                "model": model_id,
                 "summary": summary,
                 "results": [
                     {
@@ -455,7 +491,7 @@ def main() -> int:
         ),
         encoding="utf-8",
     )
-    write_markdown_report(summary, results, md_path)
+    write_markdown_report(summary, results, md_path, model_id)
 
     print()
     print("=" * 60)

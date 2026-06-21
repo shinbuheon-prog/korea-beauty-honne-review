@@ -57,10 +57,29 @@
 |----|------|--------|--------|
 | **CG-1** | A·B | 비용 대장 템플릿: provider × team × workflow 매트릭스 + 작업단위 단가 칸 | 시트/표 |
 | **CG-2** | C | Top 비용 워크플로 식별: 8팀 fan-out·Codex 토큰 1회 측정 | 측정 메모 |
-| **CG-3** | D·E | 문진 라우터 경량모델 벤치마크: framework v1.4 골든셋 N=15로 Haiku 일치율 측정 → 디폴트 확정 | 벤치 리포트 |
+| **CG-3** | D·E | 문진 라우터 경량모델 벤치마크: framework v1.4 골든셋 N=15로 Haiku 일치율 측정 → 디폴트 확정 | 🟢 하네스 구현완료(`w2_ai_test.py --model`)·실측 대기 |
 | **CG-4** | F | 예외 승급 라우팅 규칙 명문화: 성형·법무·수치 = 상위+Codex | c-6_model_router.md 반영 |
 | **CG-5** | G | 모델 재가격화 체크리스트: 신모델 출시 시 재배치 SOP | 체크리스트 |
 | **CG-6** | H | 단일 모델 정책 게이트: framework/AGENTS에 모델 배정표 1곳 통합 | 배정표 |
+
+### 3-1. CG-3 실행 프로토콜 (하네스 구현완료 · 실측 대기)
+
+경량모델 벤치마크 하네스는 [`scripts/w2_ai_test.py`](../../scripts/w2_ai_test.py)에 `--model` 인자로 구현 완료(haiku/sonnet/opus 별칭). 골든셋 N=15(ground_truth)와 AI 판정의 **일치율·토큰·추정비용**을 동시 측정한다.
+
+```bash
+# 1) 실측에는 API 키 필요 (현재 미설정 → dry-run까지 검증 완료)
+export ANTHROPIC_API_KEY=sk-ant-...
+
+# 2) 경량(Haiku)·기준(Sonnet) 각각 실행 → 모델별 리포트 생성
+python scripts/w2_ai_test.py --model haiku    # _results/w2_ai_test_haiku_*.md
+python scripts/w2_ai_test.py --model sonnet   # _results/w2_ai_test_sonnet_*.md
+
+# 3) 판정: 두 리포트의 Match Rate · Phase 1 Gate(≥70%) · 1件あたり USD 비교
+```
+
+**디폴트 확정 규칙**: Haiku가 일치율 **≥70% 게이트 통과** → 문진 1차분류·집계 디폴트를 Haiku로 다운시프트(원칙 E). **미통과** → Sonnet 유지 + 미스 케이스로 프롬프트 보강 후 재측정(원칙 D의 「받아들일 만한 결과」 미달).
+
+> ⚠️ **정직성**: 실측 일치율 수치는 **API 키 실행 후에만** 확정. 현 단계 = 하네스·프로토콜 구현 + dry-run(골든셋 로드·채점 로직) 검증까지. 「Haiku로 충분」 단정 금지 — 측정이 답한다.
 
 ---
 
