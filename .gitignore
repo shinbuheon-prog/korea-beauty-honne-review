@@ -47,5 +47,8 @@ scripts/_results/
 # Cloudflare Pages deployment artifacts (rebuilt locally each time)
 demo/*.zip
 
+# 생성물(PDF/PPTX) — HTML/MD가 마스터, 산출물은 로컬 보관(재생성 가능)
+_artifacts/
+
 # 1-회용 cleanup 스크립트 (anonymize, 한국어→일본어 일괄 변환)
 scripts/_anonymize_*.py
