@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><!-- B2B コンセプト目업: 検索除外 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クリニック向け 本音シグナル ダッシュボード（コンセプト） · 韓国美容 本音レビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--mint-50:#F0F9F4;--mint-100:#DDF1E5;--mint-200:#B8E0CE;--mint-400:#7FCFB1;--mint-600:#5BB89A;--mint-800:#3D8B72;--ch900:#1F2A30;--ch700:#36454F;--ch500:#5A6B75;--ch300:#9AA7AF;--warm:#FCFCFA;--gold:#D9A441;--goldL:#FEF8E7;--red:#C44536;--redL:#FBEDEC;--shadow:0 2px 10px rgba(31,42,48,.06);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Noto Sans JP",system-ui,sans-serif;background:linear-gradient(135deg,var(--mint-50),var(--warm) 55%,var(--mint-100));color:var(--ch700);line-height:1.6;min-height:100vh}
+header{position:sticky;top:0;z-index:50;background:rgba(252,252,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--mint-100);padding:11px 16px}
+.h-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.h-logo{width:30px;height:30px;border-radius:50%;background:var(--mint-400);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow)}
+.h-title{font-size:13.5px;font-weight:900;color:var(--ch900)}
+.h-sub{font-size:10px;color:var(--mint-800);font-weight:600}
+.badge{margin-left:auto;font-size:10px;background:var(--goldL);color:#B8881A;border:1px solid #E8C547;border-radius:11px;padding:3px 10px;font-weight:700}
+main{max-width:920px;margin:0 auto;padding:18px 16px 50px}
+.lead{font-size:13px;color:var(--ch500);margin-bottom:16px}
+.lead b{color:var(--ch900)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1.5px solid var(--mint-100);border-radius:14px;padding:13px 12px;text-align:center;box-shadow:var(--shadow)}
+.kpi .n{font-size:21px;font-weight:900;color:var(--mint-800)}
+.kpi .n.warn{color:#B8881A}
+.kpi .l{font-size:10.5px;color:var(--ch500);font-weight:600;margin-top:3px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-bottom:14px}
+.card{background:#fff;border:1.5px solid var(--mint-100);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow)}
+.stitle{font-size:13px;font-weight:900;color:var(--ch900);margin-bottom:11px;display:flex;align-items:center;gap:6px}
+.intent{display:flex;flex-direction:column;gap:8px}
+.intent-row{display:flex;align-items:center;gap:9px}
+.intent-row .kw{font-size:11.5px;color:var(--ch700);min-width:96px}
+.bar{flex:1;height:8px;background:var(--mint-50);border-radius:5px;overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--mint-600);border-radius:5px}
+.intent-row .v{font-size:10.5px;color:var(--ch500);min-width:30px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{text-align:left;color:var(--ch500);font-weight:700;font-size:10.5px;padding:5px 6px;border-bottom:1.5px solid var(--mint-100)}
+td{padding:6px 6px;border-bottom:1px solid var(--mint-50)}
+.vbadge{font-size:10px;font-weight:800;border-radius:7px;padding:2px 7px}
+.vbadge.ok{background:#e8faf5;color:#089174}
+.vbadge.pr{background:var(--redL);color:var(--red)}
+.cnt{display:flex;gap:9px;margin-bottom:11px;flex-wrap:wrap}
+.cnt span{font-size:11.5px;font-weight:800;border-radius:8px;padding:5px 11px}
+.cnt .pass{background:#e8faf5;color:#089174}
+.cnt .prc{background:var(--redL);color:var(--red)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.mini{background:#fff;border:1.5px solid var(--mint-100);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.mini .t{font-size:11px;font-weight:800;color:var(--ch700);margin-bottom:7px}
+.mini .big{font-size:18px;font-weight:900;color:var(--mint-800)}
+.mini .s{font-size:10px;color:var(--ch300);margin-top:2px}
+.gauge{background:linear-gradient(135deg,#fff,var(--mint-50));border:1.5px solid var(--mint-200);border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.gauge .ico{font-size:26px}
+.gauge .gt{font-size:12.5px;font-weight:900;color:var(--mint-800)}
+.gauge .gs{font-size:11px;color:var(--ch500)}
+.neutral{background:var(--goldL);border:1.5px solid #E8C547;border-radius:12px;padding:11px 14px;font-size:11.5px;color:#7a5e12;line-height:1.6}
+footer{max-width:920px;margin:0 auto;padding:18px 16px;font-size:11px;color:var(--ch500);text-align:center}
+footer a{color:var(--mint-800)}
+@media(max-width:680px){.kpi-row{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="h-inner">
+  <div class="h-logo">🌿</div>
+  <div><div class="h-title">本音シグナル ダッシュボード</div><div class="h-sub">クリニック向け B2B セールスインテリジェンス</div></div>
+  <span class="badge">🔮 Phase 2 コンセプト目업</span>
+</div></header>
+
+<main>
+  <div class="lead">送客で終わりません — <b>検証された本音データが、貴院の運営資産になる。</b><br>「今、日本人が何を検討しているか」を可視化し、ミスマッチを先に埋める（※ 広告順位は売りません・匿名集計のみ）。</div>
+
+  <!-- ① KPIストリップ -->
+  <div class="kpi-row">
+    <div class="kpi"><div class="n">142</div><div class="l">検証通過 本音</div></div>
+    <div class="kpi"><div class="n">88%</div><div class="l">本音比率（PR除外後）</div></div>
+    <div class="kpi"><div class="n">23</div><div class="l">本音経由 来院（前月比+18%）</div></div>
+    <div class="kpi"><div class="n warn">30–60分</div><div class="l">平均待ち時間 band</div></div>
+  </div>
+
+  <div class="grid2">
+    <!-- ② インテント信号パネル -->
+    <div class="card">
+      <div class="stitle">📡 需要シグナル（今、検討中の日本人）<span style="font-size:10px;font-weight:600;color:var(--ch300)">※匿名集計</span></div>
+      <div class="intent">
+        <div class="intent-row"><span class="kw">スキンブースター</span><div class="bar"><i style="width:86%"></i></div><span class="v">高</span></div>
+        <div class="intent-row"><span class="kw">ウルセラ/HIFU</span><div class="bar"><i style="width:72%"></i></div><span class="v">高</span></div>
+        <div class="intent-row"><span class="kw">ボトックス</span><div class="bar"><i style="width:54%"></i></div><span class="v">中</span></div>
+        <div class="intent-row"><span class="kw">糸リフト</span><div class="bar"><i style="width:38%"></i></div><span class="v">中</span></div>
+        <div class="intent-row"><span class="kw">シミ取り</span><div class="bar"><i style="width:25%"></i></div><span class="v">低</span></div>
+      </div>
+      <div style="font-size:10.5px;color:var(--ch300);margin-top:9px">問診→推奨の動線で発生した「検討シグナル」。<b>順位ではなく未充足需要</b>を示します。</div>
+    </div>
+    <!-- ⑤ 認証バッジ ゲージ -->
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="gauge" style="margin-bottom:10px">
+        <div class="ico">🌿</div>
+        <div><div class="gt">本音認証バッジ 維持中</div><div class="gs">IAA ≥80% ダブルチェック合格</div></div>
+      </div>
+      <div style="font-size:10.5px;color:var(--ch500);line-height:1.6">条件（レビュー品質・再来院）未達で<b style="color:var(--red)">剥奪</b>。お金で買えず、品質でのみ得られる希少ライセンス。</div>
+    </div>
+  </div>
+
+  <!-- ③ 検証後기 現況 -->
+  <div class="card" style="margin-bottom:14px">
+    <div class="stitle">🔍 検証後기 現況</div>
+    <div class="cnt">
+      <span class="pass">✓ 検証通過 142件</span>
+      <span class="prc">⚠ PR判定で非公開 17件</span>
+      <span style="background:#f8fafb;color:var(--ch500)">IAA≥80% ダブルチェック済</span>
+    </div>
+    <table>
+      <thead><tr><th>項目</th><th>検証状態</th><th>IAA</th><th>更新</th></tr></thead>
+      <tbody>
+        <tr><td>ウルセラ（HIFU）</td><td><span class="vbadge ok">本音 S4</span></td><td>0.86</td><td>2日前</td></tr>
+        <tr><td>ボトックス・額</td><td><span class="vbadge ok">本音 S5</span></td><td>0.91</td><td>5日前</td></tr>
+        <tr><td>「名医おすすめ」投稿</td><td><span class="vbadge pr">PR判定·非公開</span></td><td>0.83</td><td>1週前</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ④ 運営レポート 3分割 -->
+  <div class="grid3">
+    <div class="mini"><div class="t">待ち時間 推移</div><div class="big">▼ -12分</div><div class="s">平日午前 +2枠の効果</div></div>
+    <div class="mini"><div class="t">通痛総合指標</div><div class="big">2.1/5</div><div class="s">同区平均 2.6 より低</div></div>
+    <div class="mini"><div class="t">再来院・紹介</div><div class="big">41%</div><div class="s">本音経由 来院の再訪意向</div></div>
+  </div>
+
+  <!-- 中立性 -->
+  <div class="neutral">⚖️ <b>中立性ファイアウォール</b>：本ダッシュボードは「広告順位・優先露出」を一切販売しません。表示は<b>検証データの客観集計・匿名需要シグナル</b>のみ。これは「順位を上げる対価」ではなく<b>「自院の運営を診断する眼」</b>です。<span style="color:var(--ch300)">（※ B2B インテリジェンスの適法境界は法務確認中）</span></div>
+</main>
+
+<footer>
+  🌿 <strong>韓国美容 本音レビュー</strong> · クラスメソッドコリア新規事業 · <b>Phase 2 コンセプト目업</b>（実データ・実装は検証後）<br>
+  本音認証(SaaS) → 運営レポート → 需要シグナル → 信頼検証API（美容医療版 Sansan）・<a href="index.html">← デモエントリー</a>
+</footer>
+</body>
+</html>
