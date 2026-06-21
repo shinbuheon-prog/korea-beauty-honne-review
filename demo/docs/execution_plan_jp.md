@@ -111,7 +111,7 @@
 | W24 | 12/5 | データライセンス (API trial) の検討 (Phase 2 オプション) | シン・ブホン + パートナー 2-3 件 | API trial 2 件達成 |
 | W25 | 12/12 | Phase 2B の KPI の 1 次検証 (CVR + LTV + 件数) | シン・ブホン + Cloudcode | KPI ≥ 80% 達成 |
 | W26 | 12/19 | Phase 2 (FY27) のトリガー検討会 (Yi Natsumi さん) | シン・ブホン + Yi Natsumi さん + クラスメソッドコリア | Phase 2 OK |
-| **W26** | **12/31** | **PoC 終了時点の 5 KPI 達成検証** + 会社投資判断 | シン・ブホン + Yi Natsumi さん | **5 KPI 中 3 つ以上達成 = Phase 2 トリガー完了** |
+| **W26** | **12/31** | **PoC 終了時点の 5 KPI 達成検証** + 会社投資判断 | シン・ブホン + Yi Natsumi さん | **トリガー(CVR・一致率 必須関門 + 残 2＋、一致率<70%=即STOP・CLAUDE canonical) = Phase 2 完了** |
 
 ### 4-3. Phase 2B の KPI 推移 (月別)
 
