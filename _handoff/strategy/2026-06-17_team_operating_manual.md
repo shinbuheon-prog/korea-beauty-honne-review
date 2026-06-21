@@ -2,6 +2,7 @@
 
 > 오너(총괄)가 부대표 + 8팀(리더·실무자) 멀티에이전트를 **어떻게 지시하고 운영하는지**의 표준 매뉴얼.
 > 설계 근거: [운영모델](2026-06-17_expert_team_operating_model.md) · 에이전트 정의: `.claude/agents/` · 진척 추적: [`_owner/`](../../_owner/README.md)
+> 💰 비용 거버넌스: [AI 운영 비용 거버넌스](2026-06-21_ai_cost_governance.md) — 8원칙 + 단위경제 공식(일치율=성공률). 실행 태스크 CG-1~6.
 > v1.0 (2026-06-17). 페르소나는 **가상 역할(role-play) 페르소나** — 실존 인물 아님.
 > **공유본(Google Docs)**: https://docs.google.com/document/d/134wI8L3eJfEZ81gjuDOb10rTmj3rNXhGPAQ1YX40ZlE/edit (이 MD가 정본·버전관리, Docs는 열람·공유 사본)
 

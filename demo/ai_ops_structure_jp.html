@@ -152,7 +152,28 @@
   </section>
 
   <section>
-    <div class="stit"><span class="n">6</span>C 部門としての意義</div>
+    <div class="stit"><span class="n">6</span>AI コスト・ガバナンス ── 単位経済で測る</div>
+    <div class="ssub">トークンコストを「単位経済」で管理。検証事業の効率は<b>一致率</b>で測る。</div>
+    <div class="grid2">
+      <div class="card"><h4>💰 コスト</h4><p>= 試行した作業数 × 試行あたりコスト<br><span style="color:var(--gray-l)">問診ルーティング・レビュー検証・Codex 交差検証…</span></p></div>
+      <div class="card"><h4>💎 価値</h4><p>= 成功した作業数 × 作業あたり価値<br><span style="color:var(--gray-l)">一致率 ≥70% 通過レビュー・送客 LTV…</span></p></div>
+    </div>
+    <table style="margin-top:13px">
+      <tr><th style="width:30%">原則</th><th>本事業への適用</th></tr>
+      <tr><td><b>A 支出を分解</b></td><td>Claude(8 チーム)/ Codex(API)/ monshin ルーター / インフラ別。チーム × ワークフロー単位で帰属</td></tr>
+      <tr><td><b>B 作業単位に翻訳</b></td><td>「検証レビュー 1 件 / 問診 1 件 / 交差検証 1 項目あたり」のコスト</td></tr>
+      <tr><td><b>C コスト集中点</b></td><td>最大トークン = 8 チーム fan-out 検収 + Codex 交差検証 から最適化</td></tr>
+      <tr><td><b>D ベンチマーク</b></td><td>framework v1.4 ゴールデンセットで「軽量モデルでも一致率を維持できるか」を検証</td></tr>
+      <tr><td><b>E デフォルト変更</b></td><td>ルーティン(集計・分類)は上位モデルで開始しない <span class="badge b-mint">monshin 皮膚 = 軽量</span></td></tr>
+      <tr><td><b>F 例外ルーティング</b></td><td>整形 深層検証・法務グレー・市場数値は意図的に上位 + Codex <span class="badge b-gold">monshin 整形 = 深層</span></td></tr>
+      <tr><td><b>G 再価格化</b></td><td>新モデル登場ごとに再配置。自動アップグレードでなくコスト最適化の契機</td></tr>
+      <tr><td><b>H 中央ゲート</b></td><td>各所バラバラでなく単一モデル方針(model_router + AGENTS.md)で統制</td></tr>
+    </table>
+    <div class="callout gold-call">検証事業の「成功した作業」= <b>一致率ゲート(≥70%)通過レビュー</b>。偽陽性(一致率 &lt; 70%)はコストだけ使い価値ゼロ → <b>STOP 規則と直結</b>。一致率は品質 KPI であり、同時に<b>単位経済の効率指標</b>。</div>
+  </section>
+
+  <section>
+    <div class="stit"><span class="n">7</span>C 部門としての意義</div>
     <div class="ssub">「何を創出したか」── 再利用可能な AI 運営テンプレート。</div>
     <div class="grid2">
       <div class="card"><h4>① AI×AI で事業を構築</h4><p>8 チーム(Claude)+ クロスベンダー(Codex)で、1 人でも多角検証・高速意思決定。新規事業の<b>運営体制そのものが成果物</b>。</p></div>
