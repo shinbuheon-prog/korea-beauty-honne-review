@@ -307,6 +307,28 @@ footer { text-align: center; font-size: 10px; color: var(--charcoal-300); paddin
     <div class="step-meta" data-i18n="s1_meta">STEP 1 / 4 · 複数選択可</div>
     <h1 class="step-h" data-i18n="s1_h">気になるお肌の悩みは？</h1>
     <p class="step-desc" data-i18n="s1_desc">当てはまるものをすべて選んでください。AI が悩みに合った施術と、本音レビュー評価の高いクリニックをご提案します。</p>
+    <div id="track-router" style="margin:2px 0 18px;padding:14px;border:1px solid #DDF1E5;border-radius:14px;background:#F6FBF8">
+      <div style="font-size:12.5px;font-weight:800;color:#1f6f4a;margin-bottom:9px" data-i18n="tr_q">どのタイプの施術をお考えですか？</div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap">
+        <button type="button" class="track-chip" data-track="light" onclick="selectTrack('light')" style="flex:1;min-width:150px;padding:11px;border:1.5px solid #DDF1E5;border-radius:11px;background:#fff;cursor:pointer;text-align:left;line-height:1.4">
+          <span style="font-size:12.5px;font-weight:700;color:#333">🧴 <span data-i18n="tr_light">肌ケア・プチ</span></span><br><span style="font-size:10.5px;font-weight:500;color:#888" data-i18n="tr_light_d">ダウンタイム少・気軽に</span>
+        </button>
+        <button type="button" class="track-chip" data-track="deep" onclick="selectTrack('deep')" style="flex:1;min-width:150px;padding:11px;border:1.5px solid #DDF1E5;border-radius:11px;background:#fff;cursor:pointer;text-align:left;line-height:1.4">
+          <span style="font-size:12.5px;font-weight:700;color:#333">🔬 <span data-i18n="tr_deep">整形・外科</span></span><br><span style="font-size:10.5px;font-weight:500;color:#888" data-i18n="tr_deep_d">不可逆・じっくり検証</span>
+        </button>
+      </div>
+      <div id="deep-notice" style="display:none;margin-top:12px;padding:12px;border-radius:11px;background:#fff;border:1px dashed #C9A227">
+        <div style="font-size:12px;font-weight:800;color:#9a7b10;margin-bottom:7px" data-i18n="dn_h">🔍 整形・外科は不可逆で高関与。本音検証も「深く」行います</div>
+        <ul style="margin:0;padding-left:17px;font-size:11.5px;line-height:1.75;color:#444">
+          <li data-i18n="dn1">段階的な詳細問診（不安・優先順位・ダウンタイム許容度）</li>
+          <li data-i18n="dn2">症例写真の時間軸検証（術前 / 直後 / 回復 / 最終）</li>
+          <li data-i18n="dn3">担当医の一貫性・再手術 / 修正の経験</li>
+          <li data-i18n="dn4">AI相談（施術比較・面談準備チェックリスト）※診断ではありません</li>
+          <li data-i18n="dn5">キュレーター2名による厳格検証（IAA 強化）</li>
+        </ul>
+        <div style="font-size:10.5px;color:#888;margin-top:7px" data-i18n="dn_note">※ 詳細トラックは順次提供（Phase 2）。まずは下記からお悩みをお選びください。</div>
+      </div>
+    </div>
     <div class="symptom-grid" id="symptom-grid"></div>
   </section>
 
@@ -385,6 +407,16 @@ const I18N = {
     brand: "韓国美容 本音レビュー", brand_sub: "お悩みから探す（問診）",
     back: "デモ一覧に戻る",
     demo_badge: "⭐ Sprint 1 NEW · お悩み問診 → AI 施術マッチング",
+    tr_q: "どのタイプの施術をお考えですか？",
+    tr_light: "肌ケア・プチ", tr_light_d: "ダウンタイム少・気軽に",
+    tr_deep: "整形・外科", tr_deep_d: "不可逆・じっくり検証",
+    dn_h: "🔍 整形・外科は不可逆で高関与。本音検証も「深く」行います",
+    dn1: "段階的な詳細問診（不安・優先順位・ダウンタイム許容度）",
+    dn2: "症例写真の時間軸検証（術前 / 直後 / 回復 / 最終）",
+    dn3: "担当医の一貫性・再手術 / 修正の経験",
+    dn4: "AI相談（施術比較・面談準備チェックリスト）※診断ではありません",
+    dn5: "キュレーター2名による厳格検証（IAA 強化）",
+    dn_note: "※ 詳細トラックは順次提供（Phase 2）。まずは下記からお悩みをお選びください。",
     s1_meta: "STEP 1 / 4 · 複数選択可", s1_h: "気になるお肌の悩みは？",
     s1_desc: "当てはまるものをすべて選んでください。AI が悩みに合った施術と、本音レビュー評価の高いクリニックをご提案します。",
     s2_meta: "STEP 2 / 4 · 1つ選択", s2_h: "ご予算の目安は？",
@@ -414,6 +446,16 @@ const I18N = {
     brand: "K-Beauty Honne Reviews", brand_sub: "Find by concern (Questionnaire)",
     back: "Back to demo list",
     demo_badge: "⭐ Sprint 1 NEW · Concern questionnaire → AI matching",
+    tr_q: "What type of procedure are you considering?",
+    tr_light: "Skin / minor", tr_light_d: "Low downtime, casual",
+    tr_deep: "Surgery / plastic", tr_deep_d: "Irreversible, verify deeply",
+    dn_h: "🔍 Surgery is irreversible & high-stakes. We verify honne more deeply:",
+    dn1: "Step-by-step detailed intake (concerns, priorities, downtime tolerance)",
+    dn2: "Case-photo timeline check (pre / post / recovery / final)",
+    dn3: "Surgeon consistency, revision / re-op history",
+    dn4: "AI consult (procedure comparison, consult-prep checklist) ※ not a diagnosis",
+    dn5: "2-curator strict verification (stronger IAA)",
+    dn_note: "※ Detailed track rolls out gradually (Phase 2). Please pick your concern below first.",
     s1_meta: "STEP 1 / 4 · Multiple choice", s1_h: "What are your skin concerns?",
     s1_desc: "Select all that apply. Our AI matches treatments to your concerns and recommends clinics with the best honne (honest) review scores.",
     s2_meta: "STEP 2 / 4 · Pick one", s2_h: "What's your budget?",
@@ -618,6 +660,16 @@ function logDiagnosis() {
 /* ============================================================
    Render: choices
 ============================================================ */
+function selectTrack(t){
+  document.querySelectorAll('.track-chip').forEach(c=>{
+    var on=c.dataset.track===t;
+    c.style.borderColor=on?'#2E9E6B':'#DDF1E5';
+    c.style.background=on?'#EAF7F0':'#fff';
+  });
+  var dn=document.getElementById('deep-notice');
+  if(dn) dn.style.display=(t==='deep')?'block':'none';
+  window.__track=t;
+}
 function renderSymptoms() {
   const g = document.getElementById("symptom-grid");
   g.innerHTML = SYMPTOMS.map(s => `
