@@ -47,6 +47,7 @@
 _owner/
   README.md              ← (이 파일) 오너 대시보드 안내
   dashboard.html         ← 🖥 시트형 탭 + 버전 배지 (부대표 취합 뷰)
+  PERFORMANCE.md         ← 양면 5단계 사업수행 성과 트래커(KPI 퍼널·PM-0)
   SCORECARD.md           ← 라운드 간 신호등 추이
   teams/<팀>.md          ← 팀별 원장(발견→조치→상태 누적·데이터 원천)
   reviews/<날짜>_round-N.md ← 라운드 스냅샷
