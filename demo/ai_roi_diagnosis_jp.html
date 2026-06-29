@@ -205,6 +205,20 @@ function renderRoute(){
   else { el.className='route none'; el.innerHTML='⚪ リードコンテキスト未入力 — ハンドオフ保留(真性ゲート通過前)。上のBANT入力でSQL/MQLを自動判定。'; }
 }
 
+// データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
+const GAS_URL = "";
+function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
+function recordDiagnosis(pct){
+  const [size,auth,time]=bant().map(v=>+v||0);
+  const v=sqlVerdict();
+  const lp=new URLSearchParams(location.search).get('v')||'';
+  const p={id:uid(), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
+    axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
+    total_pct:pct, sql_flag:v.tier, lp_variant:lp};
+  try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
+  if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
+}
+
 function renderQ(){
   const c = document.getElementById('questions');
   c.innerHTML = AXES.map((a,i)=>`
@@ -258,8 +272,9 @@ function diagnose(){
   if(answers.includes(null)){ alert('8問すべて選択してください。'); return; }
   // 原則 G(キャッシュ) + 原則 H(日次上限): 無料入口が自らコスト漏れを遮断
   const key = answers.join(',') + '|' + bant().join(',');
+  const wasCached = (key === lastKey);
   const gbCache = document.getElementById('gb_cache');
-  if(key === lastKey){
+  if(wasCached){
     gbCache.className='gb hit'; gbCache.innerHTML='♻ キャッシュ適中 · 再計算・再呼び出し 0 (原則 G)';
   } else {
     if(rateLeft() <= 0){ alert('無料診断の日次上限(' + DAILY_CAP + '回)に達しました — 乱用・コスト漏れ防止(8原則 H)。明日また、または有料の深堀り診断をご利用ください。'); return; }
@@ -296,6 +311,7 @@ function diagnose(){
     `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※実測はコスト台帳・ゴールデンセットのベンチ後に確定。`;
+  if(!wasCached) recordDiagnosis(pct);
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';
