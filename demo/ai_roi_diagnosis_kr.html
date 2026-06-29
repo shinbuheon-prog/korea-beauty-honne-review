@@ -100,7 +100,7 @@
     </div>
 
     <div class="roi-note" id="roiNote"></div>
-    <div class="dogfood">🐶 <b>도그푸딩</b>: 이 진단 도구는 1인 오너가 Claude 8팀 멀티에이전트로 신규사업 BM 5안을 며칠에 검증하며 만든 「AI 운영 OS」를 제품화한 것입니다. 우리가 ROI를 낸 방법을, 당신의 AI 도입에.</div>
+    <div class="dogfood">🐶 <b>도그푸딩</b>: 이 진단 도구는 1인 오너가 Claude 8팀 멀티에이전트로 신규사업 BM 5안을 며칠에 검증하며 만든 「AI 운영 OS」를 제품화한 것입니다. 우리가 AI로 다각 검증을 빠르게 운영한 방법을, 당신의 AI 도입에. <b>※위 점수는 자기 프리셋 샘플(실측·외부검증 아님).</b></div>
 
     <div class="bar"><button class="btn-ghost" onclick="reset()">← 다시 진단</button></div>
   </section>
@@ -206,8 +206,8 @@ function diagnose(){
   else if(pct>=55){grade='ROI 양호 (Lv.3)'; desc='기초는 갖췄으나 비용·품질 게이트에 개선 여지가 있습니다.';}
   else if(pct>=30){grade='ROI 주의 (Lv.2)'; desc='AI를 쓰지만 ROI가 새고 있을 가능성이 큽니다. 우선 측정부터.';}
   else {grade='ROI 위험 (Lv.1)'; desc='AI 지출이 통제 밖일 수 있습니다. 8원칙 기초 도입이 시급합니다.';}
-  document.getElementById('grade').textContent = grade + ' / 100점 만점 ' + pct;
-  document.getElementById('heroDesc').textContent = desc;
+  document.getElementById('grade').textContent = grade + ' / 100점 만점 ' + pct + ' (데모 샘플)';
+  document.getElementById('heroDesc').textContent = desc + ' ※본 점수는 데모 샘플 로직(자기보고 입력 기반)·실측 아님. 실 진단은 Claude 8팀.';
 
   drawRadar(answers);
 

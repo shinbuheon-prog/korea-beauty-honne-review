@@ -98,7 +98,7 @@
     </div>
 
     <div class="roi-note" id="roiNote"></div>
-    <div class="dogfood">🐶 <b>ドッグフーディング</b>: 本診断ツールは、1人のオーナーが Claude 8チーム マルチエージェントで新規事業BM 5案を数日で検証しながら作り上げた「AI運用OS」を製品化したものです。私たちがROIを出した方法を、あなたのAI導入に。</div>
+    <div class="dogfood">🐶 <b>ドッグフーディング</b>: 本診断ツールは、1人のオーナーが Claude 8チーム マルチエージェントで新規事業BM 5案を数日で検証しながら作り上げた「AI運用OS」を製品化したものです。私たちがAIで多角検証を素早く運用した方法を、あなたのAI導入に。<b>※上記スコアは自社プリセットのサンプル(実測・外部検証ではない)。</b></div>
 
     <div class="bar"><button class="btn-ghost" onclick="reset()">← もう一度診断</button></div>
   </section>
@@ -197,8 +197,8 @@ function diagnose(){
   else if(pct>=55){grade='ROI良好 (Lv.3)'; desc='基礎は整っているが、コスト・品質ゲートに改善余地があります。';}
   else if(pct>=30){grade='ROI注意 (Lv.2)'; desc='AIを使っているがROIが漏れている可能性大。まず測定から。';}
   else {grade='ROI危険 (Lv.1)'; desc='AI支出が統制外の可能性。8原則の基礎導入が急務です。';}
-  document.getElementById('grade').textContent = grade + ' / 100点満点 ' + pct;
-  document.getElementById('heroDesc').textContent = desc;
+  document.getElementById('grade').textContent = grade + ' / 100点満点 ' + pct + ' (デモサンプル)';
+  document.getElementById('heroDesc').textContent = desc + ' ※本スコアはデモのサンプルロジック(自己申告ベース)・実測ではありません。実診断は Claude 8チーム。';
   drawRadar(answers);
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
