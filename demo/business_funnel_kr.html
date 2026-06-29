@@ -95,29 +95,41 @@
   </section>
 
   <section>
-    <h2><span class="n">5</span> 단계 과금 — 한정 리소스로 최대화</h2>
+    <h2><span class="n">5</span> 단계 과금 — 신규 단독 P&amp;L vs 본업 매출 분리</h2>
     <div class="pricing">
-      <div class="pc"><div class="stage">① 진단</div><div class="price">무료/경량</div><div class="who">리드 입구·모든 기업</div></div>
-      <div class="pc"><div class="stage">② 운영 지원</div><div class="price">구독</div><div class="who">너처링 리드</div></div>
-      <div class="pc hl"><div class="stage">③ 본업 전환</div><div class="price">프로젝트·컨설팅</div><div class="who">전환 고객 (경험 자산)</div></div>
-      <div class="pc"><div class="stage">④ 데이터</div><div class="price">라이선스</div><div class="who">미디어·리서치(2차)</div></div>
+      <div class="pc"><div class="stage">① 진단</div><div class="price">무료/경량</div><div class="who">리드 입구·수익 0</div></div>
+      <div class="pc hl"><div class="stage">② 운영 지원</div><div class="price">구독 (신규 단독)</div><div class="who">월 N만엔 ARPA 📐</div></div>
+      <div class="pc hl"><div class="stage">④ 데이터</div><div class="price">라이선스 (신규 단독)</div><div class="who">연 N만엔·2차수익 📐</div></div>
+      <div class="pc"><div class="stage">③ 본업 전환</div><div class="price">본업 매출</div><div class="who">소싱 크레딧만·신규 P&amp;L 미계상</div></div>
     </div>
+    <div class="loop" style="margin-top:11px"><div class="note" style="font-size:11.5px">📐 <b>BEP 규칙</b>: 신규사업 단독 수익(유료 심층진단 + ②구독 + ④데이터)이 진단 개발·운영비를 넘는가 = <b>본업 매출 0을 가정해도 서는가</b>. 본업 전환(③)은 가산점이며 <b>송객 매출은 신규 실적에 미계상</b> — 본업 마케팅 부서가 아니라 독립 수익 사업. 단가는 전부 PoC 실측 대상.</div></div>
   </section>
 
   <section>
-    <h2><span class="n">★</span> 엣지 — 흔한 「진단 무료→컨설팅」과 다른 점</h2>
+    <h2><span class="n">0</span> 리드 핸드오프 = 0번 게이트 (사업 성립 전제)</h2>
     <div class="stage-cards" style="flex-direction:column">
-      <div class="sc"><div class="t">① 검증된 진단 (설문 아님)</div><div class="d">AI 5단계 + 큐레이터 IAA + <b>교차벤더(Codex) 검증</b>. 진단을 받는 순간 「우리가 AI를 어떻게 ROI 내는지」를 체험 = 진단이 곧 제품 데모.</div></div>
-      <div class="sc"><div class="t">② 진단→구축→교육→운영 일관</div><div class="d">추천에서 끝나는 컨설팅과 달리 클래스메소드가 <b>직접 AWS 구축·생성AI 도입·도입교육·애자일 운영</b>까지. AWS 프리미어 파트너 실적.</div></div>
-      <div class="sc"><div class="t">③ 데이터 복리 해자</div><div class="d">진단 누적 → <b>업종·규모별 AI 도입 벤치마크</b> → 진단·제안이 시간이 갈수록 정밀. 경쟁은 같은 데이터·검증 거버넌스를 쌓아야(모방난).</div></div>
+      <div class="sc"><div class="t">크레딧 배분 — 보내는 동기</div><div class="d">③ 전환 매출에 <b>신규사업 소싱 크레딧</b>(합산 KPI 귀속). 리드를 본업에 넘길 인센티브.</div></div>
+      <div class="sc"><div class="t">SLA — 받는 책임</div><div class="d">본업 N일 내 컨택 의무·미컨택 시 <b>리드 회수</b>. 핸드오프 SPOF 제거.</div></div>
+      <div class="sc"><div class="t">진성 게이트 — 품질</div><div class="d">진단 폼 경량 BANT(규모·예산권·도입시기) → <b>SQL만 핸드오프</b>.</div></div>
     </div>
-    <div class="loop" style="margin-top:10px"><div class="chain" style="font-size:12.5px">검증된 진단 × 실행 일관 × 데이터 복리 = 흔한 리드젠이 못 가진 엣지</div></div>
+    <div class="neutral" style="margin-top:10px;background:var(--warn)">⚠ <b>3조건 미합의 = 사업 부결(STOP)</b>. 「가능한가 확인」이 아니라 <b>「인센티브를 어떻게 설계」</b>가 大森さん·사내 영업조직 조율 어젠다.</div>
   </section>
 
-  <div class="neutral">💡 <b>한 줄</b>: 낮은 입구(무료 진단)로 리드를 모으고, <b>경험이 살아나는 본업(③)에서 수익</b>. 단 「진단 무료」가 미끼가 아니라 <b>검증된 진단=제품 체험</b>, 「컨설팅」이 외주가 아니라 <b>클래스메소드 직접 실행</b>. 창출 ∩ 기여.</div>
+  <section>
+    <h2><span class="n">★</span> 엣지 재정의 — 독자 자산은 「검증 거버넌스 OS」</h2>
+    <p class="lead" style="font-size:12px;margin-bottom:10px">검증 결과 ②(직접 실행)는 본업 귀속, ③은 콜드스타트, ①은 미검증이었다. 과장을 걷어내고 <b>신규사업 독자 엣지 = AI 운영 거버넌스 OS</b>(진단+8원칙+교차벤더 검증+정직성 루프)의 <b>제품화</b>로 재정의 — 본업 AWS 구축과 별개의 신규 자산.</p>
+    <div class="stage-cards" style="flex-direction:column">
+      <div class="sc"><div class="t">① 검증된 진단 → 📐 A/B 측정 가설</div><div class="d">AI 5단계 + IAA + <b>교차벤더(Codex) 검증</b>. 「검증된 진단이 비검증 대비 전환·만족을 유의하게 높인다」를 <b>A/B로 측정</b>(못 높이면 ①도 수사). 제품화된 거버넌스가 곧 데모.</div></div>
+      <div class="sc"><div class="t">② 진단→구축→운영 일관 → 본업 연계 채널(강등)</div><div class="d">「엣지」 아닌 <b>본업 연계 채널·전제조건</b>으로 강등(직접 실행 매출은 본업 귀속). 클래스메소드 직접 실행이 전환을 자연스럽게 함.</div></div>
+      <div class="sc"><div class="t">③ 데이터 복리 → 📐 조건부 미래 자산</div><div class="d">진단 N건·업종 커버 % <b>임계 트리거</b> 전까지는 수사. 임계 후 업종·규모별 벤치마크가 모방난 해자.</div></div>
+    </div>
+    <div class="loop" style="margin-top:10px"><div class="chain" style="font-size:12.5px">거버넌스 OS 제품화 × 📐A/B 검증(①) × 📐조건부 데이터 복리(③) = 본업 연계 채널(②)로 회수</div></div>
+  </section>
+
+  <div class="neutral">💡 <b>한 줄</b>: 신규사업은 ①무료 진단으로 리드를 모아 <b>②구독·④데이터로 단독 수익</b>(본업 0 가정 BEP가 검증 관문), ③본업 전환은 가산점(매출 미계상). 독자 엣지 = <b>검증 거버넌스 OS 제품화</b>. 단 핸드오프 인센티브(0번 게이트) 합의가 사업 성립 전제. 창출 ∩ 기여.</div>
 
   <footer>
-    어제 동작 데모(ai_roi_diagnosis_kr/jp)가 ①진단 입구로 이미 가동. AI 최소 활용(진단·제안)·본업=클래스메소드 경험. 전환율·과금은 PoC 실측 대상. — 2026-06-29 v1(내부용·noindex)
+    어제 동작 데모(ai_roi_diagnosis_kr/jp)가 ①진단 입구로 이미 가동. AI 최소 활용(진단·제안)·본업=클래스메소드 경험. 단독 P&amp;L BEP·전환율·과금은 PoC 실측 대상. — 2026-06-29 v2(검증 정정 반영·내부용·noindex)
   </footer>
 </div>
 </body>
